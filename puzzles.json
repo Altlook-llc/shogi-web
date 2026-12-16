@@ -1,0 +1,4584 @@
+[
+  {
+    "mode": "FullRandomPriorityPlacement",
+    "height": 9,
+    "seed": 700226,
+    "attacker": "First",
+    "length": 1,
+    "pieces": [
+      {
+        "cell": "cell_9",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_11",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_12",
+        "type": "Rook",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_17",
+        "type": "Knight",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_19",
+        "type": "PromotedPawn",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_19",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      }
+    ]
+  },
+  {
+    "mode": "StandardRandom",
+    "height": 9,
+    "seed": 900196,
+    "attacker": "First",
+    "length": 1,
+    "pieces": [
+      {
+        "cell": "cell_4",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_13",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_29",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_52",
+        "type": "Lance",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_29",
+        "to": "cell_22",
+        "promote": true,
+        "drop": null
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 900069,
+    "attacker": "First",
+    "length": 1,
+    "pieces": [
+      {
+        "cell": "cell_23",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_28",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_29",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_48",
+        "type": "Knight",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_33",
+        "promote": false,
+        "drop": "Silver"
+      }
+    ]
+  },
+  {
+    "mode": "StandardRandom",
+    "height": 9,
+    "seed": 900216,
+    "attacker": "First",
+    "length": 3,
+    "pieces": [
+      {
+        "cell": "cell_27",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_33",
+        "type": "Knight",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_46",
+        "type": "Silver",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 18
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_35",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_27",
+        "to": "cell_33",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_27",
+        "promote": false,
+        "drop": "Rook"
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 91325,
+    "attacker": "First",
+    "length": 3,
+    "pieces": [
+      {
+        "cell": "cell_3",
+        "type": "Rook",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_11",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_12",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_20",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_22",
+        "type": "Knight",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_32",
+        "type": "Horse",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_48",
+        "type": "Bishop",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_22",
+        "to": "cell_3",
+        "promote": true,
+        "drop": null
+      },
+      {
+        "from": "cell_12",
+        "to": "cell_21",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_22",
+        "promote": false,
+        "drop": "Rook"
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 13,
+    "seed": 900383,
+    "attacker": "First",
+    "length": 3,
+    "pieces": [
+      {
+        "cell": "cell_23",
+        "type": "Silver",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_36",
+        "type": "King",
+        "owner": "Second"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Lance",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Knight",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 18
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_67",
+        "promote": false,
+        "drop": "Lance"
+      },
+      {
+        "from": null,
+        "to": "cell_44",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": null,
+        "to": "cell_52",
+        "promote": false,
+        "drop": "Knight"
+      }
+    ]
+  },
+  {
+    "mode": "FullRandomPriorityPlacement",
+    "height": 9,
+    "seed": 91543,
+    "attacker": "First",
+    "length": 3,
+    "pieces": [
+      {
+        "cell": "cell_0",
+        "type": "Lance",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_1",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_3",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_6",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_10",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_15",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_16",
+        "type": "Pawn",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 15
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_6",
+        "to": "cell_3",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_1",
+        "to": "cell_9",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_1",
+        "promote": false,
+        "drop": "Rook"
+      }
+    ]
+  },
+  {
+    "mode": "StandardRandom",
+    "height": 9,
+    "seed": 900252,
+    "attacker": "First",
+    "length": 3,
+    "pieces": [
+      {
+        "cell": "cell_54",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_55",
+        "type": "Lance",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_71",
+        "type": "Rook",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_73",
+        "type": "Lance",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 18
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_21",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": null,
+        "to": "cell_36",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_21",
+        "to": "cell_53",
+        "promote": true,
+        "drop": null
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 900009,
+    "attacker": "First",
+    "length": 3,
+    "pieces": [
+      {
+        "cell": "cell_6",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_7",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_24",
+        "type": "Dragon",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Lance",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 18
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_41",
+        "promote": false,
+        "drop": "Lance"
+      },
+      {
+        "from": "cell_6",
+        "to": "cell_16",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_24",
+        "to": "cell_15",
+        "promote": false,
+        "drop": null
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 13,
+    "seed": 900263,
+    "attacker": "First",
+    "length": 3,
+    "pieces": [
+      {
+        "cell": "cell_9",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_10",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_11",
+        "type": "Dragon",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 18
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_27",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": null,
+        "to": "cell_18",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_11",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      }
+    ]
+  },
+  {
+    "mode": "FullRandomPriorityPlacement",
+    "height": 9,
+    "seed": 91400,
+    "attacker": "First",
+    "length": 5,
+    "pieces": [
+      {
+        "cell": "cell_2",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_3",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_12",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_13",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_18",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_23",
+        "type": "Bishop",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_4",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_3",
+        "to": "cell_4",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_18",
+        "to": "cell_13",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_4",
+        "to": "cell_3",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_4",
+        "promote": false,
+        "drop": "Gold"
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 338001,
+    "attacker": "First",
+    "length": 5,
+    "pieces": [
+      {
+        "cell": "cell_11",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_12",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_13",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_18",
+        "type": "PromotedLance",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_20",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_31",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_51",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_77",
+        "type": "Dragon",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 16
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_37",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_31",
+        "to": "cell_22",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_31",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_22",
+        "to": "cell_21",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_30",
+        "promote": false,
+        "drop": "Gold"
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 13,
+    "seed": 344103,
+    "attacker": "First",
+    "length": 5,
+    "pieces": [
+      {
+        "cell": "cell_1",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_3",
+        "type": "Knight",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_4",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_5",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_7",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_22",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_71",
+        "type": "Lance",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_7",
+        "to": "cell_5",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_4",
+        "to": "cell_12",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_5",
+        "to": "cell_3",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_12",
+        "to": "cell_20",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_27",
+        "promote": false,
+        "drop": "Gold"
+      }
+    ]
+  },
+  {
+    "mode": "StandardRandom",
+    "height": 9,
+    "seed": 354172,
+    "attacker": "First",
+    "length": 5,
+    "pieces": [
+      {
+        "cell": "cell_5",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_10",
+        "type": "Gold",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_23",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_30",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_31",
+        "type": "Bishop",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_38",
+        "type": "Lance",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 16
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_4",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_5",
+        "to": "cell_4",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_31",
+        "to": "cell_24",
+        "promote": true,
+        "drop": null
+      },
+      {
+        "from": "cell_4",
+        "to": "cell_12",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_24",
+        "to": "cell_4",
+        "promote": false,
+        "drop": null
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 900057,
+    "attacker": "First",
+    "length": 5,
+    "pieces": [
+      {
+        "cell": "cell_13",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_20",
+        "type": "PromotedLance",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_22",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_23",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_31",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_37",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_48",
+        "type": "Bishop",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_48",
+        "to": "cell_37",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_29",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_37",
+        "to": "cell_29",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_22",
+        "to": "cell_30",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_38",
+        "promote": false,
+        "drop": "Rook"
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 13,
+    "seed": 900031,
+    "attacker": "First",
+    "length": 5,
+    "pieces": [
+      {
+        "cell": "cell_1",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_19",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_29",
+        "type": "Horse",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_45",
+        "type": "King",
+        "owner": "Second"
+      }
+    ],
+    "hands": [
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 18
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_1",
+        "to": "cell_19",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_28",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_19",
+        "to": "cell_28",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_39",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_28",
+        "to": "cell_39",
+        "promote": false,
+        "drop": null
+      }
+    ]
+  },
+  {
+    "mode": "FullRandomPriorityPlacement",
+    "height": 9,
+    "seed": 330131,
+    "attacker": "First",
+    "length": 5,
+    "pieces": [
+      {
+        "cell": "cell_12",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_13",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_17",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_18",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_19",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_37",
+        "type": "Bishop",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 16
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_24",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_18",
+        "to": "cell_24",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_13",
+        "to": "cell_38",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_31",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_38",
+        "to": "cell_31",
+        "promote": false,
+        "drop": null
+      }
+    ]
+  },
+  {
+    "mode": "StandardRandom",
+    "height": 9,
+    "seed": 91284,
+    "attacker": "First",
+    "length": 7,
+    "pieces": [
+      {
+        "cell": "cell_2",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_4",
+        "type": "PromotedPawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_10",
+        "type": "Lance",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_11",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_29",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_30",
+        "type": "Horse",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_36",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_42",
+        "type": "Pawn",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Pawn",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 14
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_29",
+        "to": "cell_11",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_2",
+        "to": "cell_11",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_20",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_11",
+        "to": "cell_19",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_20",
+        "to": "cell_10",
+        "promote": true,
+        "drop": null
+      },
+      {
+        "from": "cell_19",
+        "to": "cell_18",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_27",
+        "promote": false,
+        "drop": "Lance"
+      }
+    ],
+    "defenses": []
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 323021,
+    "attacker": "First",
+    "length": 7,
+    "pieces": [
+      {
+        "cell": "cell_1",
+        "type": "Knight",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_3",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_12",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_13",
+        "type": "Lance",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_17",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_18",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_32",
+        "type": "Bishop",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_37",
+        "type": "Pawn",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 16
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_4",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_3",
+        "to": "cell_11",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_32",
+        "to": "cell_12",
+        "promote": true,
+        "drop": null
+      },
+      {
+        "from": "cell_11",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_11",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_10",
+        "to": "cell_0",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_10",
+        "promote": false,
+        "drop": "Gold"
+      }
+    ],
+    "defenses": [
+      "10574c36297e5d69 cell_3-cell_12",
+      "15cafe6221471a92 cell_3-cell_11",
+      "1cf69f2405f95018 cell_13-cell_14",
+      "28f83d7f6e1f5703 Bishop*cell_4",
+      "336ccf96edb128f9 cell_3-cell_13",
+      "53d369bd837beef4 cell_3-cell_11",
+      "744067858db3ea63 cell_3-cell_2",
+      "7931ad6beeda3dff cell_12-cell_11",
+      "7b69ec0eb1b715ff cell_3-cell_11",
+      "9708f0e48c8e0e10 Bishop*cell_4",
+      "b4a5e1f64c1241cb cell_3-cell_11",
+      "e0ff94781a561b98 cell_3-cell_11",
+      "e960e5b24a4c9961 cell_3-cell_11"
+    ]
+  },
+  {
+    "mode": "FullRandomPriorityPlacement",
+    "height": 9,
+    "seed": 91607,
+    "attacker": "First",
+    "length": 7,
+    "pieces": [
+      {
+        "cell": "cell_1",
+        "type": "Knight",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_2",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_8",
+        "type": "Lance",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_12",
+        "type": "Horse",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_15",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_21",
+        "type": "Rook",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_44",
+        "type": "Lance",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_19",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_21",
+        "to": "cell_19",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_12",
+        "to": "cell_19",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_2",
+        "to": "cell_9",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_10",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_9",
+        "to": "cell_0",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_9",
+        "promote": false,
+        "drop": "Gold"
+      }
+    ],
+    "defenses": [
+      "2379a10b343926a1 cell_21-cell_19",
+      "251dd66ca0f185d6 Rook*cell_43",
+      "419f0c4dc969aca9 cell_2-cell_10",
+      "86e585a0cc925cd0 cell_2-cell_10",
+      "ae9ee5a174cbe06d cell_2-cell_10",
+      "b7f053917ad8bbef cell_2-cell_10"
+    ]
+  },
+  {
+    "mode": "StandardRandom",
+    "height": 9,
+    "seed": 320116,
+    "attacker": "First",
+    "length": 7,
+    "pieces": [
+      {
+        "cell": "cell_3",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_13",
+        "type": "Gold",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_23",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_41",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_53",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_54",
+        "type": "Pawn",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 15
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_3",
+        "to": "cell_21",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_23",
+        "to": "cell_31",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_21",
+        "to": "cell_22",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_31",
+        "to": "cell_32",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_25",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_32",
+        "to": "cell_33",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_34",
+        "promote": false,
+        "drop": "Gold"
+      }
+    ],
+    "defenses": [
+      "2ecfa24328f151d0 cell_23-cell_14",
+      "3622d1fe8be791af cell_23-cell_24",
+      "3beb26dde2b00de3 cell_23-cell_15"
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 324117,
+    "attacker": "First",
+    "length": 7,
+    "pieces": [
+      {
+        "cell": "cell_4",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_13",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_15",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_18",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_25",
+        "type": "Pawn",
+        "owner": "Second"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Pawn",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Knight",
+        "count": 2
+      },
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 15
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_32",
+        "promote": false,
+        "drop": "Knight"
+      },
+      {
+        "from": "cell_15",
+        "to": "cell_16",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_15",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_16",
+        "to": "cell_26",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_34",
+        "promote": false,
+        "drop": "Pawn"
+      },
+      {
+        "from": "cell_26",
+        "to": "cell_34",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_15",
+        "to": "cell_56",
+        "promote": true,
+        "drop": null
+      }
+    ],
+    "defenses": [
+      "06f32ebf7e5b3576 cell_15-cell_25",
+      "121f62dba5aaf57f cell_15-cell_24",
+      "2c4e95731a30ce8c Bishop*cell_16",
+      "479da7fe36605946 cell_15-cell_16",
+      "a3856878ecdd30ad cell_25-cell_34",
+      "bbcc39e6b2c31f0f cell_15-cell_16",
+      "eeecaf35ce0377ae cell_15-cell_14"
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 13,
+    "seed": 315027,
+    "attacker": "First",
+    "length": 7,
+    "pieces": [
+      {
+        "cell": "cell_28",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_29",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_31",
+        "type": "Horse",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_34",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_35",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_42",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_47",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_48",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_87",
+        "type": "Bishop",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Knight",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 13
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_49",
+        "promote": false,
+        "drop": "Knight"
+      },
+      {
+        "from": "cell_42",
+        "to": "cell_49",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_87",
+        "to": "cell_51",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_42",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_31",
+        "to": "cell_42",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_35",
+        "to": "cell_42",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_41",
+        "promote": false,
+        "drop": "Silver"
+      }
+    ],
+    "defenses": []
+  },
+  {
+    "mode": "FullRandomPriorityPlacement",
+    "height": 9,
+    "seed": 300083,
+    "attacker": "First",
+    "length": 9,
+    "pieces": [
+      {
+        "cell": "cell_6",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_19",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_27",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_42",
+        "type": "Dragon",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_46",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_57",
+        "type": "Horse",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 16
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_33",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_42",
+        "to": "cell_33",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_57",
+        "to": "cell_33",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_27",
+        "to": "cell_14",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_7",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_14",
+        "to": "cell_13",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_1",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_13",
+        "to": "cell_7",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_33",
+        "to": "cell_19",
+        "promote": false,
+        "drop": null
+      }
+    ],
+    "defenses": [
+      "455c574e5af31f16 cell_19-cell_26",
+      "543ce826460e0b3e cell_27-cell_34",
+      "5a4da2537ed9f0ee cell_42-cell_28",
+      "661aaeaa88f88624 cell_27-cell_26",
+      "66c79c944ea52f5b cell_27-cell_28",
+      "89d2e527141fb9a7 cell_6-cell_14",
+      "8fbafc4d692ee482 cell_19-cell_26",
+      "c326c1580c73f081 cell_27-cell_14",
+      "d7857828482d7470 cell_27-cell_14",
+      "eb9c2c1852293071 cell_42-cell_34"
+    ]
+  },
+  {
+    "mode": "StandardRandom",
+    "height": 9,
+    "seed": 306012,
+    "attacker": "First",
+    "length": 9,
+    "pieces": [
+      {
+        "cell": "cell_9",
+        "type": "Lance",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_10",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_12",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_14",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_20",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_23",
+        "type": "Horse",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_25",
+        "type": "Horse",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_14",
+        "to": "cell_12",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_11",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": null,
+        "to": "cell_2",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_10",
+        "to": "cell_18",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_25",
+        "to": "cell_49",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_37",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_23",
+        "to": "cell_37",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_18",
+        "to": "cell_19",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_37",
+        "to": "cell_28",
+        "promote": false,
+        "drop": null
+      }
+    ],
+    "defenses": [
+      "00a3be558b1baaea Gold*cell_11",
+      "0be0aa5529e5969e cell_10-cell_0",
+      "0e2807dcd57bd4f2 Gold*cell_19",
+      "14ba56d72e5215b9 cell_10-cell_20",
+      "1a7e6f47e4888211 Gold*cell_2",
+      "1bdbf0284f8829d3 cell_10-cell_18",
+      "1dc7128672db2104 Gold*cell_11",
+      "1e9b4ceb29cd6c51 Gold*cell_11",
+      "1ee188249f064a32 Silver*cell_1",
+      "224036f57330e5c8 Gold*cell_19",
+      "373a15505c5ce8d2 Gold*cell_2",
+      "4b10e023076fba3a cell_10-cell_19",
+      "51c99d585b4df50a Knight*cell_1",
+      "522a7c368bc86f6b cell_10-cell_11",
+      "526d30bcbec3cc58 cell_1-cell_11",
+      "55daff60d1f120a3 cell_10-cell_19",
+      "5999ed1cef547b15 cell_11-cell_12",
+      "5e13076e00da2812 Gold*cell_19",
+      "6598b29709f3382a cell_10-cell_1",
+      "65e224bcd0366abe Gold*cell_11",
+      "6a4579f5fdfb05a9 cell_10-cell_11",
+      "6f57232ff68acfc8 Gold*cell_19",
+      "769594508282ba16 Gold*cell_11",
+      "7f01e699f819e135 cell_10-cell_11",
+      "80a30a0d6bb80093 cell_11-cell_12",
+      "8d1f1d3cc9366494 Knight*cell_1",
+      "8f574b01170697bc cell_10-cell_1",
+      "94b82660bc2c1c84 cell_10-cell_18",
+      "998b774e9a25cff9 Silver*cell_1",
+      "a0cdba58a6314811 cell_10-cell_19",
+      "a123197c23c3ac48 Gold*cell_19",
+      "a1b9e35cb19ffa55 Gold*cell_19",
+      "a31446024c4eb843 Silver*cell_1",
+      "b1b9bf91326eefaf cell_19-cell_11",
+      "bf48c06f94434ad5 Knight*cell_1",
+      "c0a8c9089ce012b7 Gold*cell_19",
+      "c20c6a4889d72cf3 cell_10-cell_19",
+      "c276f1d395dff47e cell_10-cell_1",
+      "ca95a1763d696d63 Gold*cell_11",
+      "cd209c0a3a2a31fd Gold*cell_2",
+      "d5fb0318ac0f1d85 cell_10-cell_19",
+      "d8c0f0cea0f73e07 cell_10-cell_0",
+      "e08ca0cdd9d61b64 Gold*cell_19",
+      "e15cdcbc12fba79e Gold*cell_19",
+      "e1d12b8ffe54700b Knight*cell_1",
+      "e4c5074380c9313e Gold*cell_11",
+      "e70bc5954e3c254c cell_0-cell_9",
+      "e90416f9d516646e Gold*cell_2",
+      "ff1f8d1f95e69874 cell_10-cell_19"
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 316053,
+    "attacker": "First",
+    "length": 9,
+    "pieces": [
+      {
+        "cell": "cell_3",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_5",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_9",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_11",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_13",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_21",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_22",
+        "type": "Rook",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_30",
+        "type": "Lance",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_83",
+        "type": "Bishop",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_23",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_13",
+        "to": "cell_12",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_30",
+        "to": "cell_22",
+        "promote": true,
+        "drop": null
+      },
+      {
+        "from": "cell_12",
+        "to": "cell_22",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_30",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_22",
+        "to": "cell_12",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_20",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_12",
+        "to": "cell_2",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_9",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      }
+    ],
+    "defenses": [
+      "08ed4f487a83f6f9 Gold*cell_30",
+      "0a6d4ff546f9e6e7 cell_13-cell_4",
+      "0aab09b0d6c8f8d7 cell_12-cell_22",
+      "0ae5fc407eb527b7 cell_3-cell_13",
+      "0b55afa0d7f9e2e3 Gold*cell_12",
+      "0c080e4031cfba05 Gold*cell_30",
+      "116e7d12001bd506 cell_12-cell_20",
+      "120fb5222e095457 cell_12-cell_22",
+      "1583dac13a6f14ce cell_13-cell_12",
+      "18dd7bb7c490b649 Gold*cell_30",
+      "1ac6fd618625b09d cell_3-cell_11",
+      "1b1cb19d8a30639b cell_12-cell_22",
+      "20c19688907ae33e cell_22-cell_4",
+      "20c70d6510929c5f cell_22-cell_14",
+      "23595c61c524892a Gold*cell_30",
+      "287292ff597f0ed5 cell_21-cell_29",
+      "2c5b0eab8f003b1e cell_13-cell_22",
+      "2e52c1096bcc02c8 cell_13-cell_12",
+      "2f13482320961174 cell_12-cell_2",
+      "328cff0709d656c5 cell_4-cell_12",
+      "418f527d658bfcd1 cell_22-cell_29",
+      "421fe82c0c889cb5 cell_12-cell_13",
+      "4bb5790bf1b7ccf2 cell_22-cell_14",
+      "4c5d2d5393844f72 cell_12-cell_4",
+      "50c172fc9454cbf9 cell_4-cell_12",
+      "539def1d5e8896c0 cell_12-cell_22",
+      "57744e6399a54f1c Gold*cell_30",
+      "57ccb4ba693c9bac cell_22-cell_29",
+      "58fc8d6589d94b19 cell_4-cell_12",
+      "64b12a430feea92a cell_22-cell_12",
+      "68b7d28a9c070efc cell_12-cell_20",
+      "698dc84045c4bf36 cell_13-cell_12",
+      "6c6156eef4ec37d6 cell_13-cell_12",
+      "71950a8b010ef4d3 cell_12-cell_3",
+      "7225ee94d6664cbe cell_12-cell_2",
+      "75d73320bd365c7a cell_12-cell_22",
+      "79fdc2859a5c6a13 cell_21-cell_29",
+      "7bc04766f9367245 cell_4-cell_12",
+      "87d86547a43942e9 cell_22-cell_29",
+      "89bfe22003a5da47 Gold*cell_20",
+      "89f3847917723305 cell_13-cell_4",
+      "8b1309d132a7f68b cell_3-cell_13",
+      "8b3c8d9dd392aef1 cell_12-cell_22",
+      "8c8a06113a89d36b Gold*cell_30",
+      "945dca8fa8bced87 cell_21-cell_29",
+      "967da57ae144c145 cell_12-cell_22",
+      "976aa491aa87469e cell_22-cell_12",
+      "988f4774b45e61f2 Gold*cell_30",
+      "9e4375db68628121 cell_12-cell_22",
+      "a24451f9d7a2c295 Gold*cell_20",
+      "ae683521cc86a7b7 cell_21-cell_29",
+      "aeca50246502d965 cell_22-cell_14",
+      "afe61dfea2b1cd32 cell_12-cell_11",
+      "b04bd977279b49e0 cell_13-cell_22",
+      "b0da54d9338859d8 cell_12-cell_22",
+      "b3ee9bc873bf3a3a cell_22-cell_30",
+      "b439ca999eb12305 cell_22-cell_12",
+      "b4d6ff394528034f cell_3-cell_13",
+      "b6782bc4c8f0c9a0 cell_12-cell_20",
+      "bb8be1535c220367 cell_22-cell_14",
+      "bdaa192eb0cec572 cell_22-cell_14",
+      "bebd8ee6f2c8b003 cell_12-cell_22",
+      "c1bdedfcec2c30e8 cell_13-cell_12",
+      "c6bdc0a82e551ff8 cell_22-cell_13",
+      "c940a0026e8f372b cell_22-cell_14",
+      "d20be10d7e573a1f cell_22-cell_12",
+      "d2fdb52624c21939 cell_22-cell_12",
+      "d90aac93270f584b cell_22-cell_12",
+      "d9e719e0f2667ba4 cell_22-cell_14",
+      "e99a3bb408c49841 cell_22-cell_12",
+      "e9b9cce33fedee81 cell_22-cell_29",
+      "e9deab8c2b2ea261 cell_22-cell_12",
+      "eb171f6f660e869b cell_12-cell_22",
+      "f3e468188d66ebf2 cell_12-cell_22",
+      "f4be894c81422030 Gold*cell_30",
+      "fddc1d67ff06715a cell_12-cell_20"
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 13,
+    "seed": 315043,
+    "attacker": "First",
+    "length": 9,
+    "pieces": [
+      {
+        "cell": "cell_10",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_11",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_13",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_29",
+        "type": "Pawn",
+        "owner": "Second"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 17
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_18",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_10",
+        "to": "cell_18",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_61",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": null,
+        "to": "cell_27",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": null,
+        "to": "cell_9",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_18",
+        "to": "cell_9",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_13",
+        "to": "cell_11",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_9",
+        "to": "cell_0",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_11",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      }
+    ],
+    "defenses": [
+      "00c0422f8af035db cell_10-cell_19",
+      "04b91ac913ed39a4 Bishop*cell_28",
+      "04ff24662326317c Bishop*cell_28",
+      "06c8ba849446a4a7 cell_10-cell_20",
+      "0745bd532f61a422 cell_11-cell_1",
+      "07745d9a4fae2d08 cell_11-cell_20",
+      "08b31c0695b6999d cell_19-cell_18",
+      "0b8c53caae278685 cell_10-cell_19",
+      "0d1a7d564877dd40 cell_10-cell_20",
+      "0e1e4de43095b4a8 cell_11-cell_3",
+      "0ef8755575c0062e cell_11-cell_21",
+      "0fd4131f520451be cell_11-cell_19",
+      "106187487dbea65c cell_10-cell_19",
+      "13fb5cfb837580ab cell_10-cell_20",
+      "14c21b9884933f05 cell_10-cell_19",
+      "150eb4ed10dc251f Bishop*cell_28",
+      "151a1f47f514db6a cell_10-cell_2",
+      "15826b9f1c98c4ef Bishop*cell_10",
+      "1584daecae25dd43 Bishop*cell_28",
+      "17c3f6391660c09b cell_19-cell_18",
+      "18f27acfa1cfdcf1 cell_11-cell_10",
+      "190b45e9d37d90e8 cell_11-cell_19",
+      "197dc599723ba8a8 cell_11-cell_10",
+      "1d2b343adf1a9df6 cell_19-cell_20",
+      "1d481d212fe03f14 cell_19-cell_28",
+      "1d5c540c97dd5e63 cell_10-cell_20",
+      "1e29dc84a50044c4 cell_10-cell_20",
+      "1f07ba37569dcab9 cell_10-cell_11",
+      "2035bf3ca02c0d16 cell_18-cell_10",
+      "213221bc8b2d3ef1 cell_10-cell_20",
+      "21333f15f6088337 cell_18-cell_10",
+      "2150d79d818b6afb cell_20-cell_28",
+      "22b82b918bccaa41 cell_19-cell_18",
+      "23648d9aaeff9439 cell_11-cell_20",
+      "244ef19e4952612e Bishop*cell_10",
+      "278932aca3629dc0 cell_10-cell_19",
+      "27c62b1f0941d93b cell_10-cell_11",
+      "27ecd35e5b38edaf cell_10-cell_18",
+      "2a1858f32e7d9b6c cell_19-cell_11",
+      "2b4d6c885973ec13 Bishop*cell_10",
+      "2e293dafa8bec294 cell_18-cell_10",
+      "2e8403ff79e9582e cell_10-cell_19",
+      "2f961468522c984e cell_10-cell_20",
+      "3164af2988664842 cell_10-cell_19",
+      "32325ed795b703ed cell_10-cell_20",
+      "328664ae1ebc432f Bishop*cell_36",
+      "33608322d6c4253c cell_9-cell_19",
+      "3397ebf60237710d cell_10-cell_11",
+      "352d39982bf379e9 cell_10-cell_20",
+      "356b9ebee102d20b cell_10-cell_19",
+      "3611bd8df505cb87 cell_18-cell_28",
+      "383dc00a5858e1e7 cell_10-cell_11",
+      "389891daffeb0544 cell_10-cell_19",
+      "389f60e51e187f5b cell_11-cell_20",
+      "3909e3616b198867 cell_10-cell_19",
+      "391d97924ebbad97 Bishop*cell_28",
+      "3a76e3cd1132d0cc cell_10-cell_20",
+      "3a8e096beb2b9e3e cell_10-cell_19",
+      "3b578029dec97a82 Bishop*cell_36",
+      "3b85047314ad19f7 cell_10-cell_20",
+      "3b8ce1a14e21218e cell_11-cell_20",
+      "3c1e42e6849917e2 cell_2-cell_11",
+      "3d39b9e6d7bd5563 cell_11-cell_20",
+      "3d5233f52deae330 cell_11-cell_20",
+      "3d572ac83158316c cell_11-cell_12",
+      "3f2bfb04bf1aa5d0 cell_10-cell_20",
+      "3f75b52aab136dfe cell_19-cell_28",
+      "3fa3513bc4d3c1da Bishop*cell_42",
+      "401e422a0e5ab549 cell_10-cell_1",
+      "403c46950ac83383 cell_10-cell_11",
+      "403e851428fbd098 cell_10-cell_9",
+      "412427972ebc6181 cell_20-cell_11",
+      "41f421b61515949f cell_2-cell_1",
+      "4325f07b3e0b92dc cell_11-cell_21",
+      "44459d0981b0d272 cell_10-cell_1",
+      "45aacf7e2d9d45fa cell_20-cell_28",
+      "4679ef801b2f98cb cell_1-cell_10",
+      "467bedc9861a98a8 cell_10-cell_20",
+      "46a8d0492c53095e cell_10-cell_1",
+      "475de0fbba57117e cell_11-cell_20",
+      "4a108b7b70ce6e50 cell_18-cell_28",
+      "4b1c5ae066fa0d50 Bishop*cell_61",
+      "4b4ce3ec3f454b59 cell_19-cell_20",
+      "4bb471b1c4109771 cell_10-cell_11",
+      "4c190ce6189df8c3 cell_19-cell_20",
+      "4c2c4ce7a9f9b2a1 cell_10-cell_20",
+      "4cb29201f081fed9 Bishop*cell_61",
+      "4cf70a7e42691ae4 cell_11-cell_10",
+      "4e2a4a36551e53f0 cell_10-cell_18",
+      "4e5c3fbd4ea6123b cell_10-cell_20",
+      "50b42df14399457b cell_10-cell_20",
+      "51384e61b9c418a4 cell_10-cell_20",
+      "51a6095cfadcfb64 Bishop*cell_28",
+      "52c22ea540e5a5d4 cell_20-cell_12",
+      "53a453b913ea789c Bishop*cell_10",
+      "54e599236c1d914c cell_10-cell_19",
+      "5599464527c92880 Bishop*cell_61",
+      "565a0c819500b096 cell_10-cell_18",
+      "56f16b13b3276485 cell_18-cell_10",
+      "5895b94f33626b76 cell_10-cell_18",
+      "5accb55701dd271a cell_18-cell_19",
+      "5ae3dfeae263f4a6 cell_2-cell_10",
+      "5bdfe0d2c1b8863c cell_10-cell_20",
+      "5ddd23dcb60bfc2c cell_19-cell_10",
+      "5df74f11d4dd1617 cell_10-cell_20",
+      "5e076a65cdd7a1d3 Bishop*cell_61",
+      "5f5532f79b08dd5a cell_10-cell_20",
+      "5fbe437be5f43033 cell_18-cell_10",
+      "60039e6071d97be0 Bishop*cell_28",
+      "6050a526c4a401f0 cell_20-cell_11",
+      "61a1e4267f210d0b cell_18-cell_10",
+      "61b79e17919f313a cell_11-cell_21",
+      "62a5b11ceb0e3905 cell_10-cell_20",
+      "62fdf232745e332f cell_2-cell_12",
+      "633a8afe8b1d95be cell_10-cell_20",
+      "6346f98083e8ff6c Bishop*cell_36",
+      "63fccd1a3647e79b cell_10-cell_19",
+      "64deac9c4716315b cell_10-cell_20",
+      "64fce97cd9570eba cell_20-cell_10",
+      "66f97023a542b575 cell_10-cell_20",
+      "678b852d98c89fd7 cell_10-cell_20",
+      "67cd30b9e18fe98e cell_10-cell_19",
+      "68c1913f657a6302 cell_19-cell_20",
+      "68e21d0631ec379a cell_18-cell_19",
+      "6956784e1072e0c7 cell_11-cell_19",
+      "6a58a92fcdc4b62e cell_11-cell_20",
+      "6aa825aa47560f46 Bishop*cell_28",
+      "6c8116c9e3247f35 cell_11-cell_20",
+      "6d4cff2980d07f47 Bishop*cell_10",
+      "6f2a95f462d84e89 cell_10-cell_19",
+      "70c8c1d7efeb7116 cell_10-cell_19",
+      "72422338e6441cb4 cell_10-cell_11",
+      "73069e5dc315fd86 cell_10-cell_20",
+      "734002ec1b6cc418 cell_10-cell_11",
+      "768d0b8619d6d6cb cell_18-cell_10",
+      "78a077d919b4fc93 cell_11-cell_19",
+      "7950d095cd9c60db cell_18-cell_28",
+      "7d14667345f8f985 cell_10-cell_19",
+      "7d3a6ddcb400a8fe Bishop*cell_42",
+      "7da94054e608563e cell_10-cell_19",
+      "7f4d61f2a200f1db cell_10-cell_19",
+      "7fffcd015af84e13 cell_10-cell_20",
+      "802d0ecb144a8aad cell_10-cell_18",
+      "81cd0f470dc962a7 cell_11-cell_21",
+      "82f72b4c56b5f66c cell_19-cell_11",
+      "83157dd590e906a3 Bishop*cell_28",
+      "8441e9e5ea519342 cell_10-cell_20",
+      "84ab6ab418c60628 cell_10-cell_20",
+      "853ee5bbf4f0a65c cell_18-cell_10",
+      "890c48863654be2d cell_18-cell_10",
+      "8954a2c9827e78c7 Bishop*cell_61",
+      "8988fab94c1ca8a6 cell_11-cell_19",
+      "89ffaa99904ef316 cell_10-cell_20",
+      "8b0a4f7607b029fd cell_11-cell_20",
+      "8b432cda157dfe69 cell_10-cell_19",
+      "8b538baaa81b288a cell_18-cell_10",
+      "8ba74eb62d7a38c5 cell_19-cell_10",
+      "8bb4a39ef3de7e50 cell_11-cell_12",
+      "8c720a352142d001 cell_19-cell_18",
+      "8d003417af997536 Bishop*cell_61",
+      "8d6d711833e3ce16 Bishop*cell_10",
+      "8dbc1313f72f5c4c Bishop*cell_20",
+      "8f77c3ee12e4323a cell_11-cell_12",
+      "9044eff2a8b46dda cell_19-cell_18",
+      "9164a8ab2d3f860a cell_10-cell_20",
+      "9198ac6be1218b69 Bishop*cell_28",
+      "91fc6919381430e9 cell_18-cell_28",
+      "921a3c3ce20dba3b cell_10-cell_20",
+      "92906913d3d6e82f cell_10-cell_19",
+      "96c48250941871f5 Bishop*cell_42",
+      "998129db85e35485 cell_19-cell_10",
+      "9bd881d41d8500e3 Bishop*cell_10",
+      "9d6c9ec541aeab6b cell_10-cell_20",
+      "9de4bdb265423ed9 cell_1-cell_11",
+      "a2255635e9aa5732 cell_10-cell_19",
+      "a293dd622fd57def cell_9-cell_19",
+      "a29819433cd4b615 Bishop*cell_10",
+      "a3a42df80ed5b56b cell_10-cell_18",
+      "a469bd648be7ebe5 Bishop*cell_42",
+      "a48364768413a351 cell_10-cell_20",
+      "a52b7c830f73470a Bishop*cell_19",
+      "a567250ae35b5641 Bishop*cell_42",
+      "a628bf05e4b959ca cell_20-cell_19",
+      "a6f91b1a88b1a86a cell_10-cell_20",
+      "a81e252bd2625d63 cell_19-cell_10",
+      "a963205a233a6072 cell_18-cell_28",
+      "ad1fd32ce5effea7 cell_10-cell_20",
+      "ae961eb5d0d72066 cell_10-cell_20",
+      "aee55e8344131e2f Bishop*cell_36",
+      "afa36675a616d9df cell_10-cell_19",
+      "b00e1c3f94fae0c5 cell_18-cell_28",
+      "b184030a865203f2 cell_18-cell_10",
+      "b1a211aa14c5aa20 cell_10-cell_18",
+      "b1ed113c1acc6067 cell_9-cell_18",
+      "b309fa78889fed7a cell_20-cell_28",
+      "b370cccbe6e623d9 cell_10-cell_18",
+      "b37b4e953a61d4ec cell_19-cell_27",
+      "b3d74abdea6523ac Bishop*cell_10",
+      "b3e4f10ca27ab1d7 cell_10-cell_20",
+      "b462536330d427a7 cell_1-cell_10",
+      "b49ff89ce181fe98 Bishop*cell_28",
+      "b4f81b3fe113db70 Bishop*cell_28",
+      "b53b9dd2e0b19bad cell_10-cell_19",
+      "b759288c1ff6dcb5 cell_20-cell_12",
+      "b7db541b9c996beb cell_10-cell_19",
+      "b7deca64aa44fecb cell_11-cell_19",
+      "b8792c33921ec887 cell_11-cell_10",
+      "b8ebe4d266755adf cell_11-cell_1",
+      "b9531aa388c00d35 cell_19-cell_10",
+      "b9b17f0b15090770 cell_18-cell_10",
+      "bad4578a6a1f9b36 cell_19-cell_10",
+      "bbc9724c32e1ce20 cell_11-cell_21",
+      "bcc0c639606fbb97 Bishop*cell_28",
+      "bd8ca760502aa080 cell_19-cell_10",
+      "bda29ee00d3051fb cell_20-cell_29",
+      "be77a10c57e9e5c2 cell_10-cell_11",
+      "c126798314051ab4 cell_10-cell_19",
+      "c144fac023947423 Bishop*cell_28",
+      "c23be1e7e64aed5c cell_10-cell_1",
+      "c3921c62169b8d66 cell_11-cell_10",
+      "c462cda0eac0e5c7 cell_10-cell_20",
+      "c47a57205a349250 Bishop*cell_28",
+      "c481eb83c5ae3f1e cell_1-cell_10",
+      "c49dbb1066e9a786 cell_19-cell_20",
+      "c5509a355c84dc0d Bishop*cell_36",
+      "c7f39881f8b186ec Bishop*cell_42",
+      "c904d40c2bc1e0e6 cell_10-cell_19",
+      "ca215b8ae1a9d7c8 cell_10-cell_18",
+      "ca6f16841122f4c9 cell_2-cell_10",
+      "ca7e02385631dc56 cell_10-cell_11",
+      "ca9c25ace637058d cell_19-cell_20",
+      "cacf2391b1fb5875 cell_10-cell_19",
+      "cb7f5d490740baa3 cell_10-cell_20",
+      "cc095bafbbff9de9 cell_10-cell_19",
+      "cdbb377779abd33f cell_11-cell_19",
+      "ce7d37e9a230ba82 cell_10-cell_20",
+      "cec8235473a47fea cell_10-cell_19",
+      "cefc84455e38e24c cell_19-cell_20",
+      "cff967ae88e0cb9a cell_10-cell_20",
+      "d0034d8e3941539c Bishop*cell_10",
+      "d077b8c4c17361dc cell_10-cell_20",
+      "d15e40cdf5a0d079 cell_11-cell_21",
+      "d17544ea348ee29c cell_11-cell_21",
+      "d2de1a7f4c3b7e7c Bishop*cell_36",
+      "d3ceb5c59a033965 cell_18-cell_10",
+      "d42f52b4491fe116 cell_10-cell_19",
+      "d45eb5e7ea17ee69 cell_11-cell_3",
+      "d492562512300af2 cell_20-cell_10",
+      "d534377143a4d09b cell_18-cell_10",
+      "d89f4ffebe48a7dc cell_11-cell_21",
+      "d92db7683cef6ba1 cell_11-cell_19",
+      "da07febeb0306e63 Bishop*cell_10",
+      "dd05b5d65dce0546 Bishop*cell_42",
+      "dd9c5179ac5dfb3c cell_18-cell_19",
+      "de84b1163da82fdd cell_9-cell_18",
+      "df9a695110024181 cell_18-cell_10",
+      "dfa5f355a93fda6c Bishop*cell_36",
+      "e0ea31aba0567fcc cell_11-cell_19",
+      "e155818b3dde183c cell_1-cell_10",
+      "e306d0fd8fe59741 cell_10-cell_20",
+      "e3392ae686f6c298 cell_10-cell_19",
+      "e3e299212cf1f530 Bishop*cell_42",
+      "e43755e451fddec5 cell_11-cell_12",
+      "e46dfbc3a885e5c0 cell_10-cell_19",
+      "e52898051b5d15ea cell_10-cell_20",
+      "e57066eef9d112d8 Bishop*cell_10",
+      "e586e2ffc0c83efd Bishop*cell_28",
+      "e5ee129f622b7b23 cell_10-cell_19",
+      "e5ff9fe89965fb1d cell_11-cell_21",
+      "e7403bba249e6f88 cell_10-cell_11",
+      "e7ba57f74fdb378d cell_11-cell_20",
+      "e8035462a9bc5f81 cell_11-cell_19",
+      "e89f06ae52e1a875 cell_18-cell_10",
+      "e8afc0aa1cc0a0c4 cell_10-cell_20",
+      "e93660368c41c22d cell_11-cell_12",
+      "e93b686bf2afb033 Bishop*cell_36",
+      "eb0d9002db962c0a cell_10-cell_20",
+      "eb4f5017789b6c27 cell_10-cell_20",
+      "eb519956382ecc4e Bishop*cell_61",
+      "ecbbdc75a9b2c343 Bishop*cell_61",
+      "ef0db37def46ba0d cell_10-cell_19",
+      "ef5d534b0cbafd0b cell_20-cell_10",
+      "f00f242134f11ce1 cell_19-cell_11",
+      "f10a3af39abda76c cell_20-cell_11",
+      "f1c2d66535f337c0 cell_10-cell_20",
+      "f201931ac4b0ed3e cell_1-cell_0",
+      "f2e6ba13c146c27c cell_10-cell_20",
+      "f2f2e3beed68960c cell_10-cell_20",
+      "f43f74a49fbef607 cell_11-cell_21",
+      "f5bfe8ca3650cb61 cell_10-cell_11",
+      "f5e717e7938d074b cell_10-cell_18",
+      "f6fdbcad99480c69 cell_10-cell_20",
+      "f71f68eb1ca02bdd cell_10-cell_20",
+      "f72683071e08a93f cell_11-cell_21",
+      "f7e85ab491cc67f1 cell_10-cell_20",
+      "f81d8ac8048cfa79 Bishop*cell_19",
+      "f952a66c8f52911e cell_10-cell_20",
+      "fa53664229a87e85 cell_10-cell_18",
+      "fa66b41db8549d33 Bishop*cell_42",
+      "fabcbd5054e2e7fa Bishop*cell_36",
+      "fc905c64e2889548 cell_10-cell_19",
+      "ff0655a7a2c07d3c cell_10-cell_20"
+    ]
+  },
+  {
+    "mode": "FullRandomPriorityPlacement",
+    "height": 9,
+    "seed": 319107,
+    "attacker": "First",
+    "length": 11,
+    "pieces": [
+      {
+        "cell": "cell_4",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_6",
+        "type": "Knight",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_9",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_16",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_19",
+        "type": "PromotedPawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_24",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_50",
+        "type": "Rook",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_59",
+        "type": "Lance",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Rook",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 16
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_5",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_4",
+        "to": "cell_5",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_19",
+        "to": "cell_11",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_5",
+        "to": "cell_4",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_14",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_9",
+        "to": "cell_3",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_11",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_4",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_50",
+        "to": "cell_11",
+        "promote": true,
+        "drop": null
+      },
+      {
+        "from": "cell_10",
+        "to": "cell_4",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_11",
+        "to": "cell_3",
+        "promote": false,
+        "drop": null
+      }
+    ],
+    "defenses": [
+      "01a9038bd539086b cell_4-cell_9",
+      "056c77b9ab70bd07 cell_6-cell_18",
+      "0adfd31fc5bb03be cell_9-cell_3",
+      "0e0ba7b8024498de cell_3-cell_15",
+      "0e751567e4f85d1f cell_3-cell_14",
+      "0e7fc7ab5b35a583 cell_3-cell_14",
+      "10ac55eb90552dfb cell_4-cell_9",
+      "1618feac3dba93f5 cell_3-cell_15",
+      "16546cea49bab783 cell_3-cell_15",
+      "1ae39c5dde2f6647 cell_4-cell_10",
+      "22da6cd3ad8936a7 Bishop*cell_17",
+      "24514df24e8270d7 cell_3-cell_14",
+      "26305bd59d6ae4cb cell_22-cell_3",
+      "2e44327449e32fe6 cell_9-cell_3",
+      "362eab645ad617b0 Rook*cell_14",
+      "40605294886561f9 cell_9-cell_3",
+      "4152f5c24fbd4f5e cell_9-cell_3",
+      "44ac462a104bfde0 cell_5-cell_4",
+      "4c7e143691df3282 cell_9-cell_3",
+      "4d28bd17d6a3f754 cell_9-cell_3",
+      "52528da611d166f8 cell_4-cell_3",
+      "53d7e9fe9c37690f cell_4-cell_9",
+      "568cfbcbd11e28c4 cell_4-cell_3",
+      "5719668edb6aea17 cell_5-cell_4",
+      "5826b8eb32f25bdb cell_4-cell_3",
+      "582eb9bb1f7b9c1f Silver*cell_14",
+      "59d0ef406026379a cell_9-cell_3",
+      "5eaabe173c0ab1a6 cell_5-cell_10",
+      "6c2036d72872001c cell_3-cell_15",
+      "6c76acb4410e5b2f cell_3-cell_15",
+      "6eb46af21fa00c95 cell_9-cell_3",
+      "6faa6bdb2279e0e8 cell_4-cell_3",
+      "718d568dde6c4d6e cell_3-cell_2",
+      "771ee766d9ce5994 cell_4-cell_9",
+      "7aa7faa0b82126c8 cell_9-cell_3",
+      "865c43af7a88a124 cell_9-cell_3",
+      "8bb63e413f44f54e Bishop*cell_14",
+      "8fb35fbadffa686d cell_4-cell_3",
+      "9170da7f9c286d18 cell_4-cell_9",
+      "9175e3da6f346b33 cell_3-cell_15",
+      "9978dbcea4607b87 cell_4-cell_3",
+      "9b688ab3f6df2444 Rook*cell_14",
+      "9e8526b9bec2cda8 cell_4-cell_10",
+      "9f6fc357f65ed5ae cell_9-cell_3",
+      "a3eb65b713b605b3 cell_3-cell_14",
+      "a49cde8a1bb48b18 cell_3-cell_15",
+      "a92681c83be1d6f3 cell_4-cell_9",
+      "aa7ac079cda6d2ac cell_9-cell_3",
+      "aaed2307bac55313 cell_3-cell_15",
+      "abce2a6759464ab9 Silver*cell_14",
+      "acbf9fa28c06531c cell_3-cell_14",
+      "ad3d4684fa09d2b3 cell_3-cell_14",
+      "ae2f5005fa994bf4 cell_9-cell_3",
+      "ae508c0eb6fb9e78 cell_6-cell_18",
+      "afd15ba74b3e8744 Bishop*cell_17",
+      "b3450fd635ad44a7 cell_3-cell_14",
+      "b69859cadbd976dc cell_3-cell_15",
+      "b69d0c8c3d5b50ec cell_3-cell_15",
+      "b7599ecceb4f80db cell_4-cell_3",
+      "bad43b3263025368 cell_9-cell_3",
+      "c3e2808f8fecd93a cell_4-cell_9",
+      "ca1afa50547155d5 Bishop*cell_22",
+      "cd363c13c7d9adac cell_4-cell_9",
+      "cee751f8b9e34d8b cell_3-cell_14",
+      "cef39a479c57c5e7 cell_3-cell_15",
+      "d4dcebfe731a3853 cell_9-cell_3",
+      "d7df1c7b26b59d65 cell_22-cell_3",
+      "d879096d92fdb0c1 cell_22-cell_3",
+      "dab2ff6bf7673228 cell_4-cell_10",
+      "de2b6ec0046752d0 cell_3-cell_14",
+      "df6aa162508e5ecd cell_3-cell_15",
+      "dfd5dadca1b88d38 cell_4-cell_9",
+      "e137980ac6f483aa cell_3-cell_15",
+      "e57dba26d0711ad2 cell_22-cell_3",
+      "ec35edd13d1b91d4 cell_4-cell_3",
+      "f13f4e576d0b0a72 cell_22-cell_9",
+      "f6a12318c4834695 Bishop*cell_14",
+      "f737f0000dd76063 Silver*cell_14",
+      "f73eab24cafd0a80 cell_4-cell_10",
+      "f7a4aca082c89448 cell_3-cell_15",
+      "f9b89c370297a8f7 cell_3-cell_16",
+      "fb54125c544d6546 cell_9-cell_3"
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 304185,
+    "attacker": "First",
+    "length": 11,
+    "pieces": [
+      {
+        "cell": "cell_0",
+        "type": "Lance",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_1",
+        "type": "Knight",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_4",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_8",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_9",
+        "type": "Rook",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_11",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_12",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_19",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_20",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_21",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_22",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_24",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_48",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_50",
+        "type": "Lance",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_58",
+        "type": "Knight",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_68",
+        "type": "Lance",
+        "owner": "First"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Lance",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Bishop",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 12
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_50",
+        "to": "cell_22",
+        "promote": true,
+        "drop": null
+      },
+      {
+        "from": "cell_12",
+        "to": "cell_22",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_8",
+        "to": "cell_4",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_13",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": null,
+        "to": "cell_12",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_22",
+        "to": "cell_30",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_41",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_30",
+        "to": "cell_31",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_58",
+        "to": "cell_43",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_31",
+        "to": "cell_23",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_31",
+        "promote": false,
+        "drop": "Bishop"
+      }
+    ],
+    "defenses": [
+      "01b60f7f89a4aaa8 cell_22-cell_13",
+      "02ffb9c99e4676fc cell_22-cell_13",
+      "0580ecd72214b652 cell_22-cell_13",
+      "05b84c11989349c2 cell_22-cell_13",
+      "05e83022ca5b3721 cell_14-cell_22",
+      "079371a3564c9332 Gold*cell_39",
+      "07fad80d1426c155 Gold*cell_39",
+      "0945b924e1a7ce75 cell_22-cell_23",
+      "097a04dd3cf78ca0 cell_21-cell_30",
+      "099ef135fc826e6a Gold*cell_13",
+      "0a15fba6cf1fbd1c cell_21-cell_30",
+      "0a32813ba9f83ae4 Gold*cell_31",
+      "0aa2652ed8023cb1 cell_22-cell_13",
+      "0c04292bc489b522 cell_21-cell_30",
+      "0c1816320142b813 cell_21-cell_30",
+      "0cb28fbd1540109f cell_22-cell_13",
+      "0d6a11d4068ed5a7 cell_22-cell_13",
+      "0db03170b2a7cece cell_21-cell_30",
+      "0e131e936bd73c46 Gold*cell_31",
+      "0f880798d671b1a3 cell_22-cell_14",
+      "0ffe17d6892880c1 cell_9-cell_40",
+      "1006de73b91795f5 cell_14-cell_13",
+      "10ae658faaf97bad cell_14-cell_15",
+      "11e2a0aef07d40ed cell_14-cell_13",
+      "1257293fbe290340 cell_32-cell_23",
+      "129319b972a31658 Gold*cell_23",
+      "12b409b60d4f6bda Gold*cell_31",
+      "1340c6759f6b6b3f cell_23-cell_32",
+      "1352541630e0a536 cell_22-cell_13",
+      "13a980db46312687 Gold*cell_31",
+      "154e8a3beacd8658 cell_21-cell_30",
+      "168b43354489eb9c cell_21-cell_30",
+      "16ca742116f05483 Gold*cell_31",
+      "19522f290ae116b1 cell_4-cell_12",
+      "19cee4c1964dc2d0 cell_4-cell_14",
+      "1a1284613090504c cell_14-cell_4",
+      "1a7655a0ad7fb0a0 Gold*cell_23",
+      "1ab6c07bc4924530 cell_22-cell_13",
+      "1b0d2b011b10f0af cell_22-cell_13",
+      "1d48c52a9a93dbf0 cell_22-cell_14",
+      "1d51c2391337cb46 cell_22-cell_13",
+      "1d9e4d337892ae0c cell_11-cell_3",
+      "1dd7ff652896f903 cell_22-cell_30",
+      "1e78963ff67bbcba cell_22-cell_14",
+      "1ef2ecb899ff3742 cell_14-cell_13",
+      "1fa3960c1c11eb9e Gold*cell_23",
+      "1fe7577b9452bfa4 cell_22-cell_12",
+      "216946a3316f3ef8 Gold*cell_23",
+      "2274eebc178f8a9e cell_14-cell_13",
+      "229c6a1b853f2f31 Gold*cell_23",
+      "2327014203827b0d cell_14-cell_23",
+      "242f7286835f4e27 Gold*cell_32",
+      "25d9eb188c90d012 cell_22-cell_14",
+      "26534c77079cc76a Gold*cell_23",
+      "26bcb429fc4749ec cell_22-cell_14",
+      "26d05c534a63d604 cell_22-cell_13",
+      "26db88066be2efa2 cell_14-cell_4",
+      "26e316def7aa11d5 cell_12-cell_2",
+      "26e8d4bdacfc4ade Gold*cell_15",
+      "26eda2acf0fca8a1 cell_22-cell_13",
+      "2a4081b98d2fdbfc cell_12-cell_2",
+      "2a531ca27c4bb2b3 cell_22-cell_14",
+      "2ac2cb121f9963b7 cell_22-cell_13",
+      "2b55882a8af75e38 cell_22-cell_14",
+      "2b7b7b73939c520d cell_22-cell_13",
+      "2b8695c1e832454a cell_22-cell_13",
+      "2c5613edb49b37c8 cell_4-cell_14",
+      "2d201e9d818f84b1 cell_21-cell_30",
+      "2e1a36ddfe51fa4c cell_22-cell_14",
+      "2e58463c2631ef35 cell_22-cell_13",
+      "2f6e9302bde63791 cell_9-cell_69+",
+      "2faf9af06a04867f cell_22-cell_23",
+      "311320284ab42cce cell_22-cell_13",
+      "3440e82c2e03beeb cell_24-cell_33",
+      "34631c984c1d87ab cell_14-cell_23",
+      "3485f0f6ea8933ff Gold*cell_39",
+      "3560ccd09562dcc6 cell_14-cell_13",
+      "35eaaece5539639e Gold*cell_13",
+      "361564bc1543e9ff cell_22-cell_14",
+      "36e6fed2573c64a4 Gold*cell_23",
+      "383470cc09844338 cell_22-cell_13",
+      "3862b7ef736569ea Knight*cell_30",
+      "3892152f748e241b cell_21-cell_30",
+      "38d62c8decae8ec2 cell_22-cell_30",
+      "39cbd198bfa18e3b cell_21-cell_30",
+      "3a0e7f75d85cdb7f cell_24-cell_33",
+      "3a378a8d3ce49263 cell_13-cell_23",
+      "3a553eb70f1248d8 cell_23-cell_31",
+      "3b1bb7eb3c6d861e cell_22-cell_13",
+      "3b80349f53d73e98 cell_4-cell_13",
+      "3bf54c1f78a9f6c6 cell_22-cell_13",
+      "3c33f355168191e3 Gold*cell_15",
+      "3ca671547114be61 cell_22-cell_13",
+      "3e19c32e64442c8a cell_22-cell_14",
+      "3e61b078a461ba80 cell_14-cell_22",
+      "3e73941b34b015d9 cell_14-cell_22",
+      "3fbaf862c41a857f cell_22-cell_13",
+      "3fd35647b3bd05e5 Gold*cell_32",
+      "40a2bfbc3fa7fcc6 cell_22-cell_14",
+      "4162d32c3c8ff2b4 cell_22-cell_30",
+      "41a129efe121df6a cell_23-cell_31",
+      "4286acea0f84bc46 cell_22-cell_14",
+      "4307f966133c9abc cell_14-cell_4",
+      "436876a8f40322d0 cell_14-cell_15",
+      "43d1d8433f6093db Gold*cell_23",
+      "43e26f838f75eefd cell_22-cell_30",
+      "4414f79393fdacc8 cell_22-cell_13",
+      "449aa06769f51fe4 cell_22-cell_13",
+      "44a8a93773cf63e7 cell_24-cell_33",
+      "457eed98ab7499bc cell_22-cell_14",
+      "458cf426feee7835 cell_14-cell_13",
+      "459f795e3e8c5317 cell_22-cell_14",
+      "462e72ab8c62f28f cell_14-cell_15",
+      "464955523aab0ea2 cell_14-cell_15",
+      "46f481b01b24d70c cell_22-cell_13",
+      "498e43f3e060cf7d cell_22-cell_14",
+      "499122572d8e720d cell_22-cell_21",
+      "49e4db55dcfc4827 Gold*cell_23",
+      "4a782726e2aa73b5 cell_21-cell_30",
+      "4c16d7fd75b9cd1c cell_14-cell_13",
+      "4d28df9510e229a9 cell_14-cell_15",
+      "4df4bfc8601bc9ea cell_22-cell_13",
+      "4e157d2df142f33e cell_22-cell_14",
+      "4e6f8dbd3deea753 cell_21-cell_30",
+      "4e7625bc23af9ee8 cell_32-cell_23",
+      "5055d5701330e967 cell_21-cell_30",
+      "51208a03fc56c559 cell_21-cell_30",
+      "51c5af062f781dc8 cell_14-cell_13",
+      "5263f324996d9864 cell_22-cell_13",
+      "540e847e376d892a cell_22-cell_14",
+      "55ef4e8463093397 cell_22-cell_30",
+      "561092c113b2b8b2 cell_22-cell_14",
+      "561e085a0f0cb96e cell_22-cell_14",
+      "57907955c9a42b81 cell_22-cell_13",
+      "57acd3af225a937b cell_22-cell_14",
+      "57ee86375c2e7c86 cell_22-cell_13",
+      "582b7fb4cdc2ef37 cell_14-cell_13",
+      "5989074d787f08c7 cell_14-cell_22",
+      "5a0a340ca9d44d29 Gold*cell_22",
+      "5a788a32c7c3b81f cell_22-cell_14",
+      "5aff373a3ca07344 cell_21-cell_30",
+      "5b5eb84ef71ae356 cell_22-cell_31",
+      "5baa04ead97c0501 cell_22-cell_14",
+      "5cf28f26153de13c Gold*cell_32",
+      "5d29db0bc402978f cell_30-cell_29",
+      "5d53be8e95325406 cell_32-cell_33",
+      "5e36be5e8fe07f72 cell_12-cell_13",
+      "5e38dfb05d2c109d cell_21-cell_30",
+      "5e53b5386f65480c cell_24-cell_33",
+      "5e6061ebaa4b11d3 cell_22-cell_23",
+      "5e84e58547475876 cell_21-cell_30",
+      "5ed8eb1ab504af61 cell_14-cell_22",
+      "5f3e2813839d89ee cell_22-cell_13",
+      "600d132f97c0d0eb cell_12-cell_13",
+      "60a1bc1ecb61eb9c cell_23-cell_22",
+      "60bd4fc0f05d55de cell_12-cell_22",
+      "617317ea2ee65113 cell_14-cell_15",
+      "62064a18a3d0dd22 cell_32-cell_23",
+      "62366f2d17fbe086 cell_13-cell_22",
+      "624bc019f7d3a79f cell_21-cell_30",
+      "6271c9f1f2d186e0 cell_21-cell_30",
+      "631a0ad0f12158ac cell_22-cell_13",
+      "631aea3aeb3db02b cell_13-cell_14",
+      "665fce0c52098317 cell_22-cell_14",
+      "666edc56b00cb482 cell_22-cell_30",
+      "66aaabf893ff3941 cell_22-cell_14",
+      "66c16f1ab807a56f cell_14-cell_22",
+      "67b18e34946f7947 cell_22-cell_30",
+      "694d3e9f7383ae2e cell_23-cell_13",
+      "69ba35af0b1f8688 cell_21-cell_30",
+      "6c69b58e9426899b cell_22-cell_14",
+      "6c8d7334a8007839 cell_22-cell_14",
+      "6cc940d40c3c4c5f cell_22-cell_14",
+      "6d9209abefda387a cell_13-cell_23",
+      "6ddc1a362f07406f cell_12-cell_2",
+      "6eb97b53333a467d cell_12-cell_2",
+      "6edf5226dd0f7ce1 cell_22-cell_14",
+      "6fdfbbb5730e76e1 cell_22-cell_14",
+      "701848b38fb881bf cell_23-cell_31",
+      "717e332aaacd6f3c cell_14-cell_6",
+      "71e2347a860cd6ad cell_14-cell_13",
+      "721ca43e2ad28c31 cell_22-cell_13",
+      "72d044c6d6206b14 cell_14-cell_15",
+      "73276966ab70ac8d Gold*cell_31",
+      "73780359df7be9ce cell_21-cell_30",
+      "7456d3a74dbd1752 cell_23-cell_33",
+      "7534176dee10a0ae Gold*cell_23",
+      "7724157d3ea07907 cell_22-cell_13",
+      "7793be935603e751 cell_22-cell_21",
+      "77ed6c2b49194413 cell_22-cell_14",
+      "79262df8f57f03ef cell_22-cell_14",
+      "79dafcca7d63d15c cell_22-cell_14",
+      "7a53c9c35306e425 cell_14-cell_4",
+      "7a7dc69fe0c383a8 cell_22-cell_14",
+      "7b790b81e16a0c08 cell_2-cell_12",
+      "7be508389221f3d6 cell_14-cell_15",
+      "7c7ccc7c3f309449 cell_13-cell_4",
+      "7c8ffefe434e9140 Gold*cell_23",
+      "7cf087c8b2c108fd cell_22-cell_13",
+      "7d656d0214993214 Gold*cell_39",
+      "7d6652df7df12c8f cell_22-cell_21",
+      "7dc0e9a1bdf4ba85 cell_22-cell_13",
+      "7e604c643e3cacdb cell_21-cell_30",
+      "7ea1b0eeaeefd9a8 cell_21-cell_30",
+      "7ea61a83744bf1ea cell_22-cell_13",
+      "7f99441ee307d808 cell_22-cell_13",
+      "7fe2650df51efb71 cell_23-cell_14",
+      "80e89a7fda4b1d33 cell_14-cell_22",
+      "817fc4823ec4b3dc cell_22-cell_13",
+      "8187b2ce11c6e0f0 cell_22-cell_23",
+      "8208749cde33eafa cell_22-cell_14",
+      "8285e388749753a8 cell_22-cell_14",
+      "8308514ea38f6b23 Gold*cell_14",
+      "83c73f8ef2d98944 cell_14-cell_15",
+      "83dab37348deaec7 Gold*cell_23",
+      "8485cfd1e0b5111f cell_22-cell_13",
+      "85521fde44d28f5b cell_14-cell_15",
+      "856a022bd4ad6248 cell_14-cell_23",
+      "8589ce4eb229beb9 Gold*cell_23",
+      "868c4825121e4755 cell_14-cell_15",
+      "86ee775ca6bfd92e cell_22-cell_14",
+      "879092db2d83b6be cell_22-cell_14",
+      "87c1379e059231e9 Gold*cell_32",
+      "884ea17e01cfd8f7 Gold*cell_31",
+      "88669836ef45f794 cell_23-cell_22",
+      "89b2eb1c52dc4c6e cell_22-cell_13",
+      "89c49ae46db29d12 cell_14-cell_15",
+      "8a479ae342843dab cell_22-cell_14",
+      "8a5bfe32a82586f1 cell_12-cell_13",
+      "8a7084d18e91a696 cell_21-cell_30",
+      "8a8316afae926dd8 cell_14-cell_15",
+      "8b6a3f3f77f5923f cell_23-cell_31",
+      "8ba5367e1d91935b cell_22-cell_14",
+      "8cc91ba67895ece2 cell_14-cell_22",
+      "8cdc19a945427f7b cell_22-cell_14",
+      "8d111690ab415908 Gold*cell_31",
+      "8d7304e4c98e22b4 cell_22-cell_13",
+      "8effefdb32db6006 cell_14-cell_23",
+      "9053330b409dc984 Gold*cell_39",
+      "906e4ab67da72a57 cell_22-cell_13",
+      "907847ec591e99a4 cell_14-cell_15",
+      "91f18175354e5bf0 cell_14-cell_13",
+      "92b514c1d11ccb5b cell_21-cell_30",
+      "92e0f4ce8e84e1a0 cell_4-cell_14",
+      "946128c53d07c0bc Gold*cell_13",
+      "94c69e54959e6007 Gold*cell_31",
+      "94f84c24ff1d9ec1 cell_22-cell_30",
+      "95b30c5e70ee6a18 cell_14-cell_22",
+      "964f2fd0042b4a77 cell_14-cell_23",
+      "9745543bfb045a05 cell_22-cell_12",
+      "97ad31a043096753 Gold*cell_31",
+      "9802404a79cd5e5f Gold*cell_13",
+      "9873197e0b5d0f27 cell_4-cell_12",
+      "99e7eb87be740934 cell_23-cell_13",
+      "9b913db9ed9ec055 cell_22-cell_13",
+      "9c493957ee622502 cell_14-cell_22",
+      "9cf9e39f42694ac4 cell_21-cell_30",
+      "9cfdb51358c2e043 cell_14-cell_24",
+      "9d4674c64f98e2ab cell_22-cell_14",
+      "9e6f2622cab88e25 cell_21-cell_30",
+      "9fccfaebf67c5ccf cell_22-cell_13",
+      "a193755c5ba50289 cell_22-cell_13",
+      "a2a34f1894c58427 Gold*cell_23",
+      "a2fb3ebc32af9e65 cell_22-cell_14",
+      "a4488875005687a5 cell_22-cell_13",
+      "a5ced5147cdfc855 cell_22-cell_14",
+      "a655cdb5ff54dba4 cell_13-cell_14",
+      "a7ddc82031bad1a7 Gold*cell_31",
+      "a7e4702ca07e4cc7 Gold*cell_39",
+      "a833c2b137618464 cell_22-cell_13",
+      "a84211ba46d1f368 cell_22-cell_14",
+      "a8b478ecb2e68ec4 cell_22-cell_13",
+      "a962ce07264ec0fc cell_21-cell_30",
+      "a9b5a3f7396ab7be cell_21-cell_30",
+      "a9d2feefb88d0a8c cell_14-cell_23",
+      "ab89b209db043f36 cell_14-cell_22",
+      "abd827e96187b34c Gold*cell_23",
+      "ac4555066ddcd16e Gold*cell_23",
+      "ad746bd5c68b302d cell_22-cell_13",
+      "afaf602560a00445 Gold*cell_23",
+      "afb991b5528c85ad cell_22-cell_14",
+      "b057045f90770a5d cell_23-cell_14",
+      "b05a2d04f30349ff cell_22-cell_13",
+      "b05e6873a6c6e376 cell_12-cell_4",
+      "b1d3baf16b1cc043 cell_22-cell_30",
+      "b22206005642a9e9 cell_22-cell_13",
+      "b3d20445c5df3167 cell_14-cell_15",
+      "b417a5713fe55c41 cell_22-cell_13",
+      "b526f6e9f947e39e Gold*cell_39",
+      "b563c010a83a183e cell_21-cell_30",
+      "b5666e329c25c31d cell_22-cell_21",
+      "b5e10fc5de3f2df3 cell_22-cell_23",
+      "b6d7965a4fc48898 cell_22-cell_14",
+      "b7e750057e35ce22 cell_22-cell_32",
+      "b7ebb07e46251feb cell_14-cell_4",
+      "b7f1aab58cb99f37 Gold*cell_37",
+      "b82103b081b3bf6a cell_22-cell_13",
+      "b8d16079c47853e1 cell_13-cell_12",
+      "b9b12189d79836e0 cell_22-cell_32",
+      "bb97d3a61dd5e4f7 Gold*cell_32",
+      "bc54ebbc2ee3b74d Gold*cell_39",
+      "bc7a940031ebb039 cell_11-cell_21",
+      "bd52caaad93d8fa1 cell_22-cell_13",
+      "bdac0096823cd23f Gold*cell_13",
+      "bdb0b1b44a2ebb08 cell_21-cell_30",
+      "be3608cc95083cef cell_22-cell_13",
+      "be5dde4d72e32559 cell_22-cell_14",
+      "be76c7d6da8a7a33 Gold*cell_37",
+      "bea7fb8964e33c86 cell_14-cell_15",
+      "bf7942247c620626 cell_12-cell_4",
+      "c079e27d7340956b cell_12-cell_4",
+      "c0cc56de9ae3d21a cell_11-cell_21",
+      "c0cd14de44de46ce Gold*cell_15",
+      "c0fb31709c8b9fc9 cell_12-cell_13",
+      "c2f752dd70b7db87 cell_22-cell_13",
+      "c30c7c1e51d2a739 cell_14-cell_15",
+      "c394f55794d251c1 cell_21-cell_30",
+      "c3e7993a2fff6c59 cell_22-cell_14",
+      "c7158f48df744a0a cell_22-cell_13",
+      "c7da34da2430a8d9 cell_4-cell_13",
+      "c91abc8b8adeebef cell_4-cell_12",
+      "cad1ced1cd6d8b80 cell_32-cell_23",
+      "cb804eadd057c60f cell_14-cell_13",
+      "cb9cddbf0f302a7c cell_22-cell_13",
+      "cd82785fa35d5795 cell_22-cell_14",
+      "cd84b1663286600f Gold*cell_13",
+      "cdaf8d4ea202ca9d cell_13-cell_3",
+      "ce25f0c73f304bbd cell_22-cell_31",
+      "ce29e2b6c397d6a6 cell_22-cell_14",
+      "ce371f0790a693df cell_22-cell_14",
+      "ce6b620e89bf4b19 cell_22-cell_14",
+      "ce8279523ce42172 cell_21-cell_30",
+      "ceb48e5f38d7d4dd cell_22-cell_13",
+      "cf48d6631e3da25f Gold*cell_31",
+      "cf687670bf68cbdb Gold*cell_12",
+      "cfe81e54bdcabeb3 cell_22-cell_14",
+      "d2efdc5f57f070b0 cell_22-cell_14",
+      "d5011a0b99a5121a cell_12-cell_13",
+      "d5e7256c54a776a2 Gold*cell_31",
+      "d607de6f36ef5c82 cell_22-cell_14",
+      "d717bfdaf41c9810 cell_14-cell_22",
+      "d7a5375db1c98c70 cell_22-cell_14",
+      "d8171a82a4810856 Gold*cell_23",
+      "d86d3b95a70456ad cell_9-cell_40",
+      "d9c3c049360a286a cell_14-cell_15",
+      "dac12b2a42204fef cell_14-cell_13",
+      "db0f595cb576b44a Gold*cell_23",
+      "db3da4a521ad3130 cell_22-cell_32",
+      "db94b3437e070f4a cell_4-cell_12",
+      "dc577d8b58a2c33d cell_22-cell_13",
+      "dda5d12d1087217b Gold*cell_13",
+      "de2f90cdaf6d99f3 cell_22-cell_13",
+      "de3e20363003b80a cell_14-cell_15",
+      "deec4820b4a9947d cell_4-cell_5",
+      "df12ee01a35f7c89 cell_14-cell_22",
+      "df64d4b59066c731 Gold*cell_32",
+      "dfcbeddcbf6c9ccc Gold*cell_13",
+      "e16bf915cf8024cb cell_22-cell_14",
+      "e23bed1be554861d cell_14-cell_15",
+      "e243e29dcf11a2ae cell_13-cell_14",
+      "e27a438e11c87e1c cell_22-cell_14",
+      "e2987ac2835f9a16 cell_22-cell_13",
+      "e2be3c476e373bce Bishop*cell_39",
+      "e2f141aac1f61418 cell_12-cell_22",
+      "e30efc1d77726962 cell_22-cell_14",
+      "e37c8cc281963b42 cell_11-cell_21",
+      "e3e9b7ae5840b291 Gold*cell_39",
+      "e40285f260685a84 cell_14-cell_15",
+      "e459dd0261447d5b cell_9-cell_40",
+      "e4d0c96783f91c28 Gold*cell_39",
+      "e4e46f731246d8c7 cell_22-cell_13",
+      "e5e80489cbb66af1 cell_4-cell_12",
+      "e5f358d4031b42ea cell_21-cell_30",
+      "e736a13556603466 cell_32-cell_33",
+      "e93b6301a1325124 cell_22-cell_12",
+      "ea4b46799d44dd12 cell_22-cell_13",
+      "ea806e38fdb52f38 cell_4-cell_12",
+      "eb5051e7e2b26fc3 cell_22-cell_13",
+      "eb9b394638fa37b9 cell_23-cell_31",
+      "ed2501032fd588bc cell_22-cell_13",
+      "edcd29ccf0303205 cell_14-cell_15",
+      "ee0f05d6afcde51f cell_22-cell_13",
+      "eead82c6c4e3b534 cell_22-cell_13",
+      "ef0ba8f5f147c944 cell_14-cell_15",
+      "ef891a58b341700f cell_22-cell_30",
+      "ef8b6f3286329e41 cell_22-cell_14",
+      "efeab1d2db19d9a4 cell_12-cell_13",
+      "efebe768434990bc cell_22-cell_14",
+      "eff70c9c055e7960 cell_22-cell_13",
+      "f02bd6366b244d78 cell_12-cell_2",
+      "f0bca5e4597a4ced cell_14-cell_22",
+      "f0f5119e262858cc cell_22-cell_13",
+      "f14737d1d9e5171b cell_4-cell_12",
+      "f35abca3ff6e1c24 cell_24-cell_33",
+      "f5063301d6f5e733 cell_22-cell_13",
+      "f57a3806e459e878 cell_22-cell_14",
+      "f5f1ee40610c0e0a cell_4-cell_5",
+      "f6608077fbff7fa2 cell_4-cell_12",
+      "f6a2320a7b3393d8 cell_21-cell_30",
+      "f6d12234948ef674 Gold*cell_31",
+      "f7542252fc75e788 cell_21-cell_30",
+      "f763cce4e38e27e4 Gold*cell_31",
+      "f8354f690f192002 Gold*cell_39",
+      "f92951680816975d cell_22-cell_13",
+      "f9c996afa12597d6 cell_22-cell_30",
+      "f9da7de8639ce6fb Gold*cell_39",
+      "fa831f4d00cae563 cell_14-cell_15",
+      "fa90bfbf6da031c0 cell_14-cell_15",
+      "fac63eeb34488799 cell_22-cell_14",
+      "faf37113d025d022 cell_21-cell_30",
+      "fb248ba1640235e0 cell_22-cell_13",
+      "fbf2d57a553cd651 cell_14-cell_23",
+      "fc60d33ed45063a6 Gold*cell_31",
+      "fd13ba297b820ae7 Gold*cell_39",
+      "ff8d12ffd44ed48b cell_14-cell_4"
+    ]
+  },
+  {
+    "mode": "FullRandomPriorityPlacement",
+    "height": 9,
+    "seed": 325169,
+    "attacker": "First",
+    "length": 13,
+    "pieces": [
+      {
+        "cell": "cell_4",
+        "type": "PromotedLance",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_6",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_8",
+        "type": "Rook",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_9",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_14",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_15",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_17",
+        "type": "Horse",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_21",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_23",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_27",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_28",
+        "type": "Horse",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_35",
+        "type": "Knight",
+        "owner": "Second"
+      }
+    ],
+    "hands": [
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 15
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 3
+      }
+    ],
+    "solution": [
+      {
+        "from": "cell_4",
+        "to": "cell_9",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_15",
+        "to": "cell_22",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_15",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_21",
+        "to": "cell_15",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_9",
+        "to": "cell_15",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_22",
+        "to": "cell_15",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_3",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_15",
+        "to": "cell_22",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_15",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_22",
+        "to": "cell_29",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_6",
+        "to": "cell_31",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_30",
+        "promote": false,
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_17",
+        "to": "cell_30",
+        "promote": false,
+        "drop": null
+      }
+    ],
+    "defenses": [
+      "04b4040fed5b4262 cell_21-cell_15",
+      "06e21f4223e20f92 cell_21-cell_15",
+      "0a01a542bdf2361a cell_22-cell_29",
+      "0ef4e21fdf458dce cell_29-cell_22",
+      "1196750877392541 cell_23-cell_15",
+      "16705ebfb707e721 cell_22-cell_23",
+      "1785e46af7375c1d cell_22-cell_21",
+      "2624d71a587c9c92 cell_23-cell_15",
+      "32b5256aad6be632 cell_22-cell_23",
+      "33f5ed0380151438 cell_15-cell_2",
+      "3552a6e544da27fb cell_29-cell_22",
+      "3a625f8a9af2e293 cell_2-cell_1",
+      "3b9729febef9fe13 cell_15-cell_2",
+      "3c0096fa423f39a9 cell_15-cell_23",
+      "3e258350f53da205 cell_28-cell_36",
+      "4250f8eadfb044a4 cell_15-cell_9",
+      "44c465791dcd98fc cell_15-cell_14",
+      "45eb2a3434b8a4d7 cell_23-cell_15",
+      "5317fdcb4f5e8ece Gold*cell_5",
+      "59b3d75104c665e1 cell_22-cell_29",
+      "64f4087da359448b cell_15-cell_21",
+      "6a972e8dbd121e69 Gold*cell_5",
+      "810f82a8b69d8c22 cell_22-cell_23",
+      "81ecc2c009b66382 cell_29-cell_22",
+      "85b8c96ff37ec47a cell_2-cell_1",
+      "8bbac586b58f212f cell_2-cell_1",
+      "8fb68615afb907f6 cell_22-cell_21",
+      "96ecf23c1b96c8bc cell_23-cell_22",
+      "9763266f1fbe66b8 cell_8-cell_2",
+      "99272a56dae6a827 cell_21-cell_15",
+      "9a4451ef03b7a823 cell_23-cell_29",
+      "9aa641c7bbe927f9 cell_15-cell_22",
+      "9d6bd2c54380e079 cell_21-cell_15",
+      "a4982c531adef582 cell_15-cell_21",
+      "b1af1e731ab7ed5c cell_23-cell_29",
+      "b40d4f695484d392 cell_29-cell_22",
+      "b6f8c71a813af7db cell_15-cell_2",
+      "b8f037467042c03c cell_22-cell_29",
+      "bb6463aa877616b1 cell_22-cell_21",
+      "c4215c068d4d3e30 cell_28-cell_37",
+      "c61d76edfddbd860 cell_2-cell_1",
+      "c954dea064932b15 cell_15-cell_22",
+      "cbd7ea534f14a08b cell_23-cell_15",
+      "d365d566420a0aed cell_23-cell_29",
+      "d7b006b01373b295 cell_8-cell_5",
+      "dd28ee18f28f1ae5 cell_29-cell_22",
+      "ddadf5d42a605503 cell_23-cell_15",
+      "e2c4cc3846fb8302 cell_23-cell_15",
+      "eb79891d90159eb1 cell_28-cell_23",
+      "f4800bc9c844e1e0 cell_22-cell_29",
+      "f530fc7953e3c375 cell_8-cell_2",
+      "f5e9a15ae63fde1f cell_22-cell_21",
+      "f9f8477193740aef cell_14-cell_20"
+    ]
+  }
+]

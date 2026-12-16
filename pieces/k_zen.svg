@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" data-name="レイヤー 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 81.17 97.48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: url(#_名称未設定グラデーション_23);
+      }
+    </style>
+    <linearGradient id="_名称未設定グラデーション_23" data-name="名称未設定グラデーション 23" x1="40.58" y1="99.72" x2="40.58" y2="-36.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff8728"/>
+      <stop offset=".31" stop-color="#ff7028"/>
+      <stop offset=".79" stop-color="#ff5128"/>
+    </linearGradient>
+  </defs>
+  <polygon class="cls-2" points="76.61 24.01 40.58 0 4.56 24.01 0 97.48 40.58 97.48 81.17 97.48 76.61 24.01"/>
+  <path class="cls-1" d="M55.24,67.19h-29.08v-3.64h12.18v-4.12h-9.42v-3.54h9.42v-3.95h-7.69v-2.72c-1.22.85-2.52,1.67-3.81,2.38-.51-.95-1.7-2.45-2.58-3.26,5.85-2.99,11.36-8.23,13.88-12.45h4.25c3.64,5.24,9.22,9.73,14.66,12.04-1.05,1.02-2.01,2.38-2.75,3.64-1.22-.68-2.45-1.43-3.67-2.28v2.65h-7.99v3.95h9.56v3.54h-9.56v4.12h12.62v3.64ZM31.87,48.34h17.38c-3.54-2.58-6.8-5.71-8.81-8.43-1.91,2.75-5,5.82-8.57,8.43Z"/>
+</svg>
