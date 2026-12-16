@@ -21,7 +21,8 @@
     },
   };
 
-  // 来た道: ビラの QR は ?from=flyer（貼った場所を分けるなら ?from=flyer-yoshida）、共有のリンクは ?from=share
+  // 来た道: ビラの QR は ?from=flyer（貼った場所を分けるなら ?from=flyer-yoshida）、
+  // 自分たちの SNS の投稿は ?from=sns（?from=sns-x のように分けられる）、遊んだ人の共有のリンクは ?from=share
   const [source, ...rest] = (params.get('from') || '').split('-');
   const place = rest.join('-');
   const config = {
@@ -32,6 +33,7 @@
   // 自動で送られるページビューは config や set の page_location を見ないので、URL そのものを書きかえる
   const utm = {
     flyer: { utm_source: 'flyer', utm_medium: 'qr', utm_campaign: place || 'flyer' },
+    sns: { utm_source: 'sns', utm_medium: 'social', utm_campaign: place || 'sns' },
     share: { utm_source: 'share', utm_medium: 'social', utm_campaign: 'share' },
   }[source];
   let campaignUrl = '';

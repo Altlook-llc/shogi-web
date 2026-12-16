@@ -33,7 +33,7 @@ const buttons = {
 
 // ---------------------------------------------------------------- Worker とのやり取り
 
-const worker = new Worker('worker.js', { type: 'module' });
+const worker = new Worker(/\/s\/\d+/.test(location.pathname) ? 'worker.js?set=s' : 'worker.js', { type: 'module' });
 let nextId = 1;
 const pending = new Map();
 worker.onmessage = (event) => {
@@ -77,13 +77,17 @@ function pieceImage(type, owner) {
 
 // ---------------------------------------------------------------- 状態
 
-// 問題番号: /q/12/ の形（ビラの QR）か ?q=12。無ければ 1 問目
+// 問題番号: /q/12/ の形（ビラの QR）か ?q=12。無ければ 1 問目。/s/3/ は SNS 用の問題で、番号も問題も別
 const params = new URLSearchParams(location.search);
-const pathMatch = location.pathname.match(/\/q\/(\d+)/);
-const number = Math.max(1, parseInt(pathMatch ? pathMatch[1] : (params.get('q') || '1'), 10) || 1);
+const pathMatch = location.pathname.match(/\/([qs])\/(\d+)/);
+const sns = pathMatch !== null && pathMatch[1] === 's';
+const number = Math.max(1, parseInt(pathMatch ? pathMatch[2] : (params.get('q') || '1'), 10) || 1);
 const index = number - 1;
+const puzzleId = sns ? `s${number}` : number; // 終えた問題の記録と計測で使う
+const puzzleName = sns ? `SNS 第${number}問` : `第${number}問`;
+const puzzlePath = sns ? `s/${number}/` : `q/${number}/`;
 let total = 0;
-let lengths = []; // 問題ごとの手数
+let lengths = []; // q/番号 の問題ごとの手数
 
 let state = null;
 let selected = null; // { cell: id } または { drop: type }
@@ -132,7 +136,7 @@ function noteSolved() {
 
 /** 計測（analytics.js）に問題の番号と手数を付けて送る。読み込めていなくても遊べるようにする。 */
 function note(name, values) {
-  if (typeof track === 'function') track(name, { puzzle: number, puzzle_length: lengths[index], ...values });
+  if (typeof track === 'function') track(name, { puzzle: puzzleId, puzzle_length: state ? state.length : 0, ...values });
 }
 
 // ---------------------------------------------------------------- アプリへの案内
@@ -156,19 +160,19 @@ try {
 } catch (e) { /* 保存できない設定のブラウザ: このページの分だけ数える */ }
 
 function noteFinished() {
-  if (finished.has(number)) return;
-  finished.add(number);
+  if (finished.has(puzzleId)) return;
+  finished.add(puzzleId);
   note('puzzle_finished', { finished_count: finished.size });
   try {
     localStorage.setItem(FINISHED_KEY, JSON.stringify([...finished]));
   } catch (e) { /* 同上 */ }
 }
 
-/** 次に出す問題。少しだけ長い手数（上限あり）で、まだ終えていないもの。無ければ 0。 */
+/** 次に出す問題（SNS 用の問題からも q/番号 へ進む。まだ投稿していない問題を見せないため）。少しだけ長い手数（上限あり）で、まだ終えていないもの。無ければ 0。 */
 function chooseNext() {
-  const want = Math.min(NEXT_MAX_LENGTH, lengths[index] + 2);
+  const want = Math.min(NEXT_MAX_LENGTH, state.length + 2);
   const open = lengths.map((length, i) => ({ length, n: i + 1 }))
-    .filter((p) => p.length <= NEXT_MAX_LENGTH && p.n !== number && !finished.has(p.n));
+    .filter((p) => p.length <= NEXT_MAX_LENGTH && (sns || p.n !== number) && !finished.has(p.n));
   if (open.length === 0) return 0;
   const gap = Math.min(...open.map((p) => Math.abs(p.length - want)));
   const near = open.filter((p) => Math.abs(p.length - want) === gap);
@@ -190,6 +194,12 @@ function renderNext(done) {
   if (done) noteFinished();
   const next = document.getElementById('next');
   const promo = document.getElementById('promo');
+  if (!guideToApp && sns) {
+    if (done && !nextNumber) nextNumber = chooseNext();
+    next.hidden = !(done && nextNumber);
+    next.href = `q/${nextNumber}/`;
+    return;
+  }
   if (!guideToApp) {
     next.hidden = !(done && number < total);
     next.href = `q/${number + 1}/`;
@@ -579,8 +589,8 @@ function statusMessage() {
 
 function render() {
   if (!state || !state.cells) return;
-  document.getElementById('number').textContent = `第 ${number} 問`;
-  document.title = `第${number}問 ${state.length}手詰め | ぐちゃぐちゃ将棋`;
+  document.getElementById('number').textContent = sns ? `SNS 第 ${number} 問` : `第 ${number} 問`;
+  document.title = `${puzzleName} ${state.length}手詰め | ぐちゃぐちゃ将棋`;
   document.getElementById('length').textContent = `${state.length}手詰め`;
   document.getElementById('remaining').textContent = state.status === 'playing' ? `残り ${state.remaining} 手` : '';
   renderHand(document.getElementById('defender-hand'), 'defender');
@@ -812,11 +822,11 @@ function hintLabel() {
 }
 
 function shareUrl() {
-  return `${location.origin}/q/${number}/?from=share`;
+  return `${location.origin}/${puzzlePath}?from=share`;
 }
 
 function shareText() {
-  return `${SITE_NAME}の詰将棋 第${number}問（${state.length}手詰め）を${formatTime(record.solvedMs)}で解いた！ ${hintLabel()}\n#${SITE_NAME} #詰将棋`;
+  return `${SITE_NAME}の詰将棋 ${puzzleName}（${state.length}手詰め）を${formatTime(record.solvedMs)}で解いた！ ${hintLabel()}\n#${SITE_NAME} #詰将棋`;
 }
 
 /** 共有用の画像（4:5 の縦長）。問題の最初の局面に、番号・手数・解いた時間を重ねる。 */
@@ -838,7 +848,7 @@ function shareCard() {
   g.fillText(`${SITE_NAME} 詰将棋`, W / 2, 90);
   g.fillStyle = C['--ink'];
   g.font = font(800, 76);
-  g.fillText(`第${number}問・${state.length}手詰め`, W / 2, 190);
+  g.fillText(`${puzzleName}・${state.length}手詰め`, W / 2, 190);
   g.fillStyle = C['--accent'];
   g.font = font(800, 60);
   g.fillText(`${formatTime(record.solvedMs)}で解いた！`, W / 2, 280);
@@ -904,7 +914,7 @@ function shareCard() {
   g.fillText('この問題、解ける？', W / 2, H - 95);
   g.fillStyle = C['--muted'];
   g.font = font(500, 32);
-  g.fillText(`${location.host}/q/${number}/`, W / 2, H - 45);
+  g.fillText(`${location.host}/${puzzlePath}`, W / 2, H - 45);
   return card;
 }
 
@@ -922,7 +932,7 @@ async function shareNative() {
   const text = shareText();
   const url = shareUrl();
   const blob = await cardBlob();
-  const file = blob ? new File([blob], `gucha-tsume-${number}.png`, { type: 'image/png' }) : null;
+  const file = blob ? new File([blob], `gucha-tsume-${puzzleId}.png`, { type: 'image/png' }) : null;
   try {
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
       // 画像付きだと URL の欄を捨てるアプリがあるので、文の中にも URL を入れる
@@ -969,7 +979,7 @@ document.getElementById('share-image').addEventListener('click', async () => {
   if (!blob) return;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `gucha-tsume-${number}.png`;
+  a.download = `gucha-tsume-${puzzleId}.png`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 });

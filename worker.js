@@ -3,7 +3,9 @@
 import { dotnet } from './_framework/dotnet.js';
 
 let api = null;
-let lengths = []; // 問題ごとの手数
+let lengths = []; // q/番号 の問題の手数（「次の問題へ」で選ぶのに使う）
+// ?set=s のときは SNS 用の問題（s/番号）。ふだんは q/番号 の問題
+const forSns = new URLSearchParams(self.location.search).get('set') === 's';
 
 const ready = (async () => {
     const { getAssemblyExports, getConfig } = await dotnet.create();
@@ -11,7 +13,7 @@ const ready = (async () => {
     api = exports.TsumeWebSession;
     const json = await (await fetch('puzzles.json')).text();
     lengths = JSON.parse(json).map((p) => p.length);
-    return api.LoadPuzzles(json);
+    return api.LoadPuzzles(forSns ? await (await fetch('sns_puzzles.json')).text() : json);
 })();
 
 self.onmessage = async (event) => {
