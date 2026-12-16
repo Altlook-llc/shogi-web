@@ -3,12 +3,14 @@
 import { dotnet } from './_framework/dotnet.js';
 
 let api = null;
+let lengths = []; // 問題ごとの手数
 
 const ready = (async () => {
     const { getAssemblyExports, getConfig } = await dotnet.create();
     const exports = await getAssemblyExports(getConfig().mainAssemblyName);
     api = exports.TsumeWebSession;
     const json = await (await fetch('puzzles.json')).text();
+    lengths = JSON.parse(json).map((p) => p.length);
     return api.LoadPuzzles(json);
 })();
 
@@ -18,6 +20,10 @@ self.onmessage = async (event) => {
         const count = await ready;
         if (fn === 'Count') {
             self.postMessage({ id, result: count });
+            return;
+        }
+        if (fn === 'Lengths') {
+            self.postMessage({ id, result: lengths });
             return;
         }
         const started = performance.now();

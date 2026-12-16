@@ -12,8 +12,13 @@ const PIECE_NAME = {
   Pawn: '歩', Lance: '香車', Knight: '桂馬', Silver: '銀', Gold: '金', Bishop: '角', Rook: '飛車', King: '玉',
   PromotedPawn: 'と金', PromotedLance: '成香', PromotedKnight: '成桂', PromotedSilver: '成銀', Horse: '馬', Dragon: '龍',
 };
-const DEFENDER_DELAY_MS = 350;
+// 動きの長さと間はアプリと同じ（GameView.gd の MOVE_ANIM_DURATION・CPU_TURN_DELAY・HINT_*、Node2d.cs の TsumeAnswerStepMs）
+const MOVE_MS = 300;
+const DEFENDER_DELAY_MS = 120;
 const ANSWER_STEP_MS = 700;
+const HINT_BEFORE_MS = 800;
+const HINT_AFTER_MS = 1400;
+const THINKING_NOTICE_MS = 250; // 玉方の読みがこれより長いときだけ「考えています」を出す
 
 const canvas = document.getElementById('board');
 const ctx = canvas.getContext('2d');
@@ -78,11 +83,15 @@ const pathMatch = location.pathname.match(/\/q\/(\d+)/);
 const number = Math.max(1, parseInt(pathMatch ? pathMatch[1] : (params.get('q') || '1'), 10) || 1);
 const index = number - 1;
 let total = 0;
+let lengths = []; // 問題ごとの手数
 
 let state = null;
 let selected = null; // { cell: id } または { drop: type }
-let hint = null;
+let hint = null; // ヒントの間だけ { ply, view: 見せる局面 }
 let busy = false;
+let thinking = false;
+let moving = null; // 動いている途中の駒 { from, to, began }
+let runId = 0; // 始め直すたびに増やす（前の再生の続きを止めるため）
 let answerTimer = 0;
 let cellRects = new Map();
 let pendingPromotion = null;
@@ -118,16 +127,97 @@ function noteSolved() {
   record.solvedMs = record.activeMs;
 }
 
-function targets() {
+// ---------------------------------------------------------------- アプリへの案内
+
+// Web で続けて遊べる数。これだけ終えたら「次の問題へ」の代わりにアプリへの案内を出す。
+// ビラの QR や共有のリンクで開いた問題は、この数を超えていても遊べる（止めるのは「次の問題へ」だけ）
+const FREE_PUZZLES = 3;
+const NEXT_MAX_LENGTH = 5; // 「次の問題へ」で出す問題の手数の上限（長い問題には飛ばさない）
+const FINISHED_KEY = 'tsume_finished';
+
+// この端末で行けるストアがあるときだけ案内する（無いうちは止めずに次々遊べる）。?debug&app は確認用
+// （typeof と下の catch は、更新直後に古い index.html や worker.js が端末に残っていても止まらないように）
+const guideToApp = (typeof appStoreUrl === 'function' && appStoreUrl() !== '') || (params.has('debug') && params.has('app'));
+if (guideToApp) document.getElementById('app').classList.add('store-small');
+let nextNumber = 0; // 案内中の「次の問題」（一度決めたら、このページでは変えない）
+
+/** 終えた問題の番号（解いた・答えを見た）。この端末のブラウザにだけ残す。 */
+const finished = new Set();
+try {
+  for (const n of JSON.parse(localStorage.getItem(FINISHED_KEY) || '[]')) finished.add(n);
+} catch (e) { /* 保存できない設定のブラウザ: このページの分だけ数える */ }
+
+function noteFinished() {
+  if (finished.has(number)) return;
+  finished.add(number);
+  try {
+    localStorage.setItem(FINISHED_KEY, JSON.stringify([...finished]));
+  } catch (e) { /* 同上 */ }
+}
+
+/** 次に出す問題。少しだけ長い手数（上限あり）で、まだ終えていないもの。無ければ 0。 */
+function chooseNext() {
+  const want = Math.min(NEXT_MAX_LENGTH, lengths[index] + 2);
+  const open = lengths.map((length, i) => ({ length, n: i + 1 }))
+    .filter((p) => p.length <= NEXT_MAX_LENGTH && p.n !== number && !finished.has(p.n));
+  if (open.length === 0) return 0;
+  const gap = Math.min(...open.map((p) => Math.abs(p.length - want)));
+  const near = open.filter((p) => Math.abs(p.length - want) === gap);
+  return near[number % near.length].n;
+}
+
+/** 縦長の盤では「次の問題へ」や案内が画面の下に隠れるので、出たときに 1 回だけ見えるところまで送る。 */
+let nextShown = false;
+function revealNext() {
+  const el = ['promo', 'next'].map((id) => document.getElementById(id)).find((e) => e && !e.hidden);
+  if (el && !nextShown && el.getBoundingClientRect().bottom > window.innerHeight) {
+    el.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  }
+  nextShown = !!el;
+}
+
+/** 解けた（答えを見た）あとの「次の問題へ」と、アプリへの案内を出し分ける。 */
+function renderNext(done) {
+  if (done) noteFinished();
+  const next = document.getElementById('next');
+  const promo = document.getElementById('promo');
+  if (!guideToApp) {
+    next.hidden = !(done && number < total);
+    next.href = `q/${number + 1}/`;
+    return;
+  }
+
+  if (done && !nextNumber && finished.size < FREE_PUZZLES) nextNumber = chooseNext();
+  const ended = done && !nextNumber;
+  next.hidden = !(done && nextNumber);
+  next.href = `q/${nextNumber}/`;
+  promo.hidden = !ended;
+  // 解いている間は下のボタンを小さく、解けたら大きく。案内を出したら重なるので隠す
+  const app = document.getElementById('app');
+  app.classList.toggle('store-small', !done);
+  app.classList.toggle('promo-shown', ended);
+}
+
+function ofSelected(actions) {
   if (!state || !selected) return [];
-  return state.checks.filter((a) => selected.drop
+  return actions.filter((a) => selected.drop
     ? a.drop === selected.drop
     : a.drop === '' && a.from === selected.cell);
 }
 
+/** 選んだ駒の、王手になる手（指せる手）。 */
+function targets() {
+  return ofSelected(state ? state.checks : []);
+}
+
+/** 選んだ駒の、動けるが王手にならない手（指せない）。盤の駒なら灰色で見せる。 */
+function quietTargets() {
+  return ofSelected((state && state.quiet) || []);
+}
+
 // ---------------------------------------------------------------- 描画
 
-const COLOR_NAMES = ['--board', '--board-line', '--legal', '--last', '--selected', '--check', '--accent', '--bg', '--ink', '--muted'];
+const COLOR_NAMES = ['--board', '--board-line', '--selected', '--legal', '--legal-fill', '--capture', '--last', '--check', '--check-line', '--reach', '--blocked', '--quiet', '--accent', '--bg', '--ink', '--muted'];
 function colors() {
   const css = getComputedStyle(document.documentElement);
   return Object.fromEntries(COLOR_NAMES.map((n) => [n, css.getPropertyValue(n).trim()]));
@@ -151,8 +241,40 @@ function boardHeight(st, width) {
   return (width / g.cols) * CELL_ASPECT * g.rows;
 }
 
+/** 角丸の四角の道筋（古い Safari には roundRect が無いので自前で作る）。 */
+function roundPath(g2, x, y, w, h, r) {
+  g2.beginPath();
+  g2.moveTo(x + r, y);
+  g2.arcTo(x + w, y, x + w, y + h, r);
+  g2.arcTo(x + w, y + h, x, y + h, r);
+  g2.arcTo(x, y + h, x, y, r);
+  g2.arcTo(x, y, x + w, y, r);
+  g2.closePath();
+}
+
+/** マスの内側に沿った角丸の枠（取れる駒・王手）。 */
+function roundFrame(g2, r, color, width, inset, corner) {
+  const d = inset + width / 2;
+  g2.strokeStyle = color;
+  g2.lineWidth = width;
+  roundPath(g2, r.x + d, r.y + d, r.w - d * 2, r.h - d * 2, corner);
+  g2.stroke();
+}
+
+function drawPiece(g2, type, owner, cx, cy, height) {
+  const img = pieceImage(type, owner);
+  if (!img.complete || img.naturalWidth === 0) return;
+  const pw = height * (img.naturalWidth / img.naturalHeight);
+  g2.save();
+  g2.translate(cx, cy);
+  if (owner === 'defender') g2.rotate(Math.PI); // 玉方の駒は相手側から見た向き（逆さ）
+  g2.drawImage(img, -pw / 2, -height / 2, pw, height);
+  g2.restore();
+}
+
 /**
- * 盤を (ox, oy) から幅 width で描く。marks は印（行き先・ヒント・選択・直前の手）。
+ * 盤を (ox, oy) から幅 width で描く。色・線の太さ・印の形・駒の大きさはアプリの盤（GameView.gd / UiTheme.gd）と同じ比率。
+ * marks は印（行き先・利き・選択・直前の手・王手）と、動いている途中の駒 moving { from, to, progress }。
  * 画面の盤と共有用の画像の両方で使う。マスの画面上の四角を返す（タップの判定用）。
  */
 function paintBoard(g2, st, ox, oy, width, marks) {
@@ -160,87 +282,226 @@ function paintBoard(g2, st, ox, oy, width, marks) {
   const unitW = width / G.cols;
   const unitH = unitW * CELL_ASPECT;
   const height = unitH * G.rows;
+  const unit = Math.min(unitW, unitH);
   const C = colors();
-  const lineScale = Math.max(1, width / 360);
+  const line = Math.min(Math.max(unit * 0.055, 2), 8 * Math.max(1, width / 480));
+  const radius = unit * 0.2;
+  const none = new Set();
+  const targetIds = marks.targetIds || none;
+  const quietIds = marks.quietIds || none;
+  const reachIds = marks.reachIds || none;
+  const blockedIds = marks.blockedIds || none;
+  const moving = marks.moving;
+  const rects = new Map();
+  for (const c of st.cells) {
+    rects.set(c.id, {
+      x: ox + (c.x0 - G.minX) * unitW,
+      y: oy + (c.y0 - G.minY) * unitH,
+      w: (c.x1 - c.x0 + 1) * unitW,
+      h: (c.y1 - c.y0 + 1) * unitH,
+    });
+  }
+
+  // 地の色・マスの色・区切り線は、盤の角丸の内側だけに描く
+  g2.save();
+  roundPath(g2, ox, oy, width, height, radius);
+  g2.clip();
   g2.fillStyle = C['--board'];
   g2.fillRect(ox, oy, width, height);
-
-  const targetIds = marks.targetIds || new Set();
-  const hintIds = marks.hintIds || new Set();
-  const rects = new Map();
-  const pieceSize = Math.min(unitW, unitH) * 0.92;
-
   for (const c of st.cells) {
-    const x = ox + (c.x0 - G.minX) * unitW;
-    const y = oy + (c.y0 - G.minY) * unitH;
-    const w = (c.x1 - c.x0 + 1) * unitW;
-    const h = (c.y1 - c.y0 + 1) * unitH;
-    rects.set(c.id, { x, y, w, h });
-
+    const r = rects.get(c.id);
     let fill = '';
-    if (marks.lastMove && (c.id === st.lastTo || c.id === st.lastFrom)) fill = C['--last'];
-    if (hintIds.has(c.id)) fill = C['--selected'];
     if (marks.selectedCell === c.id) fill = C['--selected'];
-    if (marks.check && c.inCheck) fill = C['--check'];
-    if (fill) {
-      g2.fillStyle = fill;
-      g2.fillRect(x, y, w, h);
-    }
+    else if (marks.check && c.inCheck) fill = C['--check'];
+    else if (targetIds.has(c.id)) fill = C['--legal-fill'];
+    else if (reachIds.has(c.id)) fill = C['--reach'];
+    else if (blockedIds.has(c.id)) fill = C['--blocked'];
+    else if (marks.lastMove && (c.id === st.lastTo || c.id === st.lastFrom)) fill = C['--last'];
+    if (!fill) continue;
+    g2.fillStyle = fill;
+    g2.fillRect(r.x, r.y, r.w, r.h);
+  }
+  g2.fillStyle = C['--board-line'];
+  for (const r of rects.values()) {
+    // 右と下の辺だけ引けば、となりのマスとの境目がすべてそろう（外周は下の枠で描く）
+    if (r.x + r.w < ox + width - 1) g2.fillRect(r.x + r.w - line / 2, r.y, line, r.h);
+    if (r.y + r.h < oy + height - 1) g2.fillRect(r.x, r.y + r.h - line / 2, r.w, line);
+  }
+  g2.restore();
+  g2.strokeStyle = C['--board-line'];
+  g2.lineWidth = line;
+  roundPath(g2, ox + line / 2, oy + line / 2, width - line, height - line, Math.max(0, radius - line / 2));
+  g2.stroke();
 
-    g2.strokeStyle = C['--board-line'];
-    g2.lineWidth = lineScale;
-    g2.strokeRect(x + lineScale / 2, y + lineScale / 2, w - lineScale, h - lineScale);
-
-    if (targetIds.has(c.id)) {
-      g2.fillStyle = C['--legal'];
-      g2.beginPath();
-      g2.arc(x + w / 2, y + h / 2, Math.min(w, h) * 0.18, 0, Math.PI * 2);
-      g2.fill();
-    }
-
+  // 行き先の点・取れる駒の枠・王手の枠（駒の下に描く）
+  const inset = line * 0.5 + 1;
+  const corner = Math.min(unit * 0.18, 10 * Math.max(1, width / 480));
+  for (const c of st.cells) {
+    if (marks.selectedCell === c.id) continue;
+    const r = rects.get(c.id);
+    if (marks.check && c.inCheck) roundFrame(g2, r, C['--check-line'], Math.max(2, unit * 0.07), inset, corner);
+    const legal = targetIds.has(c.id);
+    if (!legal && !quietIds.has(c.id)) continue;
     if (c.piece) {
-      const img = pieceImage(c.piece, c.owner);
-      if (img.complete && img.naturalWidth > 0) {
-        const ph = pieceSize;
-        const pw = ph * (img.naturalWidth / img.naturalHeight);
-        // 玉方の駒は相手側から見た向き（逆さ）にする
-        g2.save();
-        g2.translate(x + w / 2, y + h / 2);
-        if (c.owner === 'defender') g2.rotate(Math.PI);
-        g2.drawImage(img, -pw / 2, -ph / 2, pw, ph);
-        g2.restore();
-      }
-      if (targetIds.has(c.id)) {
-        g2.strokeStyle = C['--accent'];
-        g2.lineWidth = 3 * lineScale;
-        g2.strokeRect(x + 2, y + 2, w - 4, h - 4);
-      }
+      roundFrame(g2, r, C[legal ? '--capture' : '--quiet'], Math.max(2, unit * 0.06), inset, corner);
+    } else {
+      g2.fillStyle = C[legal ? '--legal' : '--quiet'];
+      g2.beginPath();
+      g2.arc(r.x + r.w / 2, r.y + r.h / 2, legal ? Math.max(4, unit * 0.13) : Math.max(3, unit * 0.09), 0, Math.PI * 2);
+      g2.fill();
     }
   }
 
-  g2.strokeStyle = C['--board-line'];
-  g2.lineWidth = 2 * lineScale;
-  g2.strokeRect(ox + lineScale, oy + lineScale, width - 2 * lineScale, height - 2 * lineScale);
+  const pieceHeight = unit * 0.8;
+  const center = (id) => {
+    const r = rects.get(id);
+    return r && { x: r.x + r.w / 2, y: r.y + r.h / 2 };
+  };
+  for (const c of st.cells) {
+    if (!c.piece || (moving && c.id === moving.to)) continue;
+    const p = center(c.id);
+    drawPiece(g2, c.piece, c.owner, p.x, p.y, pieceHeight);
+  }
+  const moved = moving && st.cells.find((c) => c.id === moving.to);
+  if (moved && moved.piece) {
+    // 動いている駒はいちばん上に。打つ駒は、マスの少し上から下りてくる
+    const to = center(moving.to);
+    const from = center(moving.from) || { x: to.x, y: to.y - unit * 0.58 };
+    const t = 1 - (1 - moving.progress) ** 3;
+    drawPiece(g2, moved.piece, moved.owner, from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t, pieceHeight);
+  }
   return rects;
 }
 
+/** 今見せている局面（ヒントの間は、ヒントの手を見せるための局面）。 */
+function shown() {
+  return hint ? hint.view : state;
+}
+
 function draw() {
-  if (!state || !state.cells) return;
+  const view = shown();
+  if (!view || !view.cells) return;
   const width = canvas.clientWidth;
-  const height = boardHeight(state, width);
+  const height = boardHeight(view, width);
   const dpr = window.devicePixelRatio || 1;
   canvas.style.height = `${height}px`;
   canvas.width = Math.round(width * dpr);
   canvas.height = Math.round(height * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  cellRects = paintBoard(ctx, state, 0, 0, width, {
+  const reach = (selected && selected.reach) || { reach: [], blocked: [] };
+  cellRects = paintBoard(ctx, view, 0, 0, width, {
     targetIds: new Set(targets().map((a) => a.to)),
-    hintIds: hint ? new Set([hint.from, hint.to].filter(Boolean)) : new Set(),
+    // 持ち駒は空きマスのほとんどに打てて灰色だらけになるので、盤の駒だけ見せる
+    quietIds: new Set(selected && selected.cell ? quietTargets().map((a) => a.to) : []),
+    reachIds: new Set(selected && selected.inspect ? reach.reach : []),
+    blockedIds: new Set(reach.blocked),
     selectedCell: selected && selected.cell,
+    moving: moving && { ...moving, progress: Math.min(1, (performance.now() - moving.began) / MOVE_MS) },
     lastMove: true,
     check: true,
   });
 }
+
+// ---------------------------------------------------------------- 駒の動き
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** 見せている局面の from → to の駒を、MOVE_MS かけて動かして見せる（from が空なら打つ動き）。 */
+async function animateMove(from, to) {
+  const mine = { from, to, began: performance.now() };
+  moving = mine;
+  const frame = () => {
+    if (moving !== mine) return;
+    draw();
+    requestAnimationFrame(frame);
+  };
+  frame();
+  await sleep(MOVE_MS); // 裏に回ったタブでは requestAnimationFrame が止まるので、終わりは時間で決める
+  if (moving === mine) {
+    moving = null;
+    draw();
+  }
+}
+
+/** 指したあとの局面を受け取り、動きを見せてから画面を更新する。途中で始め直されたら false。 */
+async function showMove(next, run) {
+  state = next;
+  noteSolved();
+  renderHand(document.getElementById('defender-hand'), 'defender');
+  renderHand(document.getElementById('attacker-hand'), 'attacker');
+  await animateMove(next.lastFrom, next.lastTo);
+  return run === runId;
+}
+
+// ---------------------------------------------------------------- ヒント（アプリと同じく、正解の手を動かして見せる）
+
+const PROMOTED = {
+  Pawn: 'PromotedPawn', Lance: 'PromotedLance', Knight: 'PromotedKnight', Silver: 'PromotedSilver', Bishop: 'Horse', Rook: 'Dragon',
+};
+const UNPROMOTED = Object.fromEntries(Object.entries(PROMOTED).map(([base, promoted]) => [promoted, base]));
+
+/** 局面 st で手 a を指したあとの見た目だけを作る（ヒント用。正しい手と分かっているので判定はしない）。 */
+function previewAfter(st, a) {
+  const from = st.cells.find((c) => c.id === a.from);
+  const to = st.cells.find((c) => c.id === a.to);
+  const piece = a.drop || (a.promote ? PROMOTED[from.piece] : from.piece);
+  const hand = { ...st.hands.attacker };
+  if (a.drop) hand[a.drop] -= 1;
+  if (to.piece) {
+    const taken = UNPROMOTED[to.piece] || to.piece;
+    hand[taken] = (hand[taken] || 0) + 1;
+  }
+  return {
+    ...st,
+    lastFrom: a.from,
+    lastTo: a.to,
+    hands: { ...st.hands, attacker: hand },
+    cells: st.cells.map((c) => {
+      if (c.id === a.to) return { ...c, piece, owner: 'attacker' };
+      if (c.id === a.from) return { ...c, piece: undefined, owner: undefined };
+      // 詰将棋の攻め方の手は必ず王手
+      return c.piece === 'King' && c.owner === 'defender' ? { ...c, inCheck: true } : c;
+    }),
+  };
+}
+
+/** 手の前の局面 →（間）→ 手を指す動き →（間）→ 前の局面、を閉じるまで繰り返す。 */
+async function runHint(action, ply) {
+  const before = { ...state, lastFrom: '', lastTo: '' };
+  const mine = { ply, view: before };
+  hint = mine;
+  flash = '';
+  render();
+  while (hint === mine) {
+    await sleep(HINT_BEFORE_MS);
+    if (hint !== mine) return;
+    mine.view = previewAfter(before, action);
+    render();
+    await animateMove(action.from, action.to);
+    if (hint !== mine) return;
+    await sleep(HINT_AFTER_MS);
+    if (hint !== mine) return;
+    mine.view = before;
+    render();
+  }
+}
+
+function endHint() {
+  hint = null;
+  moving = null;
+  render();
+}
+
+// ヒントの間は、画面のどこを押しても閉じる（ほかのボタンは閉じたうえでそのまま効く）
+document.addEventListener('click', (event) => {
+  if (!hint) return;
+  const other = event.target.closest('button, a');
+  endHint();
+  if (!other || other === buttons.hint || other.classList.contains('hand-piece')) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
 
 function renderHand(el, side) {
   // 見出しの行と駒の行に分け、駒の数が変わっても高さが変わらない（盤が上下にずれない）ようにする
@@ -252,7 +513,7 @@ function renderHand(el, side) {
   const row = document.createElement('div');
   row.className = 'hand-pieces';
   el.appendChild(row);
-  const hand = state.hands[side] || {};
+  const hand = shown().hands[side] || {};
   const types = HAND_ORDER.filter((t) => hand[t] > 0);
   if (types.length === 0) {
     const none = document.createElement('span');
@@ -265,7 +526,6 @@ function renderHand(el, side) {
     button.type = 'button';
     button.className = 'hand-piece';
     if (side === 'attacker' && selected && selected.drop === type) button.classList.add('selected');
-    if (side === 'attacker' && hint && hint.drop === type) button.classList.add('hint');
     const img = document.createElement('img');
     img.alt = type;
     img.src = pieceImage(type, side).src;
@@ -293,19 +553,18 @@ function statusMessage() {
     case 'answer': return '答えを再生しています';
     case 'answer_done': return 'これが答えの手順です';
     default:
-      if (busy) return '玉方が考えています…';
-      if (hint) return hintText();
+      if (hint) return `次の手（${hint.ply}手目）はこうです\n画面をタップすると閉じます`;
+      if (thinking) return '玉方が考えています…';
       if (state.turn === 'defender') return '';
-      return selected ? '王手になる先を選んでください' : '王手をかける駒を選んでください';
+      if (selected && selected.inspect) return '赤いマスは、相手の駒が動ける先です\n（青はふさがれて行けない先）';
+      if (!selected) return '王手をかける駒を選んでください';
+      if (targets().length === 0) {
+        return 'その駒では王手をかけられません\n（灰色は行けるだけのマス）';
+      }
+      return selected.cell && quietTargets().length > 0
+        ? '王手になる先（オレンジ）を選んでください\n（灰色は王手にならないマス）'
+        : '王手になる先を選んでください';
   }
-}
-
-function hintText() {
-  const n = hint.ply;
-  if (hint.drop) return `ヒント（${n}手目）: 持ち駒の${PIECE_NAME[hint.drop]}を、光っているマスに打ちます`;
-  const cell = state.cells.find((c) => c.id === hint.from);
-  const name = cell && cell.piece ? PIECE_NAME[cell.piece] : '駒';
-  return `ヒント（${n}手目）: 光っている${name}を、光っているマスへ${hint.promote ? '動かして成ります' : '動かします'}`;
 }
 
 function render() {
@@ -322,16 +581,15 @@ function render() {
   buttons.undo.disabled = busy || answering || !state.canUndo;
   buttons.restart.disabled = busy;
   buttons.hint.disabled = busy || state.status !== 'playing' || state.turn !== 'attacker';
+  buttons.hint.textContent = hint ? '閉じる' : 'ヒント';
   buttons.answer.disabled = busy || answering;
   // 解けた（答えを見た）ら次の問題へ
-  const next = document.getElementById('next');
-  const done = state.status === 'solved' || state.status === 'answer_done';
-  next.hidden = !(done && number < total);
-  next.href = `q/${number + 1}/`;
+  renderNext(state.status === 'solved' || state.status === 'answer_done');
   // 自分で解けたら（答えを見ていなければ）結果を共有できる
   document.getElementById('share').hidden = !(state.status === 'solved' && record.solvedMs !== null && !record.answered);
   document.getElementById('share-native').hidden = !navigator.share;
   draw();
+  revealNext();
 }
 
 function showFlash(text) {
@@ -348,7 +606,7 @@ function canPlay() {
 
 function onHandTap(type) {
   if (!canPlay()) return;
-  hint = null;
+  flash = '';
   selected = selected && selected.drop === type ? null : { drop: type };
   if (selected && targets().length === 0) {
     selected = null;
@@ -370,7 +628,7 @@ canvas.addEventListener('click', (event) => {
   const rect = canvas.getBoundingClientRect();
   const id = cellAt(event.clientX - rect.left, event.clientY - rect.top);
   if (!id) return;
-  hint = null;
+  flash = '';
   const moves = targets().filter((a) => a.to === id);
   if (moves.length > 0) {
     if (moves.length === 1) {
@@ -383,23 +641,38 @@ canvas.addEventListener('click', (event) => {
     return;
   }
 
+  if (quietTargets().some((a) => a.to === id)) {
+    // 行けるが王手にならないマス: 選んだ駒はそのままにして、指せない理由を知らせる
+    showFlash('そこは王手になりません。\n詰将棋では王手をかける手しか指せません');
+    return;
+  }
+
   const cell = state.cells.find((c) => c.id === id);
-  if (cell && cell.piece && cell.owner === 'attacker') {
-    if (selected && selected.cell === id) {
-      selected = null;
-    } else {
-      selected = { cell: id };
-      if (targets().length === 0) {
-        selected = null;
-        showFlash('その駒では王手をかけられません');
-        return;
-      }
+  if (selected && selected.cell === id) {
+    selected = null;
+  } else if (cell && cell.piece && cell.owner === 'defender') {
+    // 相手の駒: どこへ動けるかを見せるだけ
+    selected = { cell: id, inspect: true };
+    loadReach(selected);
+  } else if (cell && cell.piece) {
+    selected = { cell: id };
+    loadReach(selected);
+    if (targets().length === 0 && quietTargets().length === 0) {
+      showFlash('その駒は動けません');
+      return;
     }
   } else {
     selected = null;
   }
   render();
 });
+
+/** 選んだ駒の利き（ふさがれて行けない先も）を取り寄せて、届いたら描き足す。 */
+async function loadReach(target) {
+  const { result } = await call('Reach', target.cell);
+  target.reach = JSON.parse(result);
+  if (selected === target) draw();
+}
 
 function resolvePromotion(promote) {
   document.getElementById('promote').hidden = true;
@@ -412,33 +685,41 @@ document.getElementById('promote-yes').addEventListener('click', () => resolvePr
 document.getElementById('promote-no').addEventListener('click', () => resolvePromotion(false));
 
 async function playAction(action) {
+  const run = runId;
   selected = null;
+  busy = true;
   const next = await callState('Play', action.from, action.to, action.promote, action.drop);
+  if (run !== runId) return;
   if (next.error) {
+    busy = false;
     showFlash(next.error);
     return;
   }
-  state = next;
-  noteSolved();
+  if (!await showMove(next, run)) return;
+  busy = false;
   render();
-  await defenderTurn();
+  await defenderTurn(run);
 }
 
-async function defenderTurn() {
+async function defenderTurn(run) {
   if (state.status !== 'playing' || state.turn !== 'defender') return;
   busy = true;
   render();
-  await new Promise((r) => setTimeout(r, DEFENDER_DELAY_MS));
+  await sleep(DEFENDER_DELAY_MS);
+  const notice = setTimeout(() => { thinking = true; render(); }, THINKING_NOTICE_MS);
   const next = await callState('DefenderMove');
-  busy = false;
-  state = next;
+  clearTimeout(notice);
+  thinking = false;
+  if (run !== runId) return;
   if (next.thinkMs > 0) console.log(`玉方の読み: ${next.thinkMs} ms`);
+  if (!await showMove(next, run)) return;
+  busy = false;
   render();
 }
 
 buttons.undo.addEventListener('click', async () => {
   if (busy) return;
-  selected = null; hint = null;
+  selected = null;
   state = await callState('Undo');
   render();
 });
@@ -455,9 +736,8 @@ buttons.hint.addEventListener('click', async () => {
   }
   if (!data.hint) return;
   selected = null;
-  hint = { ...data.hint, ply: data.ply };
   record.hints++;
-  render();
+  runHint(data.hint, data.ply);
 });
 
 buttons.answer.addEventListener('click', () => {
@@ -467,9 +747,11 @@ buttons.answer.addEventListener('click', () => {
 
 async function start(answer) {
   clearTimeout(answerTimer);
-  selected = null; hint = null; flash = '';
+  const run = ++runId;
+  selected = null; hint = null; moving = null; flash = '';
   busy = false;
   const next = await callState('Start', index, answer);
+  if (run !== runId) return;
   if (next.error) {
     loadingEl.textContent = next.error;
     loadingEl.hidden = false;
@@ -484,15 +766,16 @@ async function start(answer) {
   loadingEl.hidden = true;
   loadingEl.style.display = 'none';
   render();
-  if (answer) stepAnswer();
+  if (answer) stepAnswer(run, ANSWER_STEP_MS);
 }
 
-function stepAnswer() {
+function stepAnswer(run, wait) {
   answerTimer = setTimeout(async () => {
-    state = await callState('AnswerStep');
+    const next = await callState('AnswerStep');
+    if (run !== runId || !await showMove(next, run)) return;
     render();
-    if (state.status === 'answer') stepAnswer();
-  }, ANSWER_STEP_MS);
+    if (state.status === 'answer') stepAnswer(run, ANSWER_STEP_MS - MOVE_MS);
+  }, wait);
 }
 
 window.addEventListener('resize', draw);
@@ -674,6 +957,7 @@ document.getElementById('share-image').addEventListener('click', async () => {
   const began = performance.now();
   const { result: count } = await call('Count');
   total = count;
+  try { lengths = (await call('Lengths')).result; } catch (e) { lengths = []; }
   console.log(`読み込み: ${Math.round(performance.now() - began)} ms / 問題数 ${count}`);
   if (index >= count) {
     loadingEl.textContent = 'この番号の問題はありません';

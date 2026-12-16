@@ -2,13 +2,20 @@
   --bg: #f6efe3;
   --ink: #2b2118;
   --muted: #7a6a58;
-  --board: #e9c98a;
-  --board-line: #5a4127;
+  /* 盤の色はアプリと同じ（UiTheme.gd の BOARD_*、BoardTheme.gd の TILE_*） */
+  --board: #ffe6c3;
+  --board-line: #be500a;
+  --selected: #ffc58f;
+  --legal: rgba(255, 106, 26, 0.78);
+  --legal-fill: #ffd9b0;
+  --capture: rgba(255, 106, 26, 0.9);
+  --last: rgba(249, 215, 126, 0.55);
+  --check: #f6a3a3;
+  --check-line: #d8323c;
+  --reach: rgba(234, 127, 128, 0.35);
+  --blocked: rgba(168, 199, 255, 0.30);
+  --quiet: rgba(70, 60, 50, 0.34); /* 王手にならない行き先（Web 版だけ） */
   --accent: #d2561b;
-  --legal: rgba(255, 135, 40, 0.38);
-  --last: rgba(90, 160, 220, 0.30);
-  --selected: rgba(255, 210, 60, 0.55);
-  --check: rgba(220, 40, 40, 0.45);
   --button: #fffaf2;
   --button-line: #cbb79c;
 }
@@ -53,7 +60,7 @@ html, body {
   margin: 8px 0;
   padding: 4px 6px 6px;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--board);
 }
 
 .hand-row .label { font-size: 12px; color: var(--muted); }
@@ -80,8 +87,7 @@ html, body {
 
 .hand-piece img { width: 100%; height: 100%; object-fit: contain; }
 .defender .hand-piece img { transform: rotate(180deg); }
-.hand-piece.selected,
-.hand-piece.hint { border-color: var(--accent); background: var(--selected); }
+.hand-piece.selected { border-color: var(--accent); background: var(--selected); }
 
 .hand-piece .count {
   position: absolute;
@@ -178,6 +184,31 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
 
 .next[hidden] { display: none; }
 
+/* 3 問終えたときのアプリへの案内 */
+.promo {
+  display: block;
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+
+.promo[hidden] { display: none; }
+.promo strong { display: block; font-size: 17px; }
+.promo span { display: block; margin-top: 4px; font-size: 13px; }
+
+/* 案内を出している間は、共有のボタンを控えめにする */
+.promo-shown .share-main {
+  border: 1px solid var(--button-line);
+  background: var(--button);
+  color: var(--ink);
+}
+
+.promo, .next { scroll-margin-bottom: 12px; }
+
 /* 結果の共有（解けたときだけ出る） */
 .share { margin: 0 0 12px; }
 .share[hidden], .share-main[hidden] { display: none; }
@@ -245,6 +276,18 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
 .doc li { margin: 4px 0; }
 .doc .app-icon { display: block; margin: 16px auto 0; border-radius: 22px; }
 .doc .soon { font-weight: 700; color: var(--accent); }
+/* 解いている間: アプリへのボタンは文字だけ */
+.store-small .links .store {
+  width: auto;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.promo-shown .links .store { display: none; }
+
 .doc-links { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
 .doc-links a { color: var(--ink); }
 .doc-links .store {
