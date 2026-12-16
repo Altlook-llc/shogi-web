@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>プライバシー | ぐちゃぐちゃ将棋 詰将棋</title>
+  <meta name="description" content="ぐちゃぐちゃ将棋の Web 版詰将棋での、利用者の情報の取り扱い。">
+  <meta name="theme-color" content="#f6efe3">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main id="app" class="doc">
+    <h1>プライバシー</h1>
+    <p>合同会社オルテルック（以下「当社」）が公開する「ぐちゃぐちゃ将棋」の Web 版詰将棋（https://shogi.altlook.co.jp/、以下「本サイト」）での、利用者の情報の取り扱いです。</p>
+    <p>会員登録や入力フォームはなく、お名前やメールアドレスを集めることはありません。</p>
+
+    <section>
+      <h2>アクセスの計測</h2>
+      <p>本サイトは、どこから来た方が何人いて、どの問題が解かれたかを知り、問題や案内を良くするために、Google LLC の「Google アナリティクス」を使っています。Cookie を使い、次の情報が同社へ送信されます。</p>
+      <ul>
+        <li>見たページの URL と、来た経路（ビラの QR コード、共有のリンクなど）</li>
+        <li>問題を解いた・答えやヒントを見た・結果を共有した・アプリへの案内を開いたという操作と、解くのにかかった時間、ヒントの回数、これまでに終えた問題の数</li>
+        <li>ページを下まで見たか、外部のサイトへのリンクを押したかなどの操作</li>
+        <li>端末やブラウザの種類、言語、画面の大きさ、IP アドレスから推定したおおまかな地域</li>
+        <li>同じブラウザからの利用かどうかを見分けるための番号（Cookie に保存）</li>
+      </ul>
+      <p>当社がこの情報から個人を特定することはありません。広告の配信にも使いません。Google での取り扱いは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google の説明</a>をご覧ください。</p>
+      <p>計測は、下のボタンでいつでも止められます（このブラウザだけに効きます）。</p>
+      <p id="choice-state" class="soon"></p>
+      <p class="controls-single"><button id="choice" type="button"></button></p>
+    </section>
+
+    <section>
+      <h2>端末に保存するもの</h2>
+      <p>終えた問題の番号と、上の計測を止めたかどうかを、お使いのブラウザに保存します。この保存内容を、そのまま当社へ送ることはありません。ブラウザのデータを消すと、一緒に消えます。</p>
+    </section>
+
+    <section>
+      <h2>サイトの配信</h2>
+      <p>本サイトは GitHub, Inc. の GitHub Pages で公開しています。配信のために、アクセスの記録（IP アドレスなど）が同社により処理される場合があります。</p>
+    </section>
+
+    <section>
+      <h2>お問い合わせ</h2>
+      <p>合同会社オルテルック（support@altlook.co.jp）<br>当社全体の方針は、<a href="https://www.altlook.co.jp/privacy.html">当社のプライバシーポリシー</a>をご覧ください。アプリ版の取り扱いは、<a href="https://www.altlook.co.jp/legal/gucha-shogi/privacy/">アプリのプライバシーポリシー</a>に定めています。</p>
+      <p>内容を変えたときは、このページでお知らせします。</p>
+      <p>制定日：2026年12月16日</p>
+    </section>
+
+    <p class="doc-links">
+      <a href="../">問題に戻る</a>
+    </p>
+  </main>
+  <script src="../analytics.js"></script>
+  <script>
+    const button = document.getElementById('choice');
+    const show = () => {
+      const off = analyticsChoice.isOff();
+      document.getElementById('choice-state').textContent = off ? '今は計測を止めています。' : '今は計測しています。';
+      button.textContent = off ? '計測を再開する' : '計測を止める';
+    };
+    button.addEventListener('click', () => {
+      try {
+        analyticsChoice.set(!analyticsChoice.isOff());
+        show();
+      } catch (e) {
+        document.getElementById('choice-state').textContent = 'このブラウザでは設定を保存できませんでした。';
+      }
+    });
+    show();
+  </script>
+</body>
+</html>

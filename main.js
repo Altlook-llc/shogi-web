@@ -125,6 +125,14 @@ function noteSolved() {
   if (record.solvedMs !== null || !state || state.status !== 'solved') return;
   pauseClock();
   record.solvedMs = record.activeMs;
+  note('puzzle_solved', {
+    seconds: Math.round(record.solvedMs / 1000), hints: record.hints, after_answer: record.answered ? 'yes' : 'no',
+  });
+}
+
+/** 計測（analytics.js）に問題の番号と手数を付けて送る。読み込めていなくても遊べるようにする。 */
+function note(name, values) {
+  if (typeof track === 'function') track(name, { puzzle: number, puzzle_length: lengths[index], ...values });
 }
 
 // ---------------------------------------------------------------- アプリへの案内
@@ -150,6 +158,7 @@ try {
 function noteFinished() {
   if (finished.has(number)) return;
   finished.add(number);
+  note('puzzle_finished', { finished_count: finished.size });
   try {
     localStorage.setItem(FINISHED_KEY, JSON.stringify([...finished]));
   } catch (e) { /* 同上 */ }
@@ -191,6 +200,7 @@ function renderNext(done) {
   const ended = done && !nextNumber;
   next.hidden = !(done && nextNumber);
   next.href = `q/${nextNumber}/`;
+  if (ended && promo.hidden) note('app_promo_shown');
   promo.hidden = !ended;
   // 解いている間は下のボタンを小さく、解けたら大きく。案内を出したら重なるので隠す
   const app = document.getElementById('app');
@@ -737,11 +747,13 @@ buttons.hint.addEventListener('click', async () => {
   if (!data.hint) return;
   selected = null;
   record.hints++;
+  note('hint_shown', { ply: data.ply });
   runHint(data.hint, data.ply);
 });
 
 buttons.answer.addEventListener('click', () => {
   if (record.solvedMs === null) record.answered = true;
+  note('answer_shown');
   start(true);
 });
 
@@ -925,6 +937,15 @@ async function shareNative() {
 }
 
 document.getElementById('share-native').addEventListener('click', shareNative);
+
+// 計測: 共有とアプリへのボタン
+for (const [id, method] of [['share-native', 'native'], ['share-x', 'x'], ['share-line', 'line'], ['share-copy', 'copy'], ['share-image', 'image']]) {
+  document.getElementById(id).addEventListener('click', () => note('share', { method }));
+}
+for (const id of ['store', 'promo']) {
+  const link = document.getElementById(id);
+  if (link) link.addEventListener('click', () => note('app_click', { place: id, solved: record.solvedMs !== null ? 'yes' : 'no' }));
+}
 
 document.getElementById('share-x').addEventListener('click', (event) => {
   event.currentTarget.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText())}&url=${encodeURIComponent(shareUrl())}`;
