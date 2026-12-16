@@ -28,22 +28,29 @@
     allow_google_signals: false, // 広告向けの機能は使わない
     allow_ad_personalization_signals: false,
   };
-  // GA4 は来た道を URL の utm_* から読むので、送る URL だけ from を utm に直す（画面の URL は変えない）
+  // GA4 は来た道を URL の utm_* から読むので、from を utm_* に直した URL にする。
+  // 自動で送られるページビューは config や set の page_location を見ないので、URL そのものを書きかえる
   const utm = {
     flyer: { utm_source: 'flyer', utm_medium: 'qr', utm_campaign: place || 'flyer' },
     share: { utm_source: 'share', utm_medium: 'social', utm_campaign: 'share' },
   }[source];
-  if (utm) config.page_location = `${location.origin}${location.pathname}?${new URLSearchParams(utm)}`;
+  let campaignUrl = '';
+  if (utm) {
+    params.delete('from');
+    for (const [key, value] of Object.entries(utm)) params.set(key, value);
+    campaignUrl = `${location.pathname}?${params}`;
+  }
 
   const enabled = location.hostname === PUBLIC_HOST && !params.has('debug') && !optedOut;
   if (!enabled) {
     // 送らずに、何を送るはずだったかだけ残す（確認用）
-    const log = [['config', config]];
+    const log = [['config', config, campaignUrl]];
     window.analyticsLog = log;
     window.track = (name, values) => { log.push([name, values || {}]); };
     return;
   }
 
+  if (campaignUrl) history.replaceState(null, '', campaignUrl);
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { window.dataLayer.push(arguments); };
   window.gtag('consent', 'default', {
