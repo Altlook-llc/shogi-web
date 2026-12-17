@@ -312,3 +312,112 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
   text-align: center;
   text-decoration: none;
 }
+
+/* ---------------------------------------------------------------- 横に広い画面（PC・横向きのタブレット） */
+
+.play .brand, .app-qr { display: none; }
+
+@media (min-width: 900px) and (min-height: 500px) {
+  /* 左に盤、右に操作。盤の大きさは main.js の boardLayout が画面の高さから決める（display: grid を目印にしている） */
+  .play {
+    display: grid;
+    grid-template-columns: var(--board-width, 480px) var(--side-width, 380px);
+    grid-template-rows: repeat(10, auto) 1fr auto;
+    column-gap: 40px;
+    justify-content: center;
+    max-width: none;
+    min-height: 100vh;
+    padding: 20px 24px;
+  }
+  .play > * { grid-column: 2; }
+  .play > .board-wrap { grid-column: 1; grid-row: 1 / -1; align-self: start; position: sticky; top: 20px; min-height: 420px; }
+  .play > .dialog { grid-column: 1 / -1; }
+
+  .play .brand { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .play .brand img { border-radius: 22%; }
+  .play .title { font-size: 28px; }
+  .play .badge { font-size: 17px; padding: 3px 12px; vertical-align: 3px; }
+  .play .remaining { font-size: 16px; }
+  .play .hand-row { margin: 10px 0 0; padding: 6px 12px 8px; }
+  .play .hand-row:empty { min-height: 74px; } /* 読み込み中も高さを取り、ボタンが動かないようにする */
+  .play .hand-row .label { font-size: 13px; }
+  .play .attacker .hand-pieces { height: 60px; gap: 10px; }
+  .play .attacker .hand-piece { width: 46px; height: 54px; }
+  .play .message { display: flex; align-items: center; justify-content: center; min-height: 3.2em; margin: 8px 0; font-size: 17px; }
+  .play .message.solved { font-size: 21px; }
+  .play .controls { margin-top: 4px; }
+  .play .controls button { font-size: 15px; }
+  .play .next, .play .share, .play .promo { margin-bottom: 10px; }
+
+  .play .links { flex-flow: row wrap; justify-content: center; gap: 8px 20px; margin-top: 14px; font-size: 14px; }
+
+  .play button:not(:disabled), .play canvas#board { cursor: pointer; }
+  .play .controls button:not(:disabled):hover, .share-row > :hover { background: #fff; border-color: var(--accent); }
+}
+
+/* QR は、スマホを別に持っている PC だけ（タブレットは今までの「アプリで遊ぶ」のまま） */
+@media (min-width: 900px) and (min-height: 500px) and (hover: hover) and (pointer: fine) {
+  .play .links .store { display: none; }
+  .app-qr {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    grid-row: -2;
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--button);
+    border: 1px solid var(--button-line);
+  }
+  .app-qr img { flex: none; border-radius: 6px; }
+  .app-qr p { margin: 0; font-size: 13px; line-height: 1.6; }
+  .app-qr strong { display: block; margin-bottom: 4px; font-size: 17px; }
+  .app-qr span { display: block; color: var(--muted); }
+  .app-qr .soon { margin-top: 4px; color: var(--accent); font-weight: 700; }
+  .app-qr .soon[hidden] { display: none; }
+}
+
+/* 大きい画面: 右の操作も大きく */
+@media (min-width: 1500px) and (min-height: 860px) {
+  .play { --side-width: 460px; }
+  .play .brand { font-size: 22px; }
+  .play .title { font-size: 34px; }
+  .play .badge { font-size: 20px; vertical-align: 5px; }
+  .play .remaining { font-size: 19px; }
+  .play .hand-row .label { font-size: 15px; }
+  .play .hand-pieces { height: 54px; gap: 10px; }
+  .play .hand-piece { width: 42px; height: 48px; }
+  .play .attacker .hand-pieces { height: 78px; }
+  .play .attacker .hand-piece { width: 60px; height: 70px; }
+  .play .message { font-size: 20px; }
+  .play .message.solved { font-size: 24px; }
+  .play .controls button { padding: 14px 0; font-size: 18px; }
+  .play .share-row > * { padding: 10px 0; font-size: 15px; }
+  .play .next { padding: 15px; font-size: 19px; }
+  .play .links { font-size: 16px; }
+  .play .links .small { font-size: 14px; }
+  .app-qr img { width: 160px; height: 160px; }
+  .app-qr p { font-size: 15px; }
+  .app-qr strong { font-size: 20px; }
+}
+
+/* 低い画面（ノート PC）: 解いたあとの共有・次の問題・QR まで 1 画面に収める */
+@media (min-width: 900px) and (min-height: 500px) and (max-height: 760px) {
+  .play .brand { display: none; }
+  .play .hand-row { margin-top: 8px; padding: 4px 10px 5px; }
+  .play .hand-pieces { height: 38px; }
+  .play .hand-piece { width: 31px; height: 36px; }
+  .play .attacker .hand-pieces { height: 50px; }
+  .play .attacker .hand-piece { width: 40px; height: 46px; }
+  .play .message { min-height: 2.7em; margin: 4px 0; font-size: 16px; }
+  .play .message.solved { font-size: 19px; }
+  .play .next, .play .promo { padding: 9px; }
+  .play .next, .play .share, .play .promo { margin-bottom: 7px; }
+  .play .controls button { padding: 8px 0; }
+  .play .links { margin-top: 10px; }
+  .app-qr { margin-top: 10px; padding: 8px 12px; }
+  .app-qr img { width: 104px; height: 104px; }
+  .app-qr strong { margin-bottom: 0; font-size: 15px; }
+  .app-qr p { font-size: 12px; line-height: 1.5; }
+  .app-qr .soon { margin-top: 0; }
+}

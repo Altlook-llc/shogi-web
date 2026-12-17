@@ -34,6 +34,7 @@
   const utm = {
     flyer: { utm_source: 'flyer', utm_medium: 'qr', utm_campaign: place || 'flyer' },
     sns: { utm_source: 'sns', utm_medium: 'social', utm_campaign: place || 'sns' },
+    pc: { utm_source: 'pc', utm_medium: 'qr', utm_campaign: 'pc' }, // PC のページに出す QR（qr-app.svg）
     share: { utm_source: 'share', utm_medium: 'social', utm_campaign: 'share' },
   }[source];
   let campaignUrl = '';

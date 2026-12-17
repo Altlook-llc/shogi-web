@@ -151,6 +151,10 @@ const FINISHED_KEY = 'tsume_finished';
 // （typeof と下の catch は、更新直後に古い index.html や worker.js が端末に残っていても止まらないように）
 const guideToApp = (typeof appStoreUrl === 'function' && appStoreUrl() !== '') || (params.has('debug') && params.has('app'));
 if (guideToApp) document.getElementById('app').classList.add('store-small');
+if (typeof appStoreUrl === 'function' && appStoreUrl() !== '') {
+  const soon = document.getElementById('app-soon');
+  if (soon) soon.hidden = true; // ストアに出たら「近日公開予定」を消す
+}
 let nextNumber = 0; // 案内中の「次の問題」（一度決めたら、このページでは変えない）
 
 /** 終えた問題の番号（解いた・答えを見た）。この端末のブラウザにだけ残す。 */
@@ -398,18 +402,58 @@ function shown() {
   return hint ? hint.view : state;
 }
 
+const appEl = document.getElementById('app');
+const SIDE_SPACE = 480; // 横に並べるときの、盤の右側の操作と余白の幅（style.css の .play と合わせる）
+const RANKS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三'];
+
+/**
+ * 盤を canvas のどこに、どの幅で描くか。横に広い画面（style.css が .play を grid にしているとき）は、
+ * 盤全体が画面の高さに収まる大きさにして、まわりに筋と段の数字を置く場所を取る。それ以外は幅いっぱい。
+ */
+function boardLayout(view) {
+  if (getComputedStyle(appEl).display !== 'grid') {
+    const width = canvas.clientWidth;
+    return { x: 0, y: 0, width, canvasW: width, canvasH: boardHeight(view, width), unit: 0 };
+  }
+  const G = boardGrid(view);
+  const page = document.documentElement;
+  const unit = Math.max(32, Math.min((page.clientWidth - SIDE_SPACE) / (G.cols + 0.6), (page.clientHeight - 40) / (G.rows * CELL_ASPECT + 0.5)));
+  const width = unit * G.cols;
+  const canvasW = width + unit * 0.6;
+  appEl.style.setProperty('--board-width', `${canvasW}px`); // 左の列の幅（canvas は列の幅いっぱい）
+  return { x: 0, y: unit * 0.5, width, canvasW, canvasH: boardHeight(view, width) + unit * 0.5, unit };
+}
+
+/** 筋（上に右から 1〜）と段（右に上から 一〜）。大きいマスは 2 つの筋・段にまたがる。十一からは縦に積む。 */
+function paintCoords(g2, view, at) {
+  const G = boardGrid(view);
+  const size = Math.min(22, at.unit * 0.34);
+  g2.fillStyle = colors()['--ink'];
+  g2.font = `700 ${size}px "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif`;
+  g2.textAlign = 'center';
+  g2.textBaseline = 'middle';
+  for (let i = 0; i < G.cols; i++) g2.fillText(String(G.cols - i), at.x + (i + 0.5) * at.unit, at.y - at.unit * 0.23);
+  for (let i = 0; i < G.rows; i++) {
+    const text = RANKS[i] || '';
+    const y = at.y + (i + 0.5) * at.unit * CELL_ASPECT;
+    [...text].forEach((ch, k) => g2.fillText(ch, at.x + at.width + at.unit * 0.32, y + (k - (text.length - 1) / 2) * size));
+  }
+}
+
 function draw() {
   const view = shown();
   if (!view || !view.cells) return;
-  const width = canvas.clientWidth;
-  const height = boardHeight(view, width);
+  const at = boardLayout(view);
+  const width = at.canvasW;
+  const height = at.canvasH;
   const dpr = window.devicePixelRatio || 1;
   canvas.style.height = `${height}px`;
   canvas.width = Math.round(width * dpr);
   canvas.height = Math.round(height * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const reach = (selected && selected.reach) || { reach: [], blocked: [] };
-  cellRects = paintBoard(ctx, view, 0, 0, width, {
+  if (at.unit > 0) paintCoords(ctx, view, at);
+  cellRects = paintBoard(ctx, view, at.x, at.y, at.width, {
     targetIds: new Set(targets().map((a) => a.to)),
     // 持ち駒は空きマスのほとんどに打てて灰色だらけになるので、盤の駒だけ見せる
     quietIds: new Set(selected && selected.cell ? quietTargets().map((a) => a.to) : []),

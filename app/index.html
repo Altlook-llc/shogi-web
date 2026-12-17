@@ -8,10 +8,19 @@
   <link rel="icon" href="../icon.png">
   <link rel="stylesheet" href="../style.css">
   <script src="../store.js"></script>
+  <script src="../analytics.js"></script>
   <script>
-    // ストアに出ていれば端末に合わせてそのまま飛ばす
+    // ストアに出ていれば端末に合わせてそのまま飛ばす（どの QR から来たかを送り終えるか、1 秒たったら移る）
     const target = appStoreUrl();
-    if (target) location.replace(target);
+    if (target) {
+      const go = () => location.replace(target);
+      if (typeof gtag === 'function') {
+        gtag('event', 'store_redirect', { event_callback: go });
+        setTimeout(go, 1000);
+      } else {
+        go();
+      }
+    }
   </script>
 </head>
 <body>
@@ -26,6 +35,5 @@
       <a class="small" href="../privacy/">プライバシー</a>
     </p>
   </main>
-  <script src="../analytics.js"></script>
 </body>
 </html>
