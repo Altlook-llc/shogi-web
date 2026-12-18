@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>今日の詰将棋 | ぐちゃぐちゃ将棋</title>
+  <meta name="description" content="SNS で毎日 1 問出している、大きさの違うマスが混ざった盤の詰将棋。今日の問題に移ります。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="今日の詰将棋 | ぐちゃぐちゃ将棋">
+  <meta property="og:description" content="SNS で毎日 1 問出している、大きさの違うマスが混ざった盤の詰将棋。">
+  <meta name="theme-color" content="#f6efe3">
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // その日の SNS の問題（/s/番号/）へ移る。プロフィールなどに固定で置くリンク。
+    // 番号は日本時間で決める（見る人の端末の時刻や時間帯によらず、同じ時刻なら同じ問題）。
+    // 1 問目は 2026-12-18 20:00、そこから毎日 20:00（投稿する時刻）に次の問題へ切り替わる。
+    // 20:00 より前は 1 問目。問題を使い切ったら、足されるまでは最後の問題のまま。
+    // ?from=sns-ig などはそのまま移った先に付ける（計測はそちらで数える）。?debug&at=2026-12-20T19:59+09:00 で時刻を仮に変えられる。
+    (function () {
+      var START = Date.UTC(2026, 11, 18, 11, 0, 0); // 2026-12-18 20:00 日本時間
+      var DAY = 24 * 60 * 60 * 1000;
+      var params = new URLSearchParams(location.search);
+      var now = Date.now();
+      if (params.has('debug') && params.get('at')) {
+        var at = Date.parse(params.get('at'));
+        if (!isNaN(at)) now = at;
+      }
+      params.delete('at');
+      var day = now < START ? 1 : Math.floor((now - START) / DAY) + 1;
+      var query = params.toString();
+      function go(count) {
+        var number = Math.max(1, Math.min(day, count || day));
+        location.replace('/s/' + number + '/' + (query ? '?' + query : ''));
+      }
+      // 問題の数は sns_puzzles.json から数える（足したら書き直さずに続く）。読めなければその日の番号のまま移る
+      fetch('/sns_puzzles.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (list) { go(Array.isArray(list) ? list.length : 0); })
+        .catch(function () { go(0); });
+    })();
+  </script>
+</head>
+<body>
+  <main id="app" class="doc">
+    <img class="app-icon" src="/icon.png" alt="ぐちゃぐちゃ将棋のアイコン" width="96" height="96">
+    <h1>今日の詰将棋</h1>
+    <p>今日の問題を開いています…</p>
+    <noscript><p>JavaScript を有効にしてください。<a href="/s/1/">1 問目から遊ぶ</a></p></noscript>
+  </main>
+</body>
+</html>
