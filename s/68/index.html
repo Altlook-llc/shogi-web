@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 問題ごとのページ（q/番号/）は build.ps1 がこのファイルから作る。__ で囲んだところを置き換える -->
+  <title>SNS 第68問 5手詰め | ぐちゃぐちゃ将棋</title>
+  <meta name="description" content="大きさの違うマスが混ざった盤で解く詰将棋。王手をかけ続けて玉を詰ませよう。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SNS 第68問 5手詰め | ぐちゃぐちゃ将棋">
+  <meta property="og:description" content="大きさの違うマスが混ざった盤で解く詰将棋。王手をかけ続けて玉を詰ませよう。">
+  <meta property="og:url" content="https://shogi.altlook.co.jp/s/68/">
+  <meta property="og:image" content="https://shogi.altlook.co.jp/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f6efe3">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="play">
+    <p class="brand"><img src="icon.png" alt="" width="40" height="40">ぐちゃぐちゃ将棋</p>
+    <header class="top">
+      <div class="title">
+        <span id="number">詰将棋</span>
+        <span id="length" class="badge"></span>
+      </div>
+      <div id="remaining" class="remaining"></div>
+    </header>
+
+    <section class="hand-row defender" id="defender-hand" aria-label="玉方の持ち駒"></section>
+    <div class="board-wrap">
+      <canvas id="board" aria-label="盤"></canvas>
+      <div id="loading" class="loading">読み込み中…</div>
+    </div>
+    <section class="hand-row attacker" id="attacker-hand" aria-label="あなたの持ち駒"></section>
+
+    <p id="message" class="message"></p>
+    <a id="promo" class="promo" href="app/" hidden>
+      <strong>続きはアプリで遊ぶ</strong>
+      <span>詰将棋 300 問以上・毎回ちがう盤で CPU と対局</span>
+      <span class="pc">下の QR をスマホのカメラで読み取ってください</span>
+    </a>
+    <section id="share" class="share" hidden aria-label="結果を共有">
+      <button id="share-native" class="share-main" type="button">結果をシェアする</button>
+      <div class="share-row">
+        <a id="share-x" href="#" target="_blank" rel="noopener">X に投稿</a>
+        <a id="share-line" href="#" target="_blank" rel="noopener">LINE で送る</a>
+        <button id="share-copy" type="button">文をコピー</button>
+        <button id="share-image" type="button">画像を保存</button>
+      </div>
+    </section>
+    <a id="next" class="next" href="#" hidden>次の問題へ</a>
+
+    <nav class="controls">
+      <button id="undo" type="button">一手戻る</button>
+      <button id="restart" type="button">最初から</button>
+      <button id="hint" type="button">ヒント</button>
+      <button id="answer" type="button">答え</button>
+    </nav>
+
+    <div id="promote" class="dialog" hidden>
+      <div class="dialog-box">
+        <p>成りますか？</p>
+        <div class="dialog-buttons">
+          <button id="promote-yes" type="button">成る</button>
+          <button id="promote-no" type="button">成らない</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="links">
+      <a id="store" class="store" href="app/">アプリで遊ぶ</a>
+      <a id="howto" href="howto/">遊び方・ルール</a>
+      <a class="small" href="privacy/">プライバシー</a>
+    </footer>
+
+    <!-- PC だけに出す、スマホのアプリへの QR（中身は /app/?from=pc。ストアに出たあとも画像はこのままでよい） -->
+    <aside class="app-qr" aria-label="スマホのアプリ">
+      <img src="qr-app.svg" alt="アプリのページの QR コード" width="132" height="132">
+      <p><strong>スマホのアプリで遊ぶ</strong><span>カメラで読み取ってください</span><span>iPhone・Android 共通</span><span id="app-soon" class="soon">近日公開予定</span></p>
+    </aside>
+  </main>
+  <script src="analytics.js"></script>
+  <script src="store.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
