@@ -2411,32 +2411,42 @@
     ]
   },
   {
-    "mode": "StandardRandom",
+    "mode": "FullRandomPriorityPlacement",
     "height": 9,
-    "seed": 956136,
+    "seed": 91199,
     "attacker": "First",
     "length": 3,
     "pieces": [
       {
-        "cell": "cell_13",
-        "type": "Dragon",
-        "owner": "First"
+        "cell": "cell_22",
+        "type": "Silver",
+        "owner": "Second"
       },
       {
-        "cell": "cell_14",
-        "type": "Dragon",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_25",
+        "cell": "cell_36",
         "type": "King",
         "owner": "Second"
+      },
+      {
+        "cell": "cell_41",
+        "type": "Lance",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_63",
+        "type": "Lance",
+        "owner": "First"
       }
     ],
     "hands": [
       {
         "side": "First",
         "type": "Gold",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Rook",
         "count": 1
       },
       {
@@ -2447,7 +2457,7 @@
       {
         "side": "Second",
         "type": "Lance",
-        "count": 4
+        "count": 2
       },
       {
         "side": "Second",
@@ -2457,7 +2467,7 @@
       {
         "side": "Second",
         "type": "Silver",
-        "count": 4
+        "count": 3
       },
       {
         "side": "Second",
@@ -2468,24 +2478,29 @@
         "side": "Second",
         "type": "Bishop",
         "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
       }
     ],
     "solution": [
       {
-        "from": "cell_14",
-        "to": "cell_16",
+        "from": null,
+        "to": "cell_43",
         "promote": false,
-        "drop": null
+        "drop": "Rook"
       },
       {
-        "from": "cell_25",
-        "to": "cell_31",
+        "from": "cell_36",
+        "to": "cell_29",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_32",
+        "to": "cell_30",
         "promote": false,
         "drop": "Gold"
       }
@@ -2603,34 +2618,24 @@
     "defenses": []
   },
   {
-    "mode": "VerticalExpanded",
-    "height": 13,
-    "seed": 952091,
+    "mode": "StandardRandom",
+    "height": 9,
+    "seed": 960108,
     "attacker": "First",
     "length": 3,
     "pieces": [
       {
-        "cell": "cell_24",
-        "type": "Dragon",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_47",
+        "cell": "cell_4",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_48",
-        "type": "Gold",
-        "owner": "Second"
+        "cell": "cell_21",
+        "type": "PromotedLance",
+        "owner": "First"
       }
     ],
     "hands": [
-      {
-        "side": "First",
-        "type": "Silver",
-        "count": 1
-      },
       {
         "side": "First",
         "type": "Bishop",
@@ -2644,7 +2649,7 @@
       {
         "side": "Second",
         "type": "Lance",
-        "count": 4
+        "count": 3
       },
       {
         "side": "Second",
@@ -2654,12 +2659,12 @@
       {
         "side": "Second",
         "type": "Silver",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
         "type": "Gold",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
@@ -2669,27 +2674,27 @@
       {
         "side": "Second",
         "type": "Rook",
-        "count": 1
+        "count": 2
       }
     ],
     "solution": [
       {
         "from": null,
-        "to": "cell_68",
+        "to": "cell_33",
         "promote": false,
         "drop": "Bishop"
       },
       {
         "from": null,
-        "to": "cell_58",
+        "to": "cell_14",
         "promote": false,
         "drop": "Rook"
       },
       {
-        "from": null,
-        "to": "cell_41",
+        "from": "cell_21",
+        "to": "cell_13",
         "promote": false,
-        "drop": "Silver"
+        "drop": null
       }
     ]
   },
@@ -3605,43 +3610,38 @@
     ]
   },
   {
-    "mode": "StandardRandom",
-    "height": 9,
-    "seed": 960232,
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 956397,
     "attacker": "First",
     "length": 3,
     "pieces": [
       {
-        "cell": "cell_11",
-        "type": "Rook",
+        "cell": "cell_6",
+        "type": "Dragon",
         "owner": "First"
       },
       {
-        "cell": "cell_21",
-        "type": "King",
+        "cell": "cell_32",
+        "type": "Pawn",
         "owner": "Second"
       },
       {
-        "cell": "cell_30",
-        "type": "Knight",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_45",
-        "type": "Knight",
-        "owner": "First"
+        "cell": "cell_33",
+        "type": "King",
+        "owner": "Second"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Silver",
+        "type": "Rook",
         "count": 1
       },
       {
         "side": "Second",
         "type": "Pawn",
-        "count": 18
+        "count": 17
       },
       {
         "side": "Second",
@@ -3651,12 +3651,12 @@
       {
         "side": "Second",
         "type": "Knight",
-        "count": 2
+        "count": 4
       },
       {
         "side": "Second",
         "type": "Silver",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
@@ -3667,31 +3667,26 @@
         "side": "Second",
         "type": "Bishop",
         "count": 2
-      },
-      {
-        "side": "Second",
-        "type": "Rook",
-        "count": 1
       }
     ],
     "solution": [
       {
+        "from": "cell_6",
+        "to": "cell_16",
+        "promote": false,
+        "drop": null
+      },
+      {
         "from": null,
-        "to": "cell_31",
+        "to": "cell_25",
         "promote": false,
-        "drop": "Silver"
+        "drop": "Bishop"
       },
       {
-        "from": "cell_21",
-        "to": "cell_30",
+        "from": null,
+        "to": "cell_26",
         "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_11",
-        "to": "cell_36",
-        "promote": true,
-        "drop": null
+        "drop": "Rook"
       }
     ]
   },
@@ -4380,52 +4375,37 @@
   },
   {
     "mode": "VerticalExpanded",
-    "height": 13,
-    "seed": 958071,
+    "height": 11,
+    "seed": 956237,
     "attacker": "First",
     "length": 5,
     "pieces": [
       {
-        "cell": "cell_31",
-        "type": "Dragon",
+        "cell": "cell_4",
+        "type": "Bishop",
         "owner": "First"
       },
       {
-        "cell": "cell_36",
-        "type": "Pawn",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_42",
+        "cell": "cell_19",
         "type": "King",
         "owner": "Second"
-      },
-      {
-        "cell": "cell_57",
-        "type": "Pawn",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_68",
-        "type": "Pawn",
-        "owner": "First"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Silver",
+        "type": "Knight",
         "count": 1
       },
       {
         "side": "First",
         "type": "Gold",
-        "count": 1
+        "count": 2
       },
       {
         "side": "Second",
         "type": "Pawn",
-        "count": 15
+        "count": 18
       },
       {
         "side": "Second",
@@ -4435,57 +4415,57 @@
       {
         "side": "Second",
         "type": "Knight",
-        "count": 4
+        "count": 3
       },
       {
         "side": "Second",
         "type": "Silver",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
         "type": "Gold",
-        "count": 3
-      },
-      {
-        "side": "Second",
-        "type": "Bishop",
         "count": 2
       },
       {
         "side": "Second",
-        "type": "Rook",
+        "type": "Bishop",
         "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 2
       }
     ],
     "solution": [
       {
         "from": null,
-        "to": "cell_49",
+        "to": "cell_36",
         "promote": false,
-        "drop": "Silver"
+        "drop": "Knight"
       },
       {
-        "from": "cell_42",
-        "to": "cell_49",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_31",
-        "to": "cell_37",
+        "from": "cell_19",
+        "to": "cell_10",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_42",
+        "to": "cell_19",
         "promote": false,
-        "drop": "Rook"
+        "drop": "Gold"
+      },
+      {
+        "from": "cell_10",
+        "to": "cell_0",
+        "promote": false,
+        "drop": null
       },
       {
         "from": null,
-        "to": "cell_56",
+        "to": "cell_10",
         "promote": false,
         "drop": "Gold"
       }
@@ -4702,52 +4682,42 @@
   },
   {
     "mode": "VerticalExpanded",
-    "height": 13,
-    "seed": 358039,
+    "height": 11,
+    "seed": 967333,
     "attacker": "First",
     "length": 7,
     "pieces": [
       {
-        "cell": "cell_3",
+        "cell": "cell_14",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_12",
-        "type": "Gold",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_14",
-        "type": "Bishop",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_18",
-        "type": "Gold",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_20",
+        "cell": "cell_22",
         "type": "Pawn",
         "owner": "Second"
       },
       {
-        "cell": "cell_38",
-        "type": "Lance",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_58",
-        "type": "Lance",
+        "cell": "cell_39",
+        "type": "Knight",
         "owner": "First"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Rook",
+        "type": "Knight",
         "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Bishop",
+        "count": 2
       },
       {
         "side": "Second",
@@ -4757,82 +4727,78 @@
       {
         "side": "Second",
         "type": "Lance",
-        "count": 2
+        "count": 4
       },
       {
         "side": "Second",
         "type": "Knight",
-        "count": 4
-      },
-      {
-        "side": "Second",
-        "type": "Silver",
-        "count": 4
-      },
-      {
-        "side": "Second",
-        "type": "Gold",
         "count": 2
       },
       {
         "side": "Second",
-        "type": "Bishop",
-        "count": 1
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
       },
       {
         "side": "Second",
         "type": "Rook",
-        "count": 1
+        "count": 2
       }
     ],
     "solution": [
       {
-        "from": "cell_38",
-        "to": "cell_12",
-        "promote": true,
+        "from": null,
+        "to": "cell_30",
+        "promote": false,
+        "drop": "Knight"
+      },
+      {
+        "from": "cell_14",
+        "to": "cell_4",
+        "promote": false,
         "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_20",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_4",
+        "to": "cell_3",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_19",
+        "promote": false,
+        "drop": "Bishop"
       },
       {
         "from": "cell_3",
-        "to": "cell_12",
+        "to": "cell_2",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_13",
+        "to": "cell_10",
         "promote": false,
-        "drop": "Rook"
-      },
-      {
-        "from": "cell_12",
-        "to": "cell_21",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": null,
-        "to": "cell_12",
-        "promote": false,
-        "drop": "Gold"
-      },
-      {
-        "from": "cell_21",
-        "to": "cell_29",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_13",
-        "to": "cell_31",
-        "promote": true,
-        "drop": null
+        "drop": "Silver"
       }
     ],
     "defenses": [
-      "c69bc5de605c6208 cell_3-cell_11",
-      "ce1334ddd817bfb4 cell_3-cell_11",
-      "f83a7422cd60d429 cell_3-cell_11"
+      "7b6ff54f6d29a60f cell_14-cell_23",
+      "b93bc1512be5fcbb cell_14-cell_15",
+      "d449a0b3ef5ed71f cell_14-cell_13",
+      "f6d179981b18e86d cell_14-cell_13"
     ]
   },
   {
@@ -4944,29 +4910,120 @@
     ]
   },
   {
-    "mode": "FullRandomPriorityPlacement",
-    "height": 9,
-    "seed": 954026,
+    "mode": "VerticalExpanded",
+    "height": 13,
+    "seed": 952303,
     "attacker": "First",
     "length": 3,
     "pieces": [
       {
-        "cell": "cell_3",
+        "cell": "cell_33",
+        "type": "Horse",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_51",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_35",
-        "type": "Bishop",
+        "cell": "cell_80",
+        "type": "Knight",
         "owner": "First"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Lance",
+        "type": "Knight",
         "count": 1
       },
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Pawn",
+        "count": 18
+      },
+      {
+        "side": "Second",
+        "type": "Lance",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Knight",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 2
+      }
+    ],
+    "solution": [
+      {
+        "from": null,
+        "to": "cell_62",
+        "promote": false,
+        "drop": "Knight"
+      },
+      {
+        "from": "cell_51",
+        "to": "cell_56",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_33",
+        "to": "cell_55",
+        "promote": false,
+        "drop": null
+      }
+    ]
+  },
+  {
+    "mode": "VerticalExpanded",
+    "height": 13,
+    "seed": 960079,
+    "attacker": "First",
+    "length": 5,
+    "pieces": [
+      {
+        "cell": "cell_25",
+        "type": "King",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_31",
+        "type": "Horse",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_65",
+        "type": "Horse",
+        "owner": "First"
+      }
+    ],
+    "hands": [
       {
         "side": "First",
         "type": "Rook",
@@ -4980,7 +5037,7 @@
       {
         "side": "Second",
         "type": "Lance",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
@@ -4999,11 +5056,6 @@
       },
       {
         "side": "Second",
-        "type": "Bishop",
-        "count": 1
-      },
-      {
-        "side": "Second",
         "type": "Rook",
         "count": 1
       }
@@ -5011,129 +5063,33 @@
     "solution": [
       {
         "from": null,
-        "to": "cell_42",
-        "promote": false,
-        "drop": "Lance"
-      },
-      {
-        "from": null,
-        "to": "cell_17",
+        "to": "cell_16",
         "promote": false,
         "drop": "Rook"
       },
       {
-        "from": "cell_35",
-        "to": "cell_17",
-        "promote": true,
+        "from": "cell_25",
+        "to": "cell_26",
+        "promote": false,
         "drop": null
-      }
-    ]
-  },
-  {
-    "mode": "VerticalExpanded",
-    "height": 13,
-    "seed": 961271,
-    "attacker": "First",
-    "length": 5,
-    "pieces": [
-      {
-        "cell": "cell_1",
-        "type": "PromotedLance",
-        "owner": "First"
       },
       {
-        "cell": "cell_11",
-        "type": "King",
-        "owner": "Second"
+        "from": "cell_65",
+        "to": "cell_46",
+        "promote": false,
+        "drop": null
       },
-      {
-        "cell": "cell_20",
-        "type": "Pawn",
-        "owner": "Second"
-      }
-    ],
-    "hands": [
-      {
-        "side": "First",
-        "type": "Knight",
-        "count": 1
-      },
-      {
-        "side": "First",
-        "type": "Gold",
-        "count": 1
-      },
-      {
-        "side": "First",
-        "type": "Rook",
-        "count": 1
-      },
-      {
-        "side": "Second",
-        "type": "Pawn",
-        "count": 17
-      },
-      {
-        "side": "Second",
-        "type": "Lance",
-        "count": 3
-      },
-      {
-        "side": "Second",
-        "type": "Knight",
-        "count": 3
-      },
-      {
-        "side": "Second",
-        "type": "Silver",
-        "count": 4
-      },
-      {
-        "side": "Second",
-        "type": "Gold",
-        "count": 3
-      },
-      {
-        "side": "Second",
-        "type": "Bishop",
-        "count": 2
-      },
-      {
-        "side": "Second",
-        "type": "Rook",
-        "count": 1
-      }
-    ],
-    "solution": [
       {
         "from": null,
-        "to": "cell_10",
+        "to": "cell_33",
         "promote": false,
         "drop": "Rook"
       },
       {
-        "from": "cell_11",
-        "to": "cell_21",
+        "from": "cell_46",
+        "to": "cell_33",
         "promote": false,
         "drop": null
-      },
-      {
-        "from": null,
-        "to": "cell_37",
-        "promote": false,
-        "drop": "Knight"
-      },
-      {
-        "from": "cell_21",
-        "to": "cell_29",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": null,
-        "to": "cell_42",
-        "promote": false,
-        "drop": "Gold"
       }
     ]
   },
@@ -5979,46 +5935,66 @@
   {
     "mode": "FullRandomPriorityPlacement",
     "height": 9,
-    "seed": 969011,
+    "seed": 91318,
     "attacker": "First",
     "length": 5,
     "pieces": [
-      {
-        "cell": "cell_2",
-        "type": "Silver",
-        "owner": "Second"
-      },
       {
         "cell": "cell_3",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_5",
-        "type": "PromotedPawn",
+        "cell": "cell_8",
+        "type": "Rook",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_10",
+        "type": "Silver",
         "owner": "First"
       },
       {
-        "cell": "cell_24",
-        "type": "Lance",
+        "cell": "cell_13",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_14",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_16",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_29",
+        "type": "Bishop",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_30",
+        "type": "Gold",
         "owner": "First"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Rook",
+        "type": "Silver",
         "count": 1
       },
       {
         "side": "Second",
         "type": "Pawn",
-        "count": 17
+        "count": 16
       },
       {
         "side": "Second",
         "type": "Lance",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
@@ -6028,17 +6004,17 @@
       {
         "side": "Second",
         "type": "Silver",
-        "count": 3
+        "count": 1
       },
       {
         "side": "Second",
         "type": "Gold",
-        "count": 4
+        "count": 3
       },
       {
         "side": "Second",
         "type": "Bishop",
-        "count": 2
+        "count": 1
       },
       {
         "side": "Second",
@@ -6049,33 +6025,33 @@
     "solution": [
       {
         "from": null,
-        "to": "cell_56",
+        "to": "cell_2",
         "promote": false,
-        "drop": "Rook"
-      },
-      {
-        "from": "cell_2",
-        "to": "cell_8",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_24",
-        "to": "cell_9",
-        "promote": true,
-        "drop": null
+        "drop": "Silver"
       },
       {
         "from": "cell_3",
-        "to": "cell_2",
+        "to": "cell_15",
         "promote": false,
         "drop": null
       },
       {
-        "from": "cell_56",
-        "to": "cell_8",
+        "from": "cell_29",
+        "to": "cell_16",
         "promote": true,
         "drop": null
+      },
+      {
+        "from": "cell_15",
+        "to": "cell_16",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_24",
+        "promote": false,
+        "drop": "Silver"
       }
     ]
   },
@@ -7983,19 +7959,24 @@
     ]
   },
   {
-    "mode": "VerticalExpanded",
-    "height": 13,
-    "seed": 955395,
+    "mode": "StandardRandom",
+    "height": 9,
+    "seed": 963344,
     "attacker": "First",
     "length": 3,
     "pieces": [
       {
-        "cell": "cell_43",
-        "type": "Rook",
+        "cell": "cell_4",
+        "type": "Dragon",
         "owner": "First"
       },
       {
-        "cell": "cell_59",
+        "cell": "cell_12",
+        "type": "Bishop",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_21",
         "type": "King",
         "owner": "Second"
       }
@@ -8003,12 +7984,7 @@
     "hands": [
       {
         "side": "First",
-        "type": "Gold",
-        "count": 1
-      },
-      {
-        "side": "First",
-        "type": "Rook",
+        "type": "Silver",
         "count": 1
       },
       {
@@ -8029,37 +8005,42 @@
       {
         "side": "Second",
         "type": "Silver",
-        "count": 4
-      },
-      {
-        "side": "Second",
-        "type": "Gold",
         "count": 3
       },
       {
         "side": "Second",
+        "type": "Gold",
+        "count": 4
+      },
+      {
+        "side": "Second",
         "type": "Bishop",
-        "count": 2
+        "count": 1
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
+        "count": 1
       }
     ],
     "solution": [
       {
         "from": null,
-        "to": "cell_57",
+        "to": "cell_28",
         "promote": false,
-        "drop": "Rook"
+        "drop": "Silver"
       },
       {
-        "from": null,
-        "to": "cell_58",
+        "from": "cell_21",
+        "to": "cell_11",
         "promote": false,
-        "drop": "Bishop"
+        "drop": null
       },
       {
-        "from": null,
-        "to": "cell_64",
-        "promote": false,
-        "drop": "Gold"
+        "from": "cell_12",
+        "to": "cell_2",
+        "promote": true,
+        "drop": null
       }
     ]
   },
@@ -9184,41 +9165,36 @@
   {
     "mode": "StandardRandom",
     "height": 9,
-    "seed": 966148,
+    "seed": 960172,
     "attacker": "First",
     "length": 5,
     "pieces": [
       {
-        "cell": "cell_3",
-        "type": "Dragon",
+        "cell": "cell_5",
+        "type": "Gold",
         "owner": "First"
       },
       {
-        "cell": "cell_23",
-        "type": "Pawn",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_30",
+        "cell": "cell_7",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_50",
-        "type": "Pawn",
+        "cell": "cell_43",
+        "type": "Horse",
         "owner": "First"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Gold",
-        "count": 2
+        "type": "Rook",
+        "count": 1
       },
       {
         "side": "Second",
         "type": "Pawn",
-        "count": 16
+        "count": 18
       },
       {
         "side": "Second",
@@ -9238,12 +9214,12 @@
       {
         "side": "Second",
         "type": "Gold",
-        "count": 2
+        "count": 3
       },
       {
         "side": "Second",
         "type": "Bishop",
-        "count": 2
+        "count": 1
       },
       {
         "side": "Second",
@@ -9253,34 +9229,34 @@
     ],
     "solution": [
       {
-        "from": null,
-        "to": "cell_36",
-        "promote": false,
-        "drop": "Gold"
-      },
-      {
-        "from": "cell_30",
-        "to": "cell_36",
+        "from": "cell_43",
+        "to": "cell_38",
         "promote": false,
         "drop": null
       },
       {
-        "from": "cell_3",
-        "to": "cell_29",
+        "from": "cell_7",
+        "to": "cell_17",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_35",
+        "to": "cell_45",
         "promote": false,
         "drop": "Rook"
       },
       {
         "from": null,
-        "to": "cell_42",
+        "to": "cell_26",
         "promote": false,
-        "drop": "Gold"
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_38",
+        "to": "cell_16",
+        "promote": false,
+        "drop": null
       }
     ]
   },
@@ -9964,32 +9940,22 @@
   {
     "mode": "VerticalExpanded",
     "height": 11,
-    "seed": 954381,
+    "seed": 968285,
     "attacker": "First",
     "length": 3,
     "pieces": [
       {
-        "cell": "cell_19",
+        "cell": "cell_38",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_20",
-        "type": "Knight",
+        "cell": "cell_46",
+        "type": "Horse",
         "owner": "Second"
       },
       {
-        "cell": "cell_21",
-        "type": "Dragon",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_28",
-        "type": "Pawn",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_30",
+        "cell": "cell_53",
         "type": "Bishop",
         "owner": "First"
       }
@@ -9997,23 +9963,23 @@
     "hands": [
       {
         "side": "First",
-        "type": "Lance",
+        "type": "Rook",
         "count": 1
       },
       {
         "side": "Second",
         "type": "Pawn",
-        "count": 17
+        "count": 18
       },
       {
         "side": "Second",
         "type": "Lance",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
         "type": "Knight",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
@@ -10027,33 +9993,28 @@
       },
       {
         "side": "Second",
-        "type": "Bishop",
-        "count": 1
-      },
-      {
-        "side": "Second",
         "type": "Rook",
         "count": 1
       }
     ],
     "solution": [
       {
-        "from": "cell_21",
-        "to": "cell_28",
+        "from": null,
+        "to": "cell_52",
         "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_19",
-        "to": "cell_28",
-        "promote": false,
-        "drop": null
+        "drop": "Rook"
       },
       {
         "from": null,
-        "to": "cell_41",
+        "to": "cell_45",
         "promote": false,
-        "drop": "Lance"
+        "drop": "Rook"
+      },
+      {
+        "from": "cell_53",
+        "to": "cell_46",
+        "promote": false,
+        "drop": null
       }
     ]
   },
@@ -11550,41 +11511,56 @@
   {
     "mode": "VerticalExpanded",
     "height": 11,
-    "seed": 965061,
+    "seed": 960153,
     "attacker": "First",
     "length": 5,
     "pieces": [
       {
-        "cell": "cell_14",
+        "cell": "cell_4",
         "type": "Dragon",
         "owner": "First"
       },
       {
-        "cell": "cell_25",
+        "cell": "cell_20",
         "type": "King",
         "owner": "Second"
+      },
+      {
+        "cell": "cell_41",
+        "type": "Pawn",
+        "owner": "First"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Gold",
+        "type": "Lance",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Knight",
+        "count": 2
+      },
+      {
+        "side": "First",
+        "type": "Bishop",
         "count": 1
       },
       {
         "side": "Second",
         "type": "Pawn",
-        "count": 18
+        "count": 17
       },
       {
         "side": "Second",
         "type": "Lance",
-        "count": 4
+        "count": 3
       },
       {
         "side": "Second",
         "type": "Knight",
-        "count": 4
+        "count": 2
       },
       {
         "side": "Second",
@@ -11594,12 +11570,12 @@
       {
         "side": "Second",
         "type": "Gold",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
         "type": "Bishop",
-        "count": 2
+        "count": 1
       },
       {
         "side": "Second",
@@ -11610,33 +11586,33 @@
     "solution": [
       {
         "from": null,
-        "to": "cell_24",
+        "to": "cell_36",
         "promote": false,
-        "drop": "Gold"
+        "drop": "Knight"
       },
       {
-        "from": "cell_25",
-        "to": "cell_33",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_14",
-        "to": "cell_16",
+        "from": "cell_20",
+        "to": "cell_10",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_25",
+        "to": "cell_27",
         "promote": false,
-        "drop": "Rook"
+        "drop": "Knight"
       },
       {
-        "from": "cell_16",
-        "to": "cell_25",
+        "from": "cell_10",
+        "to": "cell_18",
         "promote": false,
         "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_28",
+        "promote": false,
+        "drop": "Bishop"
       }
     ]
   },
@@ -12431,42 +12407,42 @@
     ]
   },
   {
-    "mode": "StandardRandom",
-    "height": 9,
-    "seed": 342020,
+    "mode": "VerticalExpanded",
+    "height": 11,
+    "seed": 973341,
     "attacker": "First",
     "length": 7,
     "pieces": [
+      {
+        "cell": "cell_2",
+        "type": "Rook",
+        "owner": "Second"
+      },
       {
         "cell": "cell_13",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_22",
-        "type": "Silver",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_25",
+        "cell": "cell_24",
         "type": "Dragon",
         "owner": "First"
+      },
+      {
+        "cell": "cell_31",
+        "type": "Gold",
+        "owner": "Second"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Knight",
+        "type": "Gold",
         "count": 1
       },
       {
         "side": "First",
-        "type": "Silver",
-        "count": 2
-      },
-      {
-        "side": "First",
-        "type": "Gold",
+        "type": "Bishop",
         "count": 1
       },
       {
@@ -12482,84 +12458,77 @@
       {
         "side": "Second",
         "type": "Knight",
-        "count": 3
+        "count": 4
       },
       {
         "side": "Second",
         "type": "Silver",
-        "count": 1
+        "count": 4
       },
       {
         "side": "Second",
         "type": "Gold",
-        "count": 3
-      },
-      {
-        "side": "Second",
-        "type": "Bishop",
         "count": 2
       },
       {
         "side": "Second",
-        "type": "Rook",
+        "type": "Bishop",
         "count": 1
       }
     ],
     "solution": [
       {
         "from": null,
-        "to": "cell_29",
+        "to": "cell_33",
         "promote": false,
-        "drop": "Knight"
+        "drop": "Bishop"
+      },
+      {
+        "from": null,
+        "to": "cell_23",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_24",
+        "to": "cell_23",
+        "promote": false,
+        "drop": null
       },
       {
         "from": "cell_13",
-        "to": "cell_21",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_25",
-        "to": "cell_22",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_21",
-        "to": "cell_28",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_22",
-        "to": "cell_20",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_28",
-        "to": "cell_27",
+        "to": "cell_12",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_42",
+        "to": "cell_21",
         "promote": false,
         "drop": "Gold"
+      },
+      {
+        "from": "cell_12",
+        "to": "cell_3",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_23",
+        "to": "cell_5",
+        "promote": false,
+        "drop": null
       }
     ],
     "defenses": [
-      "14dad572661872c9 cell_13-cell_12",
-      "199cf1e122905e7d cell_13-cell_12",
-      "4269037e1333e599 cell_13-cell_12",
-      "42ec6ec4670f05da cell_13-cell_21",
-      "486cbf7c96ee2fa5 cell_13-cell_21",
-      "52dd37ec1de67dc7 cell_13-cell_12",
-      "5a02d36be36c560d cell_13-cell_21",
-      "669185accfe4ca8c cell_13-cell_21",
-      "a2d39c95c47b6d12 cell_13-cell_22",
-      "e04c109f569da187 cell_13-cell_12"
+      "40b12c2fa55fe876 cell_2-cell_3",
+      "5a40622034e8426d cell_2-cell_29",
+      "623c1808f9029445 cell_13-cell_14",
+      "646101bda39f1d17 cell_13-cell_21",
+      "6f71106fee433302 cell_13-cell_21",
+      "8a980b228dea27cf cell_13-cell_23",
+      "cce8a31653456c79 Bishop*cell_33",
+      "f83af4557793d84d cell_2-cell_29"
     ]
   },
   {
