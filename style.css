@@ -184,7 +184,7 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
 
 .next[hidden] { display: none; }
 
-/* 3 問終えたときのアプリへの案内 */
+/* その日 3 問終えたときのアプリへの案内（PC では押せず、下の QR を指す） */
 .promo {
   display: block;
   margin: 0 0 12px;
@@ -199,6 +199,7 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
 .promo[hidden] { display: none; }
 .promo strong { display: block; font-size: 17px; }
 .promo span { display: block; margin-top: 4px; font-size: 13px; }
+.promo .pc { display: none; }
 
 /* 案内を出している間は、共有のボタンを控えめにする */
 .promo-shown .share-main {
@@ -358,6 +359,9 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
 /* QR は、スマホを別に持っている PC だけ（タブレットは今までの「アプリで遊ぶ」のまま） */
 @media (min-width: 900px) and (min-height: 500px) and (hover: hover) and (pointer: fine) {
   .play .links .store { display: none; }
+  .promo { pointer-events: none; }
+  .promo .pc { display: block; font-weight: 700; }
+  .promo-shown .app-qr { border: 2px solid var(--accent); }
   .app-qr {
     display: flex;
     align-items: center;

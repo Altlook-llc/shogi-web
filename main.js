@@ -141,9 +141,10 @@ function note(name, values) {
 
 // ---------------------------------------------------------------- アプリへの案内
 
-// Web で続けて遊べる数。これだけ終えたら「次の問題へ」の代わりにアプリへの案内を出す。
-// ビラの QR や共有のリンクで開いた問題は、この数を超えていても遊べる（止めるのは「次の問題へ」だけ）
+// Web で 1 日に続けて遊べる数。その日のうちにこれだけ終えたら「次の問題へ」の代わりにアプリへの案内を出す。
+// 日が変わると（端末の時計で）また遊べる。ビラの QR や共有のリンクで開いた問題は、この数を超えていても遊べる（止めるのは「次の問題へ」だけ）
 const FREE_PUZZLES = 3;
+const TODAY_KEY = 'tsume_today';
 const NEXT_MAX_LENGTH = 5; // 「次の問題へ」で出す問題の手数の上限（長い問題には飛ばさない）
 const FINISHED_KEY = 'tsume_finished';
 
@@ -159,16 +160,27 @@ let nextNumber = 0; // 案内中の「次の問題」（一度決めたら、こ
 
 /** 終えた問題の番号（解いた・答えを見た）。この端末のブラウザにだけ残す。 */
 const finished = new Set();
+/** きょう終えた問題（1 日 3 問を数える）。前の日に終えた問題を解き直しても、きょうの 1 問に数える。 */
+const today = (() => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+})();
+const finishedToday = new Set();
 try {
   for (const n of JSON.parse(localStorage.getItem(FINISHED_KEY) || '[]')) finished.add(n);
+  const saved = JSON.parse(localStorage.getItem(TODAY_KEY) || 'null');
+  if (saved && saved.day === today) for (const n of saved.ids) finishedToday.add(n);
 } catch (e) { /* 保存できない設定のブラウザ: このページの分だけ数える */ }
 
 function noteFinished() {
-  if (finished.has(puzzleId)) return;
+  const first = !finished.has(puzzleId);
+  if (!first && finishedToday.has(puzzleId)) return;
   finished.add(puzzleId);
-  note('puzzle_finished', { finished_count: finished.size });
+  finishedToday.add(puzzleId);
+  if (first) note('puzzle_finished', { finished_count: finished.size, today_count: finishedToday.size });
   try {
     localStorage.setItem(FINISHED_KEY, JSON.stringify([...finished]));
+    localStorage.setItem(TODAY_KEY, JSON.stringify({ day: today, ids: [...finishedToday] }));
   } catch (e) { /* 同上 */ }
 }
 
@@ -210,7 +222,7 @@ function renderNext(done) {
     return;
   }
 
-  if (done && !nextNumber && finished.size < FREE_PUZZLES) nextNumber = chooseNext();
+  if (done && !nextNumber && finishedToday.size < FREE_PUZZLES) nextNumber = chooseNext();
   const ended = done && !nextNumber;
   next.hidden = !(done && nextNumber);
   next.href = `q/${nextNumber}/`;
