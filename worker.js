@@ -3,7 +3,7 @@
 import { dotnet } from './_framework/dotnet.js';
 
 let api = null;
-let lengths = []; // q/番号 の問題の手数（「次の問題へ」で選ぶのに使う）
+let lengths = { q: [], s: [] }; // 問題ごとの手数（「次の問題へ」で選ぶのに使う）。s は SNS のページのときだけ
 // ?set=s のときは SNS 用の問題（s/番号）。ふだんは q/番号 の問題
 const forSns = new URLSearchParams(self.location.search).get('set') === 's';
 
@@ -12,8 +12,11 @@ const ready = (async () => {
     const exports = await getAssemblyExports(getConfig().mainAssemblyName);
     api = exports.TsumeWebSession;
     const json = await (await fetch('puzzles.json')).text();
-    lengths = JSON.parse(json).map((p) => p.length);
-    return api.LoadPuzzles(forSns ? await (await fetch('sns_puzzles.json')).text() : json);
+    lengths.q = JSON.parse(json).map((p) => p.length);
+    if (!forSns) return api.LoadPuzzles(json);
+    const snsJson = await (await fetch('sns_puzzles.json')).text();
+    lengths.s = JSON.parse(snsJson).map((p) => p.length);
+    return api.LoadPuzzles(snsJson);
 })();
 
 self.onmessage = async (event) => {
@@ -24,8 +27,9 @@ self.onmessage = async (event) => {
             self.postMessage({ id, result: count });
             return;
         }
-        if (fn === 'Lengths') {
-            self.postMessage({ id, result: lengths });
+        // Lengths は q の配列のまま（前の版の main.js が残っていても動くように）。SNS の手数は SnsLengths で別に返す
+        if (fn === 'Lengths' || fn === 'SnsLengths') {
+            self.postMessage({ id, result: fn === 'Lengths' ? lengths.q : lengths.s });
             return;
         }
         const started = performance.now();

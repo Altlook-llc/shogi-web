@@ -87,7 +87,7 @@ const puzzleId = sns ? `s${number}` : number; // 終えた問題の記録と計�
 const puzzleName = sns ? `SNS 第${number}問` : `第${number}問`;
 const puzzlePath = sns ? `s/${number}/` : `q/${number}/`;
 let total = 0;
-let lengths = []; // q/番号 の問題ごとの手数
+let lengths = { q: [], s: [] }; // 問題ごとの手数（q: ビラ、s: SNS。s は SNS のページのときだけ）
 
 // SNS の問題は投稿した日から開ける（番号を変えて先の回を見られないように）。日の数え方は today/index.html と同じ:
 // 1 問目は 2026-12-18 20:00（日本時間）、そこから毎日 20:00 に 1 問ずつ。端末の時計で決めるので、止めるのは見た目だけ。
@@ -164,7 +164,7 @@ const FINISHED_KEY = 'tsume_finished';
 // （typeof と下の catch は、更新直後に古い index.html や worker.js が端末に残っていても止まらないように）
 const guideToApp = (typeof appStoreUrl === 'function' && appStoreUrl() !== '') || (params.has('debug') && params.has('app'));
 if (guideToApp) document.getElementById('app').classList.add('store-small');
-let nextNumber = 0; // 案内中の「次の問題」（一度決めたら、このページでは変えない）
+let nextPath = ''; // 案内中の「次の問題」（q/番号/ か s/番号/。一度決めたら、このページでは変えない）
 
 /** 終えた問題の番号（解いた・答えを見た）。この端末のブラウザにだけ残す。 */
 const finished = new Set();
@@ -192,15 +192,23 @@ function noteFinished() {
   } catch (e) { /* 同上 */ }
 }
 
-/** 次に出す問題（SNS 用の問題からも q/番号 へ進む。まだ投稿していない問題を見せないため）。少しだけ長い手数（上限あり）で、まだ終えていないもの。無ければ 0。 */
+/** 投稿済みの SNS の問題の数（公開前の番号は選ばない。日の数え方は SNS_START と同じ）。 */
+function snsPublished() {
+  return snsNow < SNS_START ? 0 : Math.floor((snsNow - SNS_START) / SNS_DAY) + 1;
+}
+
+/**
+ * 次に出す問題のパス（無ければ ''）。手数が NEXT_MAX_LENGTH までで、まだ終えていない問題からランダムに選ぶ。
+ * ビラのページ（q/）はビラの問題から。SNS のページ（s/）は投稿済みの SNS の問題から選び、残っていなければビラの問題から。
+ */
 function chooseNext() {
-  const want = Math.min(NEXT_MAX_LENGTH, state.length + 2);
-  const open = lengths.map((length, i) => ({ length, n: i + 1 }))
-    .filter((p) => p.length <= NEXT_MAX_LENGTH && (sns || p.n !== number) && !finished.has(p.n));
-  if (open.length === 0) return 0;
-  const gap = Math.min(...open.map((p) => Math.abs(p.length - want)));
-  const near = open.filter((p) => Math.abs(p.length - want) === gap);
-  return near[number % near.length].n;
+  const pick = (set, list, limit) => {
+    const open = list.map((length, i) => ({ length, n: i + 1 }))
+      .filter((p) => p.n <= limit && p.length <= NEXT_MAX_LENGTH && !(set === (sns ? 's' : 'q') && p.n === number)
+        && !finished.has(set === 's' ? `s${p.n}` : p.n));
+    return open.length === 0 ? '' : `${set}/${open[Math.floor(Math.random() * open.length)].n}/`;
+  };
+  return (sns && pick('s', lengths.s, snsPublished())) || pick('q', lengths.q, Infinity);
 }
 
 /** 縦長の盤では「次の問題へ」や案内が画面の下に隠れるので、出たときに 1 回だけ見えるところまで送る。 */
@@ -218,22 +226,18 @@ function renderNext(done) {
   if (done) noteFinished();
   const next = document.getElementById('next');
   const promo = document.getElementById('promo');
-  if (!guideToApp && sns) {
-    if (done && !nextNumber) nextNumber = chooseNext();
-    next.hidden = !(done && nextNumber);
-    next.href = `q/${nextNumber}/`;
-    return;
-  }
   if (!guideToApp) {
-    next.hidden = !(done && number < total);
-    next.href = `q/${number + 1}/`;
+    // ストアに行けない端末: 1 日の数で止めずに次々遊べる
+    if (done && !nextPath) nextPath = chooseNext();
+    next.hidden = !(done && nextPath);
+    next.href = nextPath;
     return;
   }
 
-  if (done && !nextNumber && finishedToday.size < FREE_PUZZLES) nextNumber = chooseNext();
-  const ended = done && !nextNumber;
-  next.hidden = !(done && nextNumber);
-  next.href = `q/${nextNumber}/`;
+  if (done && !nextPath && finishedToday.size < FREE_PUZZLES) nextPath = chooseNext();
+  const ended = done && !nextPath;
+  next.hidden = !(done && nextPath);
+  next.href = nextPath;
   if (ended && promo.hidden) note('app_promo_shown');
   promo.hidden = !ended;
   // 解いている間は下のボタンを小さく、解けたら大きく。案内を出したら重なるので隠す
@@ -1072,7 +1076,9 @@ function showLocked() {
   const began = performance.now();
   const { result: count } = await call('Count');
   total = count;
-  try { lengths = (await call('Lengths')).result; } catch (e) { lengths = []; }
+  try { lengths.q = (await call('Lengths')).result; } catch (e) { lengths.q = []; }
+  // 前の版の worker.js が残っていると SnsLengths が無いので、そのときは SNS からは選ばない（ビラから選ぶ）
+  if (sns) try { lengths.s = (await call('SnsLengths')).result || []; } catch (e) { lengths.s = []; }
   console.log(`読み込み: ${Math.round(performance.now() - began)} ms / 問題数 ${count}`);
   if (index >= count) {
     loadingEl.textContent = 'この番号の問題はありません';
