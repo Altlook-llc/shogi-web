@@ -164,10 +164,6 @@ const FINISHED_KEY = 'tsume_finished';
 // （typeof と下の catch は、更新直後に古い index.html や worker.js が端末に残っていても止まらないように）
 const guideToApp = (typeof appStoreUrl === 'function' && appStoreUrl() !== '') || (params.has('debug') && params.has('app'));
 if (guideToApp) document.getElementById('app').classList.add('store-small');
-if (typeof appStoreUrl === 'function' && appStoreUrl() !== '') {
-  const soon = document.getElementById('app-soon');
-  if (soon) soon.hidden = true; // ストアに出たら「近日公開予定」を消す
-}
 let nextNumber = 0; // 案内中の「次の問題」（一度決めたら、このページでは変えない）
 
 /** 終えた問題の番号（解いた・答えを見た）。この端末のブラウザにだけ残す。 */

@@ -382,8 +382,6 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
   .app-qr p { margin: 0; font-size: 13px; line-height: 1.6; }
   .app-qr strong { display: block; margin-bottom: 4px; font-size: 17px; }
   .app-qr span { display: block; color: var(--muted); }
-  .app-qr .soon { margin-top: 4px; color: var(--accent); font-weight: 700; }
-  .app-qr .soon[hidden] { display: none; }
 }
 
 /* 大きい画面: 右の操作も大きく */
@@ -428,5 +426,4 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
   .app-qr img { width: 104px; height: 104px; }
   .app-qr strong { margin-bottom: 0; font-size: 15px; }
   .app-qr p { font-size: 12px; line-height: 1.5; }
-  .app-qr .soon { margin-top: 0; }
 }
