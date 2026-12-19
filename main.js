@@ -153,8 +153,8 @@ function note(name, values) {
 
 // ---------------------------------------------------------------- アプリへの案内
 
-// Web で 1 日に続けて遊べる数。その日のうちにこれだけ終えたら「次の問題へ」の代わりにアプリへの案内を出す。
-// 日が変わると（端末の時計で）また遊べる。ビラの QR や共有のリンクで開いた問題は、この数を超えていても遊べる（止めるのは「次の問題へ」だけ）
+// SNS のページ: Web で 1 日に続けて遊べる数。その日のうちにこれだけ終えたら「次の問題へ」の代わりにアプリへの案内を出す。
+// 日が変わると（端末の時計で）また遊べる。共有のリンクで開いた問題は、この数を超えていても遊べる（止めるのは「次の問題へ」だけ）
 const FREE_PUZZLES = 3;
 const TODAY_KEY = 'tsume_today';
 const NEXT_MAX_LENGTH = 5; // 「次の問題へ」で出す問題の手数の上限（長い問題には飛ばさない）
@@ -165,6 +165,25 @@ const FINISHED_KEY = 'tsume_finished';
 const guideToApp = (typeof appStoreUrl === 'function' && appStoreUrl() !== '') || (params.has('debug') && params.has('app'));
 if (guideToApp) document.getElementById('app').classList.add('store-small');
 let nextPath = ''; // 案内中の「次の問題」（q/番号/ か s/番号/。一度決めたら、このページでは変えない）
+
+// ビラのページ（q/番号/）: ビラは 200 種類あり、1 枚で解けるのは読み取った問題だけ。初めて読み取った 1 枚だけ、
+// ビラの問題からおまけを BONUS_PUZZLES 問（手数 NEXT_MAX_LENGTH まで）続けて出し、そのあとはアプリへの案内と
+// 「他のビラには別の問題があります」で終える。おまけのページは ?bonus=1・2（読み取った問題には数えない）
+const BONUS_PUZZLES = 2;
+const SCANNED_KEY = 'tsume_scanned';
+const flyer = !sns;
+const bonusStep = flyer ? Math.max(0, parseInt(params.get('bonus') || '0', 10) || 0) : 0;
+/** 読み取った（開いた）ビラの番号。開いた順。この端末のブラウザにだけ残す。 */
+const scanned = [];
+try {
+  for (const n of JSON.parse(localStorage.getItem(SCANNED_KEY) || '[]')) if (Number.isInteger(n)) scanned.push(n);
+} catch (e) { /* 保存できない設定のブラウザ: このページの分だけ */ }
+if (flyer && bonusStep === 0 && !scanned.includes(number)) {
+  scanned.push(number);
+  try { localStorage.setItem(SCANNED_KEY, JSON.stringify(scanned)); } catch (e) { /* 同上 */ }
+}
+/** おまけを続けるページか: 初めて読み取ったビラ（読み取ったのがこの 1 枚だけ）と、おまけの途中 */
+const givesBonus = flyer && (bonusStep === 0 ? scanned.length === 1 && scanned[0] === number : bonusStep < BONUS_PUZZLES);
 
 /** 終えた問題の番号（解いた・答えを見た）。この端末のブラウザにだけ残す。 */
 const finished = new Set();
@@ -221,9 +240,50 @@ function revealNext() {
   nextShown = !!el;
 }
 
+/** ビラのおまけに出す問題のパス（無ければ ''）。手数 NEXT_MAX_LENGTH まで、終えた問題・読み取った問題・この問題は出さない。 */
+function chooseBonus() {
+  const open = lengths.q.map((length, i) => ({ length, n: i + 1 }))
+    .filter((p) => p.length <= NEXT_MAX_LENGTH && p.n !== number && !finished.has(p.n) && !scanned.includes(p.n));
+  return open.length === 0 ? '' : `q/${open[Math.floor(Math.random() * open.length)].n}/?bonus=${bonusStep + 1}`;
+}
+
+/** ビラのページの、解けた（答えを見た）あと: おまけの「次の問題へ」か、アプリへの案内と読み取った問題の一覧。 */
+function renderFlyerNext(done) {
+  const next = document.getElementById('next');
+  const promo = document.getElementById('promo');
+  const more = document.getElementById('flyer-more');
+  if (done && givesBonus && !nextPath) nextPath = chooseBonus();
+  const ended = done && !nextPath;
+  next.hidden = !(done && nextPath);
+  next.href = nextPath;
+  if (ended && promo.hidden) note('app_promo_shown');
+  promo.hidden = !ended;
+  if (more) {
+    if (ended && more.hidden) {
+      const list = document.getElementById('scanned');
+      const others = scanned.filter((n) => n !== number);
+      list.replaceChildren(...others.map((n) => {
+        const a = document.createElement('a');
+        a.href = `q/${n}/`;
+        a.textContent = `No.${n}`;
+        return a;
+      }));
+      document.getElementById('scanned-row').hidden = others.length === 0;
+    }
+    more.hidden = !ended;
+  }
+  const app = document.getElementById('app');
+  app.classList.toggle('store-small', guideToApp && !done);
+  app.classList.toggle('promo-shown', ended);
+}
+
 /** 解けた（答えを見た）あとの「次の問題へ」と、アプリへの案内を出し分ける。 */
 function renderNext(done) {
   if (done) noteFinished();
+  if (flyer) {
+    renderFlyerNext(done);
+    return;
+  }
   const next = document.getElementById('next');
   const promo = document.getElementById('promo');
   if (!guideToApp) {

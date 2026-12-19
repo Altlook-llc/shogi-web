@@ -189,7 +189,7 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
 
 .next[hidden] { display: none; }
 
-/* その日 3 問終えたときのアプリへの案内（PC では押せず、下の QR を指す） */
+/* アプリへの案内（SNS はその日 3 問終えたとき、ビラは読み取った問題とおまけを終えたとき。PC では押せず、下の QR を指す） */
 .promo {
   display: block;
   margin: 0 0 12px;
@@ -205,6 +205,21 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
 .promo strong { display: block; font-size: 17px; }
 .promo span { display: block; margin-top: 4px; font-size: 13px; }
 .promo .pc { display: none; }
+
+/* ビラの問題の最後: 他のビラの案内と、読み込んだ問題の一覧 */
+.flyer-more { margin: 0 0 12px; text-align: center; font-size: 14px; }
+.flyer-more[hidden], .scanned-row[hidden] { display: none; }
+.flyer-more p { margin: 0 0 8px; font-weight: 700; }
+.scanned-row span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.scanned { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.scanned a {
+  padding: 4px 10px;
+  border: 1px solid var(--button-line);
+  border-radius: 99px;
+  background: var(--button);
+  color: var(--ink);
+  text-decoration: none;
+}
 
 /* 案内を出している間は、共有のボタンを控えめにする */
 .promo-shown .share-main {

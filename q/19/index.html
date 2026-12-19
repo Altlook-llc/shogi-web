@@ -5,10 +5,10 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- 問題ごとのページ（q/番号/）は build.ps1 がこのファイルから作る。__ で囲んだところを置き換える -->
-  <title>第19問 7手詰め | ぐちゃぐちゃ将棋</title>
+  <title>第19問 5手詰め | ぐちゃぐちゃ将棋</title>
   <meta name="description" content="大きさの違うマスが混ざった盤で解く詰将棋。王手をかけ続けて玉を詰ませよう。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="第19問 7手詰め | ぐちゃぐちゃ将棋">
+  <meta property="og:title" content="第19問 5手詰め | ぐちゃぐちゃ将棋">
   <meta property="og:description" content="大きさの違うマスが混ざった盤で解く詰将棋。王手をかけ続けて玉を詰ませよう。">
   <meta property="og:url" content="https://shogi.altlook.co.jp/q/19/">
   <meta property="og:image" content="https://shogi.altlook.co.jp/icon.png">
@@ -42,6 +42,13 @@
       <span>詰将棋 300 問以上・毎回ちがう盤で CPU と対局</span>
       <span class="pc">下の QR をスマホのカメラで読み取ってください</span>
     </a>
+    <section id="flyer-more" class="flyer-more" hidden>
+      <p>他のビラには別の問題があります。見つけたら読み込んでみてね！</p>
+      <div id="scanned-row" class="scanned-row" hidden>
+        <span>読み込んだ問題</span>
+        <div id="scanned" class="scanned"></div>
+      </div>
+    </section>
     <section id="share" class="share" hidden aria-label="結果を共有">
       <button id="share-native" class="share-main" type="button">結果をシェアする</button>
       <div class="share-row">
