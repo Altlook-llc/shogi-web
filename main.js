@@ -89,6 +89,18 @@ const puzzlePath = sns ? `s/${number}/` : `q/${number}/`;
 let total = 0;
 let lengths = []; // q/番号 の問題ごとの手数
 
+// SNS の問題は投稿した日から開ける（番号を変えて先の回を見られないように）。日の数え方は today/index.html と同じ:
+// 1 問目は 2026-12-18 20:00（日本時間）、そこから毎日 20:00 に 1 問ずつ。端末の時計で決めるので、止めるのは見た目だけ。
+// ?debug&at=2027-01-05T20:00+09:00 で時刻を仮に変えられる
+const SNS_START = Date.UTC(2026, 11, 18, 11, 0, 0);
+const SNS_DAY = 24 * 60 * 60 * 1000;
+const snsOpensAt = SNS_START + (number - 1) * SNS_DAY;
+const snsNow = (() => {
+  const at = params.has('debug') && params.get('at') ? Date.parse(params.get('at')) : NaN;
+  return Number.isNaN(at) ? Date.now() : at;
+})();
+const snsLocked = sns && snsNow < snsOpensAt;
+
 let state = null;
 let selected = null; // { cell: id } または { drop: type }
 let hint = null; // ヒントの間だけ { ply, view: 見せる局面 }
@@ -1040,7 +1052,27 @@ document.getElementById('share-image').addEventListener('click', async () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 });
 
+/** 公開前の SNS の問題: 盤は出さず、公開の日時と今日の問題へのリンクを出す。 */
+function showLocked() {
+  const jst = new Date(snsOpensAt + 9 * 60 * 60 * 1000);
+  document.getElementById('number').textContent = `SNS 第 ${number} 問`;
+  document.getElementById('length').hidden = true;
+  loadingEl.classList.add('locked');
+  loadingEl.textContent = '';
+  const text = document.createElement('p');
+  text.textContent = `この問題は ${jst.getUTCMonth() + 1}月${jst.getUTCDate()}日 20:00 に公開します`;
+  const link = document.createElement('a');
+  link.href = '/today/';
+  link.textContent = '今日の問題へ';
+  loadingEl.append(text, link);
+  for (const button of Object.values(buttons)) button.disabled = true;
+}
+
 (async () => {
+  if (snsLocked) {
+    showLocked();
+    return;
+  }
   const began = performance.now();
   const { result: count } = await call('Count');
   total = count;

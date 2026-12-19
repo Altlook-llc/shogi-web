@@ -120,6 +120,11 @@ canvas#board { display: block; width: 100%; touch-action: manipulation; }
 
 .loading[hidden] { display: none; }
 
+/* 公開前の SNS の問題 */
+.loading.locked { flex-direction: column; gap: 12px; padding: 0 24px; text-align: center; color: var(--ink); pointer-events: auto; }
+.loading.locked p { margin: 0; font-weight: 700; }
+.loading.locked a { color: var(--accent); font-weight: 700; }
+
 .message {
   min-height: 3em;
   margin: 8px 0;
