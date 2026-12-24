@@ -13013,120 +13013,70 @@
     "defenses": []
   },
   {
-    "mode": "StandardRandom",
+    "mode": "FullRandomPriorityPlacement",
     "height": 9,
-    "seed": 370136,
+    "seed": 1623190,
     "attacker": "First",
     "length": 15,
     "pieces": [
       {
         "cell": "cell_0",
-        "type": "Dragon",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_2",
-        "type": "Gold",
+        "type": "Lance",
         "owner": "Second"
       },
       {
-        "cell": "cell_4",
-        "type": "King",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_6",
+        "cell": "cell_5",
         "type": "Silver",
         "owner": "Second"
       },
       {
         "cell": "cell_8",
-        "type": "Lance",
+        "type": "Pawn",
         "owner": "Second"
       },
       {
-        "cell": "cell_11",
-        "type": "Silver",
+        "cell": "cell_9",
+        "type": "King",
         "owner": "Second"
       },
       {
         "cell": "cell_14",
-        "type": "Gold",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_20",
         "type": "Pawn",
         "owner": "Second"
       },
       {
-        "cell": "cell_21",
+        "cell": "cell_16",
+        "type": "Rook",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_17",
         "type": "Pawn",
         "owner": "Second"
       },
       {
-        "cell": "cell_24",
+        "cell": "cell_18",
         "type": "Pawn",
         "owner": "Second"
       },
       {
-        "cell": "cell_25",
-        "type": "Pawn",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_32",
+        "cell": "cell_23",
         "type": "Knight",
         "owner": "First"
       },
       {
-        "cell": "cell_44",
-        "type": "Lance",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_45",
+        "cell": "cell_29",
         "type": "Pawn",
         "owner": "First"
       },
       {
-        "cell": "cell_52",
-        "type": "Rook",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_54",
+        "cell": "cell_41",
         "type": "Pawn",
         "owner": "First"
       },
       {
-        "cell": "cell_57",
-        "type": "Horse",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_58",
-        "type": "Silver",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_68",
+        "cell": "cell_46",
         "type": "Gold",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_70",
-        "type": "Gold",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_71",
-        "type": "Silver",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_73",
-        "type": "Lance",
         "owner": "First"
       }
     ],
@@ -13138,12 +13088,7 @@
       },
       {
         "side": "First",
-        "type": "Lance",
-        "count": 1
-      },
-      {
-        "side": "First",
-        "type": "Knight",
+        "type": "Silver",
         "count": 1
       },
       {
@@ -13153,19 +13098,81 @@
       },
       {
         "side": "Second",
+        "type": "Lance",
+        "count": 3
+      },
+      {
+        "side": "Second",
         "type": "Knight",
+        "count": 3
+      },
+      {
+        "side": "Second",
+        "type": "Silver",
         "count": 2
       },
       {
         "side": "Second",
+        "type": "Gold",
+        "count": 3
+      },
+      {
+        "side": "Second",
         "type": "Bishop",
+        "count": 2
+      },
+      {
+        "side": "Second",
+        "type": "Rook",
         "count": 1
       }
     ],
     "solution": [
       {
-        "from": "cell_0",
-        "to": "cell_2",
+        "from": "cell_23",
+        "to": "cell_16",
+        "promote": true,
+        "drop": null
+      },
+      {
+        "from": "cell_9",
+        "to": "cell_16",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_34",
+        "promote": false,
+        "drop": "Rook"
+      },
+      {
+        "from": null,
+        "to": "cell_24",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": null,
+        "to": "cell_9",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_16",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_34",
+        "to": "cell_24",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_10",
+        "to": "cell_9",
         "promote": false,
         "drop": null
       },
@@ -13173,7 +13180,13 @@
         "from": null,
         "to": "cell_3",
         "promote": false,
-        "drop": "Knight"
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_9",
+        "to": "cell_1",
+        "promote": false,
+        "drop": null
       },
       {
         "from": null,
@@ -13182,235 +13195,112 @@
         "drop": "Pawn"
       },
       {
-        "from": "cell_14",
-        "to": "cell_13",
+        "from": "cell_1",
+        "to": "cell_15",
         "promote": false,
         "drop": null
       },
       {
-        "from": "cell_32",
-        "to": "cell_13",
+        "from": "cell_24",
+        "to": "cell_10",
         "promote": true,
         "drop": null
       },
       {
-        "from": "cell_4",
-        "to": "cell_13",
+        "from": "cell_15",
+        "to": "cell_23",
         "promote": false,
         "drop": null
       },
       {
-        "from": "cell_2",
-        "to": "cell_11",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_13",
-        "to": "cell_22",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": null,
-        "to": "cell_32",
-        "promote": false,
-        "drop": "Gold"
-      },
-      {
-        "from": "cell_22",
-        "to": "cell_30",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": null,
-        "to": "cell_43",
-        "promote": false,
-        "drop": "Knight"
-      },
-      {
-        "from": "cell_30",
-        "to": "cell_36",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": null,
-        "to": "cell_28",
-        "promote": false,
-        "drop": "Gold"
-      },
-      {
-        "from": "cell_36",
-        "to": "cell_37",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_52",
-        "to": "cell_50",
+        "from": "cell_10",
+        "to": "cell_34",
         "promote": false,
         "drop": null
       }
     ],
     "defenses": [
-      "0089d49103c811e4 cell_13-cell_22",
-      "04a1ed958a902dbd cell_12-cell_2",
-      "0624813e958b6a8b cell_22-cell_14",
-      "07cd5ec5fe964cd7 cell_14-cell_13",
-      "08affc66d3e9eb89 cell_14-cell_22",
-      "08b65debf1af3ac8 cell_13-cell_22",
-      "08ff16a42913bf6f cell_13-cell_14",
-      "091032897b13b9f0 cell_12-cell_2",
-      "0ca954a359878aed cell_12-cell_2",
-      "0df13d4e1246b986 cell_12-cell_13",
-      "107b1170fd17d81f cell_4-cell_14",
-      "12235a2bbf073e58 cell_12-cell_2",
-      "12553f88312cf495 cell_14-cell_22",
-      "14cdf2ca76fbde05 cell_14-cell_15",
-      "150ad79c72c8c164 cell_22-cell_31",
-      "193c63ee1a57ba96 cell_14-cell_13",
-      "1b2a6c5b909ba5c0 cell_14-cell_13",
-      "1c7d8f3c18dbade3 cell_14-cell_13",
-      "1d831a731a7fa191 cell_22-cell_30",
-      "1f68c22dac2c67ae cell_13-cell_22",
-      "20173183a9f13cd2 cell_14-cell_5",
-      "20513656a679f2ef cell_4-cell_5",
-      "21b92786bffd606f cell_13-cell_12",
-      "233f614fc7455df6 cell_4-cell_5",
-      "251ff463e5110265 cell_12-cell_22",
-      "2bce6df47b20564f cell_13-cell_12",
-      "2cb904c5e8eb3289 cell_4-cell_12",
-      "2d4b59aff4eb3b02 cell_12-cell_2",
-      "2f29cdac0f394911 cell_13-cell_23",
-      "2f2e4cf5cc2e819e cell_4-cell_12",
-      "2f8b85c8ca18c980 cell_4-cell_5",
-      "30cd23c0e465d4bd cell_13-cell_12",
-      "32aa5b26d311e054 cell_14-cell_13",
-      "3376d7ac3a9b8d7a cell_4-cell_5",
-      "369f33917f1e0f57 cell_13-cell_23",
-      "378f6dcee62bc83e cell_11-cell_3",
-      "3801426f963e38dd cell_14-cell_5",
-      "3859ffc2c1ae72ac cell_5-cell_4",
-      "38b42b9b066a13e4 cell_13-cell_22",
-      "3c1c1fa3fc713f9e cell_57-cell_23",
-      "3db3d14eba9bf2a2 cell_4-cell_12",
-      "3fdaab85d743555e cell_22-cell_13",
-      "459919891829b323 cell_13-cell_14",
-      "45fa04478c9619eb cell_11-cell_3",
-      "467e876083bd3ce7 cell_13-cell_23",
-      "46b5864fea6ada96 cell_22-cell_14",
-      "46c5982dd68bc59b cell_14-cell_22",
-      "47695dea17e18722 cell_12-cell_2",
-      "4834896c11f91efe cell_13-cell_23",
-      "4a0b6d74e8154192 cell_14-cell_13",
-      "4b6636edb7d0e682 cell_4-cell_14",
-      "4df8b73bfdb57b7d cell_4-cell_5",
-      "5203381da16229ef cell_23-cell_22",
-      "5549b4a9cbe95d05 cell_57-cell_31",
-      "562652b264880280 cell_14-cell_13",
-      "57fcd818ec0a6af0 cell_14-cell_22",
-      "591dfca3ce18931d cell_14-cell_13",
-      "59fb989e105be1c4 cell_11-cell_3",
-      "5b17ee79bde045b0 cell_13-cell_12",
-      "5d39ed13c57f7bdb cell_22-cell_30",
-      "5dee9fec2531a315 cell_14-cell_22",
-      "5f3f2a03d0e3e07c cell_14-cell_13",
-      "620e61ba41c14ed1 cell_22-cell_31",
-      "621d09772ef1ec47 cell_13-cell_22",
-      "630d1a9f02bb1462 cell_13-cell_12",
-      "63784ed4b81da125 cell_14-cell_13",
-      "655a0e3e3499725d cell_14-cell_13",
-      "69f18690a54fae44 cell_12-cell_2",
-      "6cdb1a7daae42912 cell_57-cell_23",
-      "6d484f79cebd6208 cell_22-cell_30",
-      "6d6013b7cd2eaf8b cell_22-cell_13",
-      "71b8a8f99dfd036f cell_11-cell_3",
-      "72d62d160b669cb5 cell_11-cell_3",
-      "7329f43a8ab27ddf cell_14-cell_13",
-      "7337f4df418a2a21 Bishop*cell_22",
-      "73743a6b32e77a68 cell_11-cell_3",
-      "759a217bff810317 cell_14-cell_13",
-      "761250cbabff2c8c cell_14-cell_5",
-      "78db8aca25910c3c cell_14-cell_13",
-      "78fc99b7232acd91 cell_14-cell_13",
-      "79693f333138bdc7 cell_4-cell_14",
-      "7a65c5b63e119de5 cell_12-cell_22",
-      "7b8a5b06f194053a cell_4-cell_12",
-      "7c67922a20c79748 Knight*cell_3",
-      "7d6cd5b59be8bcb6 cell_11-cell_3",
-      "8260be0660468d70 cell_4-cell_5",
-      "849b05f74ad1440c cell_14-cell_22",
-      "8698fccef02068ea cell_20-cell_29",
-      "8743774a13e1a8ce cell_4-cell_12",
-      "89246d87c5aded6d cell_14-cell_5",
-      "8c48eff8adc8ac5e cell_22-cell_30",
-      "8ce65c39de040e2f cell_11-cell_3",
-      "8eab6a513fa7c680 cell_12-cell_22",
-      "8fc3e8332dda14af cell_13-cell_23",
-      "9015cabdec0bb140 cell_14-cell_13",
-      "935c4a6476302946 cell_11-cell_3",
-      "98cfba7a50a6fc42 cell_22-cell_23",
-      "9a2dcd9cdb82fcf3 cell_4-cell_5",
-      "9b777ec5bcf491c3 cell_57-cell_31",
-      "9b7a924d2b565f2e cell_57-cell_37",
-      "9ed355231c4d8f8f cell_57-cell_31",
-      "a3ccfd7dc26983e5 cell_14-cell_23",
-      "a61536848cdcc09e cell_20-cell_29",
-      "a810f0a4c772ac7c cell_4-cell_12",
-      "aa254053eac90da2 cell_22-cell_30",
-      "ab6fbff11d5fda5e cell_5-cell_13",
-      "ac3cb84e432a2d86 cell_57-cell_31",
-      "ae11c4a87296bb0b cell_20-cell_29",
-      "afbc9ab15b8aac51 cell_13-cell_14",
-      "b22e79b7ccef7842 cell_14-cell_5",
-      "b3f941ae908289ed cell_4-cell_14",
-      "b8388965473556f1 cell_4-cell_13",
-      "bb532fb1446871c4 cell_14-cell_13",
-      "bc36632b3f4a711f cell_14-cell_13",
-      "bdf06ef7a7430c9c cell_4-cell_12",
-      "c16b2fef0ab3bfeb cell_4-cell_14",
-      "c23f56b172c372c4 cell_31-cell_23",
-      "c4187a88f3e62f6c cell_12-cell_13",
-      "c52ba1f54a78960f cell_14-cell_13",
-      "c5430f2ae41d765d cell_14-cell_24",
-      "c67c2597dc30f261 cell_14-cell_13",
-      "c68aa89fd6f2678e cell_4-cell_13",
-      "cb769d622292232f cell_4-cell_12",
-      "ccf6bdf5f791a1a9 cell_4-cell_14",
-      "ce34a53363fb0531 cell_14-cell_22",
-      "ce646c86618c6364 cell_4-cell_14",
-      "d1ee4d0eaf7f6efb cell_4-cell_12",
-      "d31a18c62ffd190a cell_4-cell_14",
-      "d34ca82179429d47 cell_4-cell_13",
-      "d600553702a1fc8f cell_13-cell_23",
-      "d880bb086892f2cd cell_13-cell_14",
-      "db91bc0e302d16f7 cell_14-cell_13",
-      "dbb3e8096dbc97a2 cell_22-cell_13",
-      "dbca0b0f98bb3368 cell_13-cell_23",
-      "dcd216ae7eaef230 cell_4-cell_5",
-      "dfa5732dea4a6e20 cell_14-cell_22",
-      "e0fb7675fcfbf79d cell_14-cell_13",
-      "e140c203a2f71ad7 cell_4-cell_14",
-      "e249c2479c8b5128 cell_14-cell_22",
-      "e3927d1e4daa8683 cell_14-cell_13",
-      "e6ad21e04bf3dbbf cell_12-cell_4",
-      "e787aad4525b92fc cell_22-cell_23",
-      "eae2bb9e9610f4c5 cell_22-cell_13",
-      "ecb034e0c9a60910 cell_4-cell_12",
-      "efad7c74b3625c49 cell_4-cell_13",
-      "f0d109ffa5092c55 cell_11-cell_3",
-      "f2df8f3808d0732d cell_22-cell_30",
-      "f5231be1b8c77203 cell_22-cell_30",
-      "f5fdb2bf86fe0003 cell_14-cell_13",
-      "f6f66f1fdabc1e81 cell_13-cell_22",
-      "f8b68ba7e10b0eec cell_57-cell_31",
-      "f9aacab7aea20ab9 cell_14-cell_13",
-      "fa2e2c3227bd94fc cell_14-cell_22",
-      "fdd3913d6e84bf5e cell_12-cell_2",
-      "ff0dcab2637af209 cell_11-cell_3",
-      "ffbd9f8c022e3c07 cell_4-cell_12"
+      "00fab178f0a9d0f4 cell_10-cell_15",
+      "043b0d8d26324bc0 cell_16-cell_9",
+      "073730959699dba0 cell_16-cell_10",
+      "09a253bc6665858e cell_16-cell_14",
+      "0ebce8a6c45ba66a cell_10-cell_15",
+      "10864bcc17ee5921 cell_10-cell_15",
+      "130f7741a0a69d86 cell_9-cell_1",
+      "1cb416df93cd27fe cell_16-cell_15",
+      "22931e5fc14ad82b cell_10-cell_16",
+      "24d8f663cab94d80 cell_10-cell_15",
+      "2c722b44a544f351 cell_10-cell_3",
+      "2cd6068c92871cbb cell_16-cell_15",
+      "2e8d149574222011 cell_10-cell_9",
+      "3521cdc28855171d cell_16-cell_15",
+      "35350c4b148ff379 Rook*cell_16",
+      "36017b6f475827df cell_16-cell_23",
+      "360bf2272d1904d2 cell_10-cell_4",
+      "3b39407aa268fa2c cell_16-cell_10",
+      "3becef579cf06ad9 cell_9-cell_15",
+      "3e1288727b812948 cell_9-cell_2",
+      "4182010262ffd076 cell_10-cell_3",
+      "45b8531c22eb5c87 Knight*cell_24",
+      "467e95e0189d2d30 cell_15-cell_16",
+      "4a3071501ef95e7f cell_10-cell_16",
+      "4b9fbdba1cd08f49 cell_16-cell_9",
+      "5214e7c6b08f9012 cell_16-cell_10",
+      "546c4de423fe03e6 cell_16-cell_23",
+      "5787504bdef66acb cell_15-cell_1",
+      "5bfd59842dfd4ce8 cell_5-cell_17",
+      "5c6b451f8475f269 Knight*cell_40",
+      "5e7586e93df680d2 cell_16-cell_10",
+      "64028b1fb5b6c407 cell_16-cell_10",
+      "71085eea3e43b0b8 cell_10-cell_9",
+      "777775364708a979 cell_15-cell_24",
+      "7816e5c56e7b722f cell_9-cell_1",
+      "7c845c10904a1e9e cell_10-cell_15",
+      "7f34608ac89bf8cf cell_10-cell_15",
+      "7f6adb966d2d0db6 Rook*cell_16",
+      "81c8ce622ec1998a cell_10-cell_2",
+      "82893cad7a92a0c1 cell_16-cell_10",
+      "8ad2a3b910251f92 cell_14-cell_22",
+      "8ff5c18c4f970e57 Knight*cell_24",
+      "92900cbfc92dc232 cell_9-cell_1",
+      "94b514b325f7b8d0 Knight*cell_24",
+      "95fdd9ea7a80c862 cell_9-cell_15",
+      "9814f9150ecce511 cell_16-cell_10",
+      "9f58ff05f8ac4494 cell_16-cell_15",
+      "a1a27c073672014c cell_15-cell_1",
+      "a2521f1aa3d4024a Rook*cell_9",
+      "a641385dbf1661d9 cell_15-cell_1",
+      "a72c9706c9bf0f5a cell_15-cell_1",
+      "a7c0e2514bb543e5 Bishop*cell_10",
+      "aa45d3b4d87bbcb3 cell_10-cell_9",
+      "ad2e4ae267d8ce81 cell_10-cell_15",
+      "afa9210974b2e626 cell_15-cell_1",
+      "b0dedcbe922f9aad cell_10-cell_15",
+      "b157ed4e3282ac6b cell_10-cell_15",
+      "b5c42930d252daed cell_15-cell_1",
+      "bd98c0667aa77443 cell_16-cell_10",
+      "bf04f5d53ba6e1a9 Rook*cell_16",
+      "c12836c3a06b43ed cell_10-cell_9",
+      "c4620b04f6dc8a50 cell_15-cell_1",
+      "c5bbd0d9fca40aa4 Pawn*cell_34",
+      "ccf9011c14ef2472 cell_16-cell_10",
+      "d1ba37fa80989dff cell_9-cell_14",
+      "d2e5c8fd628c07a2 cell_16-cell_10",
+      "d80d2ca3d3625874 cell_9-cell_3",
+      "df938e958dd9d406 cell_10-cell_15",
+      "e2631324e53c7ad4 cell_16-cell_10",
+      "e7a95544010089d8 cell_9-cell_14",
+      "eb761c0114cc849c Bishop*cell_10",
+      "efab53dc39a28686 cell_16-cell_15",
+      "f774fee3a08d3963 Silver*cell_24",
+      "f79cab1c08196b8e cell_16-cell_24",
+      "f8c8ce4bac27dc3e Pawn*cell_34",
+      "f8feac48427d1722 cell_10-cell_15",
+      "f9491fdffff1aae6 cell_15-cell_16",
+      "fab826a281915f52 cell_9-cell_1",
+      "fd58389a04eada26 cell_10-cell_9",
+      "ff9323630e411c6f cell_16-cell_10",
+      "ffbf8611c2c60444 cell_15-cell_1"
     ]
   },
   {
@@ -21026,72 +20916,82 @@
   },
   {
     "mode": "VerticalExpanded",
-    "height": 11,
-    "seed": 333045,
+    "height": 13,
+    "seed": 1553171,
     "attacker": "First",
     "length": 13,
     "pieces": [
       {
-        "cell": "cell_7",
-        "type": "Knight",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_11",
-        "type": "Dragon",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_13",
-        "type": "PromotedSilver",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_15",
-        "type": "Silver",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_16",
-        "type": "Bishop",
-        "owner": "Second"
-      },
-      {
-        "cell": "cell_17",
+        "cell": "cell_4",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_26",
-        "type": "Lance",
+        "cell": "cell_12",
+        "type": "Silver",
         "owner": "Second"
       },
       {
-        "cell": "cell_33",
+        "cell": "cell_15",
+        "type": "Dragon",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_22",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_24",
+        "type": "Lance",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_29",
         "type": "Pawn",
         "owner": "Second"
+      },
+      {
+        "cell": "cell_30",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_31",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_59",
+        "type": "Bishop",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_65",
+        "type": "Lance",
+        "owner": "First"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Lance",
-        "count": 1
-      },
-      {
-        "side": "First",
         "type": "Knight",
         "count": 1
       },
       {
         "side": "First",
-        "type": "Gold",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Bishop",
         "count": 1
       },
       {
         "side": "Second",
         "type": "Pawn",
-        "count": 17
+        "count": 15
       },
       {
         "side": "Second",
@@ -21101,7 +21001,7 @@
       {
         "side": "Second",
         "type": "Knight",
-        "count": 2
+        "count": 3
       },
       {
         "side": "Second",
@@ -21115,11 +21015,6 @@
       },
       {
         "side": "Second",
-        "type": "Bishop",
-        "count": 1
-      },
-      {
-        "side": "Second",
         "type": "Rook",
         "count": 1
       }
@@ -21127,345 +21022,232 @@
     "solution": [
       {
         "from": null,
-        "to": "cell_32",
+        "to": "cell_14",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_4",
+        "to": "cell_3",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_20",
         "promote": false,
         "drop": "Knight"
       },
       {
-        "from": "cell_17",
-        "to": "cell_25",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_32",
-        "to": "cell_16",
-        "promote": true,
-        "drop": null
-      },
-      {
-        "from": "cell_25",
-        "to": "cell_16",
+        "from": "cell_3",
+        "to": "cell_2",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_32",
-        "promote": false,
-        "drop": "Lance"
-      },
-      {
-        "from": null,
-        "to": "cell_25",
-        "promote": false,
-        "drop": "Rook"
-      },
-      {
-        "from": null,
-        "to": "cell_6",
+        "to": "cell_18",
         "promote": false,
         "drop": "Bishop"
       },
       {
-        "from": "cell_16",
-        "to": "cell_6",
+        "from": "cell_2",
+        "to": "cell_11",
         "promote": false,
         "drop": null
       },
       {
-        "from": "cell_13",
-        "to": "cell_5",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_6",
-        "to": "cell_16",
-        "promote": false,
+        "from": "cell_18",
+        "to": "cell_10",
+        "promote": true,
         "drop": null
       },
       {
         "from": "cell_11",
-        "to": "cell_15",
+        "to": "cell_21",
         "promote": false,
         "drop": null
       },
       {
-        "from": "cell_16",
-        "to": "cell_8",
+        "from": "cell_14",
+        "to": "cell_22",
+        "promote": true,
+        "drop": null
+      },
+      {
+        "from": "cell_21",
+        "to": "cell_22",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_17",
+        "to": "cell_23",
         "promote": false,
         "drop": "Gold"
+      },
+      {
+        "from": "cell_22",
+        "to": "cell_21",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_15",
+        "to": "cell_13",
+        "promote": false,
+        "drop": null
       }
     ],
     "defenses": [
-      "00d07f3205833d7b cell_25-cell_15",
-      "029505b3943d9e92 Rook*cell_25",
-      "041df398f629f8a8 cell_15-cell_25",
-      "0496a1fcc186813c cell_15-cell_24",
-      "050bb495581b4991 cell_15-cell_24",
-      "05d31cd735fbb46e Rook*cell_32",
-      "05fbfb9754884802 cell_24-cell_16",
-      "071445e54c838223 cell_16-cell_15",
-      "0765d59b77f15497 Rook*cell_12",
-      "0877c106c9df06bf cell_16-cell_15",
-      "09785903a1c8d327 cell_16-cell_25",
-      "0bef4487db5f00bd cell_15-cell_24",
-      "0c95ae5d903b47f8 cell_15-cell_24",
-      "0d728d1bea8b53d3 Rook*cell_32",
-      "0dcac23aa96c6eb6 cell_24-cell_31",
-      "0e8247817802ee0a cell_15-cell_24",
-      "0f13939b6976ec30 Bishop*cell_22",
-      "0f832c7fcb1acab4 cell_16-cell_15",
-      "0fc7a99e5dd6e9ec cell_15-cell_24",
-      "1070b4c76a07497e Rook*cell_32",
-      "10cdcd0f8bfa3073 cell_16-cell_25",
-      "10e3d0b77399303c cell_16-cell_25",
-      "112a7a8d3749ffba cell_15-cell_23",
-      "11444c6a6aaa0d77 Gold*cell_25",
-      "115a0dd51982583b cell_24-cell_31",
-      "131fa578ae1ba91b cell_15-cell_24",
-      "15542f98db9affc6 cell_15-cell_24",
-      "15a4877eb619f63a cell_16-cell_7",
-      "15e9a7b665b05870 Rook*cell_32",
-      "1611e22b6360c8dd cell_16-cell_25",
-      "17083e84a4a59af8 cell_15-cell_24",
-      "18f930765115f0f6 cell_24-cell_23",
-      "19c8fbaed2b84764 cell_15-cell_24",
-      "19d0bb9519d96e31 cell_24-cell_31",
-      "1a36b9d3cd7de238 cell_24-cell_31",
-      "1ac143917f910cc2 cell_15-cell_24",
-      "1bb07c845ed3cea4 Rook*cell_32",
-      "1c2547efa0200a70 cell_16-cell_25",
-      "1c543b71c1e168e8 cell_7-cell_24",
-      "1c91763e78bf54a7 cell_15-cell_24",
-      "1d08adbcb37d4f9b cell_16-cell_25",
-      "1ef5225ae1b97830 cell_15-cell_24",
-      "218639a06b256363 cell_16-cell_25",
-      "2297a9faa7d74029 Rook*cell_32",
-      "230f9992b983e86d cell_15-cell_24",
-      "274ce2a892ab4cb0 cell_16-cell_24",
-      "285bca11bbc1daa3 cell_25-cell_32",
-      "28992773ac87a3fa cell_15-cell_24",
-      "28cb2a5baa27b63c Rook*cell_12",
-      "29e55b6b6a278929 Bishop*cell_24",
-      "29fd1129adb7fb6c cell_15-cell_24",
-      "2b6df053b5515b48 cell_25-cell_15",
-      "2c2387213b3bf70b cell_15-cell_24",
-      "2c373e94a5838410 cell_25-cell_16",
-      "2d466a3a3c89dd0b cell_24-cell_31",
-      "2e3ef2977ecbb2e0 cell_16-cell_25",
-      "3158bfe0f47b7eb1 cell_15-cell_24",
-      "31a02b66646cf097 cell_15-cell_24",
-      "3248f0856d31d936 cell_15-cell_23",
-      "3496ca497497bb41 Rook*cell_25",
-      "34d331b74ab49ee7 cell_15-cell_24",
-      "3693a472428535f8 Rook*cell_32",
-      "3745687ca5d890e0 Rook*cell_25",
-      "3843f51eb313ab2c cell_25-cell_24",
-      "396af0e1f1b23f3c Rook*cell_32",
-      "3a3144aeb276b82b Rook*cell_25",
-      "3a79ef9e9a21d137 cell_25-cell_32",
-      "3b802fedfb44c942 Rook*cell_32",
-      "3bff5756a0aa1c41 cell_16-cell_15",
-      "3c09341f06c6d791 Rook*cell_32",
-      "3cf5dc87692edea0 cell_24-cell_31",
-      "3d0e4fea1edb736c Rook*cell_32",
-      "3f3cfe0fedc490d7 cell_24-cell_16",
-      "3f49821daf401c1d Rook*cell_12",
-      "3f5272d2e54b956b Rook*cell_32",
-      "4140052b56ce9172 cell_15-cell_24",
-      "414b959ad9bc7235 cell_16-cell_24",
-      "41e97c05684e30e2 cell_15-cell_24",
-      "42c647bb0bbf36cb cell_15-cell_24",
-      "43582b8ac2e0c676 cell_24-cell_14",
-      "4381802e77731dc7 Rook*cell_32",
-      "44843f65ccd68085 Rook*cell_32",
-      "44aba3b102e7a35b Rook*cell_32",
-      "44c897416ad0a1cb cell_15-cell_24",
-      "46ceaaf72d5a6c55 cell_15-cell_25",
-      "47462630b221ca9d Rook*cell_32",
-      "486cfc7712df7508 cell_17-cell_8",
-      "48ae7e9115c3177a cell_16-cell_25",
-      "49c3b4fba35c9782 Gold*cell_25",
-      "4cdeb8ac0c817d35 Rook*cell_32",
-      "4f6a66e89734ebe1 cell_15-cell_24",
-      "4fb2755d673102b9 cell_16-cell_17",
-      "4fd5ca0298488aa2 cell_16-cell_25",
-      "53125d3f21cc68c2 cell_15-cell_24",
-      "577eeb6cdbe3e04f cell_25-cell_15",
-      "57c4487d3f2449d9 cell_16-cell_25",
-      "5b3703caf51ecffc Rook*cell_32",
-      "5b5ea19bc3ea21d6 cell_15-cell_24",
-      "5cc38f618472ab23 Rook*cell_12",
-      "5d1b9659def4149b Rook*cell_32",
-      "5d5d014ddfbe6411 Rook*cell_25",
-      "5e942a591be419b2 cell_16-cell_25",
-      "5f1a1f091928a260 Rook*cell_32",
-      "5fa5453aa15c59e5 Rook*cell_32",
-      "61d1ee47def25b5b Rook*cell_32",
-      "6321f3bf49c09dba cell_15-cell_24",
-      "6712cb14998be1d2 cell_16-cell_17",
-      "693ff9c0b8efce7a Rook*cell_32",
-      "6a2cbe75887dd9a2 cell_16-cell_15",
-      "6a3f4ac7e0d4c0f7 cell_15-cell_24",
-      "6a9a0b4734c00f9c cell_15-cell_24",
-      "6b2831104811f404 Rook*cell_25",
-      "6c991e515f2650a5 Rook*cell_32",
-      "6d38c7bfeb3263d8 Bishop*cell_24",
-      "6df3797b5aac40b5 Rook*cell_32",
-      "6ec4e8c916f8a8d1 Rook*cell_32",
-      "6fca14d3a0419bed cell_16-cell_6",
-      "7134df31ca9782f0 Rook*cell_32",
-      "715ee4a9d695be18 Rook*cell_32",
-      "724188c92951eab8 Rook*cell_32",
-      "7265225ef200f4e6 Rook*cell_12",
-      "735bbcdce8733f9e cell_24-cell_31",
-      "73de1f83597ad95e cell_15-cell_24",
-      "743008131a3b13d8 cell_16-cell_25",
-      "749d9458d82e8a22 cell_24-cell_14",
-      "77c1398a7eeef16c cell_15-cell_24",
-      "77d860dbfacd4101 cell_15-cell_24",
-      "793f9826930260be Rook*cell_32",
-      "79c6b6087b0c92f8 Bishop*cell_25",
-      "7a15f81091e96e18 cell_15-cell_24",
-      "7aa327e44c52593d cell_15-cell_24",
-      "7b43e8a73e2bb417 cell_15-cell_24",
-      "7c51d7021c6b52c7 cell_15-cell_24",
-      "7c75ce6ad6c6f03e Rook*cell_25",
-      "7da7d92c12e8c24d cell_16-cell_15",
-      "7e835a29fc349ca7 cell_15-cell_24",
-      "80cceb9b154c02c2 cell_25-cell_15",
-      "81de3a2788707352 Rook*cell_32",
-      "82014b6926f9ec5a cell_16-cell_15",
-      "823dc326a978278f Rook*cell_32",
-      "82e0a4f0f73d0865 Rook*cell_25",
-      "85b4a9c7f5c7c8bf cell_16-cell_15",
-      "86954a9c280e318f cell_15-cell_24",
-      "86c3b60c9f6dbc40 Rook*cell_25",
-      "8746b9d3c86f257f cell_16-cell_24",
-      "87aec551829d251e Gold*cell_25",
-      "880a92a88363b8a1 cell_7-cell_24",
-      "893104e666e7dca3 Rook*cell_12",
-      "8a0886f507d25116 cell_24-cell_31",
-      "8a243c328aa12e5f cell_16-cell_15",
-      "8aa719995b153755 Rook*cell_32",
-      "8c70e3288fc4ea83 cell_15-cell_24",
-      "8cd40cdbe169e2ac cell_15-cell_24",
-      "902da3ef79b3fb5e Rook*cell_12",
-      "90ee93a02a0531a1 Rook*cell_32",
-      "95802df6376cdc78 Rook*cell_12",
-      "95c972644c692e73 cell_15-cell_24",
-      "95d83e9e2f78c8a0 cell_24-cell_31",
-      "9630eecd0cc3a58b cell_24-cell_16",
-      "965afb49a0983868 cell_15-cell_24",
-      "976d1970bf12a66f Rook*cell_12",
-      "97ed1dd91ccc82cc cell_15-cell_24",
-      "98009e4ef6b296ce cell_15-cell_24",
-      "9a2dfccc1e952f5d Rook*cell_25",
-      "9bbd0e0cf11449dc Bishop*cell_24",
-      "9d24aaee5cff26d3 cell_16-cell_26",
-      "9edb2cd16bc7a395 Rook*cell_32",
-      "a03dfa879c4010a6 cell_15-cell_24",
-      "a04628ec76afc347 Rook*cell_32",
-      "a1d9434b765d6037 cell_16-cell_24",
-      "a3da119815a8c263 Rook*cell_12",
-      "a3f076900b164d4f cell_15-cell_24",
-      "a52939206cbbb9d5 cell_25-cell_32",
-      "a68de1a9ac77fb93 Rook*cell_32",
-      "a98102c67ba58386 Rook*cell_32",
-      "aa7704321f5d55f0 Rook*cell_32",
-      "abd466b885c72c8a cell_15-cell_24",
-      "ac0f3fa377304f6d Rook*cell_32",
-      "ac3433ac1e40a471 cell_16-cell_24",
-      "acf0b940de9b716e Rook*cell_32",
-      "ad8246529afc9591 Rook*cell_32",
-      "ad852595bc464f52 cell_15-cell_24",
-      "ae43631341a8ff91 cell_16-cell_15",
-      "ae505fb7ca2a992e Rook*cell_32",
-      "af22148609585a1f Rook*cell_25",
-      "afabfdb247ed69f6 Rook*cell_32",
-      "afc661546614cdad cell_15-cell_24",
-      "afebe643b6b29972 cell_24-cell_31",
-      "b082a15cd55a9a5f cell_15-cell_24",
-      "b14184ea4920b0a9 cell_16-cell_25",
-      "b36ea31742928759 Rook*cell_12",
-      "b560936b57b3005c cell_16-cell_8",
-      "b564371258b67427 Rook*cell_32",
-      "b84a96011f3437ca cell_17-cell_25",
-      "ba1b8f4c5f7fb89b cell_15-cell_24",
-      "ba4e04c1b10974c3 Rook*cell_32",
-      "ba7c3454b5e85975 cell_25-cell_16",
-      "baddcf85e011f869 Rook*cell_32",
-      "bb6ee0f41a2f9445 cell_15-cell_24",
-      "bbc4dc0aebe0cfc8 Rook*cell_32",
-      "bcfc2f4f96bfc920 cell_7-cell_24",
-      "bd9accee8bbccbb3 cell_24-cell_14",
-      "bd9c8c7a07c32439 cell_16-cell_25",
-      "bdb567f7e902e675 cell_25-cell_15",
-      "be3c6b0c916ce61d cell_15-cell_24",
-      "bf85b086a77c6469 cell_7-cell_24",
-      "c0134d69015e37bb cell_16-cell_25",
-      "c1b96748a9fad730 Rook*cell_32",
-      "c20e754a081f6eb1 Rook*cell_32",
-      "c5f7f02d7ed1a288 cell_15-cell_24",
-      "c64d168bffceef22 Rook*cell_12",
-      "c6ccb50df14896e7 cell_24-cell_32",
-      "c7c2fad694e4c249 Rook*cell_32",
-      "c8629f8ccee4c787 Rook*cell_32",
-      "c94c928b37dd6470 cell_25-cell_16",
-      "ca931fedcb1889d5 cell_16-cell_24",
-      "cb8e74772a776131 Rook*cell_32",
-      "cc987bb7ed06dd3d cell_15-cell_23",
-      "ccc27faf87e1212d Rook*cell_32",
-      "cd4a8e7b771307d2 Rook*cell_32",
-      "cd5ef6c60e9a2ce3 cell_24-cell_31",
-      "cf138fe8f2bf7b6a Rook*cell_12",
-      "d2aacb88115dd393 cell_24-cell_31",
-      "d397124ea606224a Rook*cell_32",
-      "d4350ebf9671d5f1 Rook*cell_32",
-      "d506d9d43fca317f cell_15-cell_24",
-      "d647a78b068b6fd1 cell_24-cell_31",
-      "d665ce0b8508ef4e cell_16-cell_8",
-      "d66ad7471d36a63c cell_16-cell_15",
-      "d79ad78c85197e99 Rook*cell_25",
-      "daa697b58c492a72 Rook*cell_32",
-      "dba0800f8c9ba08e Rook*cell_32",
-      "ddbfec531e1f47ee Rook*cell_12",
-      "dde80b65bfaca4ef Rook*cell_32",
-      "ddea3ee8334e3338 cell_15-cell_24",
-      "dea4a1617d5d9e2b cell_15-cell_25",
-      "df57e49a14861b87 cell_16-cell_25",
-      "dffeed9ffa489289 Rook*cell_12",
-      "e189b94d780c6b81 cell_24-cell_31",
-      "e4b9b6bcedd0c0f6 Rook*cell_32",
-      "e6722378774dd568 Rook*cell_32",
-      "e7d7ff13b088bda4 cell_15-cell_25",
-      "e9e5114249a90044 Rook*cell_32",
-      "ea69553648ab6a87 cell_16-cell_25",
-      "ee8fedbeea49a896 cell_15-cell_24",
-      "f0659d44d6c40b14 cell_25-cell_15",
-      "f0b73c38cb9dc2e2 Rook*cell_12",
-      "f2832c1d2fbf4f05 cell_15-cell_24",
-      "f2c4c6aa1b63e646 cell_16-cell_24",
-      "f2e66d0d56ea6a87 cell_15-cell_24",
-      "f4760bb92384dcbd cell_15-cell_24",
-      "f57283c17347cbdc Rook*cell_25",
-      "f6805c57614c6bfa cell_16-cell_25",
-      "f80504238596b6b6 Rook*cell_25",
-      "f98f016a35b93071 cell_15-cell_25",
-      "f9d0cef374baad12 cell_15-cell_24",
-      "fc4bf23807daae74 cell_15-cell_24",
-      "fce3eb8f3d32ae70 cell_15-cell_25",
-      "fd2aca7a72e3e744 cell_16-cell_24",
-      "ffe1dfb17d01a7f2 Rook*cell_32",
-      "fffbed6d76dda740 Rook*cell_32"
+      "00325e5bdf99db44 cell_3-cell_11",
+      "0081938a4af569b9 cell_11-cell_10",
+      "0092116f3f327b02 cell_2-cell_10",
+      "0323c65f34f5f0b8 cell_14-cell_13",
+      "0b7772e9ae77ad0d Rook*cell_4",
+      "0c5b215c77083834 cell_11-cell_2",
+      "0d89540b2c89929e cell_12-cell_20",
+      "11bf854d12fb10bb cell_12-cell_21",
+      "135519feffa4f83c cell_4-cell_3",
+      "148454a27c3c7fc2 cell_3-cell_2",
+      "14a979d1b58736d8 Silver*cell_19",
+      "182f9fdd549525f6 cell_3-cell_11",
+      "1ab6c848f6f9d279 cell_4-cell_14",
+      "1b902c24aec73bc6 Rook*cell_4",
+      "1e38f95c6850e47c cell_2-cell_11",
+      "1fcb88cf34a13009 cell_11-cell_20",
+      "1fe8083370b1e87d cell_4-cell_13",
+      "20d59cb409425584 cell_11-cell_1",
+      "238b940377b0ab97 Rook*cell_4",
+      "28e2fe7b3fb45a49 cell_2-cell_11",
+      "2b97439b4979ff22 cell_3-cell_11",
+      "30a275f595d905a7 cell_3-cell_11",
+      "30c628989270f4f3 cell_12-cell_13",
+      "31b1bd991b264aaa cell_3-cell_2",
+      "31bc0cffe8af8619 Silver*cell_11",
+      "324b85be651af308 cell_22-cell_23",
+      "329047a3af544b36 cell_3-cell_11",
+      "351cc42aac580657 cell_5-cell_13",
+      "3632905a00a45fcb cell_12-cell_11",
+      "38767b3681478e37 Gold*cell_4",
+      "3a50e3ea99706b72 cell_5-cell_13",
+      "3b6c034825cb8e82 cell_11-cell_1",
+      "3d8255767e9c61c8 cell_11-cell_10",
+      "3f7ab3eedee949cb cell_12-cell_11",
+      "40209038f775f5e6 cell_14-cell_13",
+      "40f6ca8899935ff2 cell_2-cell_1",
+      "428774aaefe924bf cell_3-cell_11",
+      "446822ab9944e8d9 cell_14-cell_13",
+      "47bec50ed68bfcf4 cell_5-cell_13",
+      "49e28358723edd33 cell_22-cell_23",
+      "4ba894da3ad4fe8c Silver*cell_4",
+      "4cd160998d553283 cell_12-cell_13",
+      "4f92132b78cb098d cell_22-cell_13",
+      "50a90bbab388dba4 cell_22-cell_13",
+      "513b84cbfcef214c cell_3-cell_11",
+      "51ea1f2a79d19a7c cell_3-cell_12",
+      "54a65e667148eb55 Gold*cell_4",
+      "578993dddbf16a34 Silver*cell_4",
+      "584ea9d3d2f40851 cell_12-cell_11",
+      "58b855e4f3d6c9dd cell_22-cell_23",
+      "5953d3eb4edc8b2e cell_12-cell_4",
+      "5b3428d2ddd122ec cell_4-cell_12",
+      "5b96cd007e359219 cell_11-cell_2",
+      "5ddc6a3257885e67 cell_22-cell_21",
+      "60fdf08396d20552 cell_2-cell_11",
+      "61cf41ffc92df475 cell_4-cell_13",
+      "62be7d3ccc6bbf01 cell_13-cell_23",
+      "65fcb6a3b07c75c7 cell_22-cell_13",
+      "66d81f40f11e9258 cell_2-cell_10",
+      "67b0ea389e3af405 cell_4-cell_3",
+      "68579ed19832ea2c cell_22-cell_13",
+      "69affed13acb0f73 cell_4-cell_13",
+      "6c0291fd5ed1cbe6 cell_22-cell_13",
+      "6c19d2dada8e8323 cell_2-cell_11",
+      "6d242f5831f549be cell_11-cell_20",
+      "6d7b0a6107a619b1 cell_3-cell_11",
+      "6f96851deda0fff3 cell_4-cell_14",
+      "735f4dc9aa090442 cell_22-cell_23",
+      "75ce30b52918bdd0 cell_22-cell_13",
+      "7603319a002a007f cell_11-cell_3",
+      "79c802cbb629fdcc Silver*cell_4",
+      "7bca13016697061b cell_3-cell_2",
+      "7ede6f8480d397fd cell_11-cell_10",
+      "7ef17305bd519c02 cell_22-cell_23",
+      "7ef732a1e1f99cc9 cell_3-cell_11",
+      "8011531809c984b7 cell_22-cell_23",
+      "8054a304d1b4e3db cell_3-cell_11",
+      "8179632bb133356d Rook*cell_5",
+      "8210dc79e5769516 cell_3-cell_2",
+      "82b8b6367ebf91e0 cell_12-cell_4",
+      "83e4d2f5ec048511 cell_3-cell_11",
+      "83ee4b48899dbf9e cell_3-cell_11",
+      "85a85932d7617180 cell_2-cell_11",
+      "85ba7a7625dc2c56 cell_22-cell_13",
+      "86bf5ff31298096d cell_22-cell_13",
+      "886a1327200dc23e Silver*cell_11",
+      "8c4fc5fdf8f15739 cell_3-cell_2",
+      "90da4b765286895f cell_4-cell_14",
+      "913d9e207443a77b cell_3-cell_11",
+      "938285c895d646a2 cell_3-cell_11",
+      "941509972d0799dc Rook*cell_4",
+      "94f28d4acf5e77e6 cell_22-cell_23",
+      "988ca989e09b56fc Rook*cell_5",
+      "9bd7ec69160efccb cell_4-cell_5",
+      "9c3198f49d71bc84 cell_2-cell_11",
+      "9ca6d6f74b7e1997 cell_22-cell_13",
+      "a3348cf26a906743 cell_4-cell_5",
+      "a38f7cec8c110cc1 cell_3-cell_11",
+      "a6a96516ef2d5a5e cell_11-cell_19",
+      "a84b76ff31951aea cell_14-cell_13",
+      "ab0588afc6d940e8 cell_12-cell_21",
+      "ac3689d6866e4bf6 cell_2-cell_10",
+      "acd430c81bbfb932 cell_4-cell_14",
+      "ace7162a10e1128e cell_3-cell_11",
+      "ad2f18bd762bf1df cell_2-cell_10",
+      "b0fb9fea8e29332a cell_3-cell_12",
+      "b2c5f89488adc7e8 cell_3-cell_4",
+      "b6214361d7c3d36f cell_5-cell_13",
+      "b6b807a37c0b8082 cell_3-cell_4",
+      "b9914945cb3b18e7 cell_11-cell_20",
+      "ba271ca2446ee193 Silver*cell_11",
+      "bafb7b3386ab368f cell_4-cell_5",
+      "bf25cce31d7f43d7 cell_11-cell_19",
+      "c2a4eb52b74091d1 Silver*cell_4",
+      "c502776245f31481 cell_3-cell_11",
+      "c60e75d07684059e cell_2-cell_3",
+      "c7378072bd5e9b9f cell_3-cell_2",
+      "c9c496c732f7e3bd cell_22-cell_13",
+      "ca4fad84df5ac32d cell_2-cell_3",
+      "ca6f648d2a73bd45 cell_3-cell_11",
+      "ca7aebd10d6408a7 cell_11-cell_21",
+      "cba0e6d99bc1a181 cell_5-cell_13",
+      "cc23aeb50df67c17 cell_5-cell_13",
+      "ccec5439b7acdabf Gold*cell_4",
+      "ceddacf1d7c18be0 cell_3-cell_11",
+      "cf5a3e5334af4632 cell_11-cell_20",
+      "d0c6916bc65ebcd8 Silver*cell_5",
+      "d166a8f9620f9fd7 cell_3-cell_11",
+      "d2af9901bb344844 cell_11-cell_20",
+      "d300c7ffa8348485 cell_12-cell_13",
+      "d35157bf6b468527 Silver*cell_4",
+      "d68814ed36060914 cell_22-cell_13",
+      "dbc73a219b031ded cell_4-cell_13",
+      "dd67f16ce6516193 cell_12-cell_13",
+      "dde98506f57aceea cell_3-cell_11",
+      "e01b163fb15e6c62 cell_2-cell_11",
+      "e24f47ab64d0472c cell_22-cell_23",
+      "eaca3588278d092b cell_5-cell_13",
+      "f00b297d1af4e5cd cell_12-cell_13",
+      "f058604e6d69d353 cell_11-cell_20",
+      "f05da990ac7752f1 cell_11-cell_1",
+      "f1994be7fb49aa40 cell_2-cell_12",
+      "f572835772e1528b cell_4-cell_3",
+      "f9fbbe9ccfa35c97 cell_12-cell_4",
+      "fbae8bcd6374cbb4 cell_11-cell_10",
+      "fcf402a12206c3da cell_12-cell_21",
+      "fd3f9a2496228e1b cell_3-cell_11",
+      "ff6adf650dd3bb5b cell_11-cell_1"
     ]
   },
   {
@@ -22920,62 +22702,102 @@
     ]
   },
   {
-    "mode": "VerticalExpanded",
-    "height": 13,
-    "seed": 371083,
+    "mode": "FullRandomPriorityPlacement",
+    "height": 9,
+    "seed": 1548042,
     "attacker": "First",
     "length": 13,
     "pieces": [
       {
         "cell": "cell_6",
-        "type": "Silver",
+        "type": "Gold",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_8",
+        "type": "Pawn",
         "owner": "Second"
       },
       {
         "cell": "cell_9",
-        "type": "Dragon",
-        "owner": "First"
-      },
-      {
-        "cell": "cell_18",
-        "type": "Lance",
+        "type": "Rook",
         "owner": "Second"
       },
       {
-        "cell": "cell_20",
+        "cell": "cell_12",
         "type": "Pawn",
         "owner": "Second"
       },
       {
-        "cell": "cell_21",
+        "cell": "cell_13",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_30",
+        "cell": "cell_16",
         "type": "Pawn",
         "owner": "Second"
+      },
+      {
+        "cell": "cell_17",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_19",
+        "type": "Knight",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_29",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_30",
+        "type": "Knight",
+        "owner": "First"
       },
       {
         "cell": "cell_36",
         "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_40",
+        "type": "Horse",
         "owner": "Second"
       },
       {
-        "cell": "cell_42",
-        "type": "Silver",
-        "owner": "Second"
+        "cell": "cell_41",
+        "type": "Pawn",
+        "owner": "First"
       },
       {
-        "cell": "cell_77",
-        "type": "Dragon",
-        "owner": "Second"
+        "cell": "cell_50",
+        "type": "Lance",
+        "owner": "First"
       }
     ],
     "hands": [
       {
         "side": "First",
-        "type": "Gold",
+        "type": "Pawn",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Lance",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Knight",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Silver",
         "count": 1
       },
       {
@@ -22986,22 +22808,22 @@
       {
         "side": "Second",
         "type": "Pawn",
-        "count": 15
+        "count": 10
       },
       {
         "side": "Second",
         "type": "Lance",
-        "count": 3
+        "count": 2
       },
       {
         "side": "Second",
         "type": "Knight",
-        "count": 4
+        "count": 1
       },
       {
         "side": "Second",
         "type": "Silver",
-        "count": 2
+        "count": 3
       },
       {
         "side": "Second",
@@ -23010,175 +22832,146 @@
       },
       {
         "side": "Second",
-        "type": "Bishop",
+        "type": "Rook",
         "count": 1
       }
     ],
     "solution": [
       {
         "from": null,
-        "to": "cell_13",
+        "to": "cell_18",
         "promote": false,
-        "drop": "Bishop"
+        "drop": "Pawn"
       },
       {
-        "from": "cell_21",
-        "to": "cell_22",
+        "from": "cell_40",
+        "to": "cell_18",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_21",
+        "to": "cell_4",
         "promote": false,
-        "drop": "Gold"
-      },
-      {
-        "from": "cell_22",
-        "to": "cell_14",
-        "promote": false,
-        "drop": null
+        "drop": "Bishop"
       },
       {
         "from": "cell_13",
-        "to": "cell_31",
-        "promote": true,
+        "to": "cell_4",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_30",
+        "to": "cell_18",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": "cell_4",
+        "to": "cell_13",
+        "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_10",
+        "to": "cell_23",
+        "promote": false,
+        "drop": "Knight"
+      },
+      {
+        "from": "cell_12",
+        "to": "cell_23",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_4",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_13",
+        "to": "cell_18",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_30",
         "promote": false,
         "drop": "Bishop"
       },
       {
-        "from": "cell_9",
-        "to": "cell_10",
+        "from": "cell_18",
+        "to": "cell_28",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_11",
+        "to": "cell_34",
         "promote": false,
-        "drop": "Gold"
-      },
-      {
-        "from": "cell_10",
-        "to": "cell_11",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": null,
-        "to": "cell_12",
-        "promote": false,
-        "drop": "Gold"
-      },
-      {
-        "from": "cell_11",
-        "to": "cell_12",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_14",
-        "to": "cell_5",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_12",
-        "to": "cell_13",
-        "promote": false,
-        "drop": null
+        "drop": "Lance"
       }
     ],
     "defenses": [
-      "04a4c1a5dd857c20 cell_22-cell_13",
-      "05d13ab0feba87c0 cell_22-cell_14",
-      "0694adbb4b406f37 cell_22-cell_21",
-      "06fe662a4ba66ded cell_22-cell_12",
-      "0820a9c0559f8d57 cell_77-cell_5",
-      "0c0dd0772729dd41 cell_22-cell_21",
-      "0f428603156c689d cell_22-cell_21",
-      "1050496720db7e6c cell_22-cell_23",
-      "14a46721caf60e32 cell_21-cell_12",
-      "15040eb690f3dbcf cell_29-cell_28",
-      "166e5570eb5053ad cell_77-cell_31",
-      "185cdf13fd70e0bb cell_12-cell_11",
-      "1b3a0bc19432e9c2 cell_21-cell_11",
-      "1b71320dcd052d48 cell_22-cell_14",
-      "2218732a650c0761 cell_21-cell_20",
-      "233a96c32593f129 cell_22-cell_29",
-      "2525a67f374a64b6 cell_22-cell_21",
-      "2691f26350943db0 cell_22-cell_21",
-      "2cbffac430f09636 cell_29-cell_28",
-      "2df6b23c145d6f70 cell_13-cell_14",
-      "3188b5148b63c57c cell_22-cell_14",
-      "37ff35277fece046 cell_22-cell_13",
-      "38471e56cf66e0e1 cell_21-cell_20",
-      "3b7da08acfbcce66 cell_21-cell_12",
-      "3fac2ad61d32c11c cell_21-cell_20",
-      "40aa49c70a40a612 cell_29-cell_28",
-      "47c070069328999b cell_22-cell_12",
-      "4d865ad28ebe94ec cell_22-cell_30",
-      "4fa8f51726cb9e2a cell_22-cell_21",
-      "505757f6d9392231 cell_22-cell_29",
-      "544bf463b8d1d529 cell_21-cell_20",
-      "5478931e8e46fceb cell_20-cell_28",
-      "568a441ba0fc3a57 cell_21-cell_28",
-      "59b3e91d58b407ca cell_22-cell_14",
-      "6177e1bbc018106b cell_22-cell_21",
-      "62df9f57062965f9 cell_21-cell_22",
-      "658089d2b5ca3b0f cell_22-cell_29",
-      "689cda745d66a0d0 cell_21-cell_28",
-      "69d11bf7facd78d2 cell_22-cell_29",
-      "6b9ac0558c73cd04 cell_21-cell_28",
-      "6d022913fc7e156e cell_21-cell_22",
-      "6f298bdfb9c96a90 cell_14-cell_23",
-      "74fbe0b2e911698a cell_21-cell_28",
-      "8015f40e0b4602cd cell_22-cell_29",
-      "810a56cd861078d6 cell_21-cell_11",
-      "855417898143119c cell_21-cell_28",
-      "88c789edf56e767c cell_22-cell_23",
-      "8a067f03efed785f cell_21-cell_22",
-      "8eb552b0885678f3 cell_22-cell_13",
-      "8f613e012781a680 cell_21-cell_13",
-      "923eb0efe54f6c3c cell_14-cell_23",
-      "9498581001990bed cell_13-cell_12",
-      "9c7d1af8f315f784 cell_13-cell_14",
-      "9f5431ee2b99ad93 cell_21-cell_22",
-      "a5de00dc0032d729 cell_22-cell_14",
-      "a8582afe91dda8d4 cell_21-cell_22",
-      "ac76f3f6c463f7ee cell_22-cell_14",
-      "af0023d0cb3f8a7c cell_22-cell_23",
-      "b217d9c1b4b5fb5f cell_22-cell_23",
-      "b25af499a65b268f cell_12-cell_11",
-      "b2cc1ecc5bbf0e7a cell_77-cell_23",
-      "b66aa5ea20b44a4a cell_14-cell_23",
-      "b99cf28d17162d12 cell_14-cell_23",
-      "c37a891bfe59c978 cell_20-cell_28",
-      "c9711d658a401dba cell_29-cell_28",
-      "c98fb521a56238bc cell_21-cell_20",
-      "ccdd2d6b355901e4 cell_20-cell_28",
-      "cedce9295bdba873 cell_21-cell_28",
-      "d03ab983d8247185 cell_21-cell_12",
-      "d67a52d9c8355dea cell_21-cell_12",
-      "d77a0a50718cdb03 cell_22-cell_29",
-      "d929b0b30afa2b94 cell_29-cell_28",
-      "debb04e40fee14f7 cell_22-cell_29",
-      "e180f3e165cce43b cell_22-cell_23",
-      "e2c97e3299d65041 cell_14-cell_4",
-      "e6eb0937a376d244 cell_14-cell_23",
-      "e819d2d60027456c cell_21-cell_29",
-      "e8ddf119b412f30e cell_22-cell_21",
-      "ecf0b4f536a6de31 cell_12-cell_11",
-      "ee8314699e705d8d cell_22-cell_14",
-      "f7cb675abb59223d cell_22-cell_21",
-      "feecb826e43b33f1 cell_21-cell_20",
-      "ff4c6291ba57cd4b cell_22-cell_13",
-      "ffb44d14104c1eda cell_14-cell_15"
+      "0daacb52a0249cfe cell_11-cell_10",
+      "0ef99e81d285205d cell_12-cell_23",
+      "1317e74362079214 cell_14-cell_13",
+      "1421afd96ee386bd cell_13-cell_14",
+      "1613af511c96e7d2 cell_14-cell_13",
+      "17c0a48406b212de cell_13-cell_4",
+      "21e02b1393d0be53 cell_13-cell_12",
+      "2d59c70371ce7073 cell_13-cell_14",
+      "2d62e7e61e5e1a88 cell_13-cell_18",
+      "2f13c0bc64200f18 cell_4-cell_13",
+      "2fdae5ea33f44cc0 cell_13-cell_4",
+      "335771de4f4382da cell_40-cell_18",
+      "341b75d0ca0fecca cell_9-cell_11",
+      "3745ffb8383971fb cell_4-cell_3",
+      "3d74467c8b786d10 cell_14-cell_13",
+      "3f3a8a92b7322828 cell_13-cell_4",
+      "3f3b942e96949a8c cell_13-cell_4",
+      "407eb57fd81a0d7c cell_4-cell_11",
+      "4181470b75bda6ff cell_13-cell_12",
+      "536f88f2f899cefb cell_13-cell_14",
+      "5dac6d5dac089a2a cell_12-cell_23",
+      "5e40b5d6feae9ad5 cell_14-cell_13",
+      "68d05bc8f7e77f42 cell_14-cell_13",
+      "76a571e5652e12f6 cell_13-cell_12",
+      "76a604196c8ef7b7 cell_14-cell_18",
+      "7fb1b2fde9e07993 cell_14-cell_13",
+      "82a5aacb056a42c6 cell_13-cell_4",
+      "8872819b1e995369 cell_4-cell_11",
+      "8ae54d433ff27205 cell_13-cell_4",
+      "96ed0329886d3084 cell_13-cell_4",
+      "9957f9d013f45802 cell_12-cell_23",
+      "a18445028a261777 cell_13-cell_4",
+      "a339ab43a95f7d97 cell_14-cell_13",
+      "ab42db644647c37a cell_14-cell_13",
+      "ac220f8d5397e27a cell_12-cell_23",
+      "ad6ded4a60fcc884 cell_40-cell_18",
+      "b0ab33919eb20d1e cell_13-cell_4",
+      "b6b794aa827fcf61 cell_14-cell_13",
+      "b74f12a43358ee69 cell_13-cell_12",
+      "b785ef3aed94c602 cell_4-cell_11",
+      "bc300b396c1f206e cell_13-cell_4",
+      "be839cfa803a09da cell_13-cell_12",
+      "c0c384b4d2d59dd6 cell_4-cell_13",
+      "c7a4bb5c914bbc74 cell_12-cell_23",
+      "d0cd4f7dbf043253 cell_13-cell_12",
+      "d370e10a1311ba66 cell_4-cell_13",
+      "dbe9a66349c3d7c6 cell_40-cell_14",
+      "dd589a9fdfbb36e3 cell_13-cell_4",
+      "df0719b339ef4122 cell_13-cell_12",
+      "e6d87b2dd0200fc9 cell_4-cell_13",
+      "e919c1d28d159b45 cell_4-cell_3",
+      "ecafb194bf49d099 cell_4-cell_13",
+      "ecd028b4c01ff1a7 cell_4-cell_11",
+      "edcc76174f680216 cell_13-cell_4",
+      "fd3a673b3dd9b545 cell_13-cell_5"
     ]
   },
   {
@@ -27484,49 +27277,69 @@
     ]
   },
   {
-    "mode": "StandardRandom",
+    "mode": "FullRandomPriorityPlacement",
     "height": 9,
-    "seed": 374060,
+    "seed": 1623074,
     "attacker": "First",
     "length": 13,
     "pieces": [
       {
-        "cell": "cell_8",
-        "type": "Lance",
+        "cell": "cell_1",
+        "type": "Knight",
         "owner": "Second"
       },
       {
-        "cell": "cell_15",
+        "cell": "cell_2",
         "type": "King",
         "owner": "Second"
       },
       {
-        "cell": "cell_22",
-        "type": "Pawn",
-        "owner": "Second"
+        "cell": "cell_5",
+        "type": "Gold",
+        "owner": "First"
       },
       {
-        "cell": "cell_23",
+        "cell": "cell_8",
         "type": "Gold",
         "owner": "Second"
       },
       {
-        "cell": "cell_31",
-        "type": "Lance",
+        "cell": "cell_9",
+        "type": "Pawn",
         "owner": "Second"
       },
       {
-        "cell": "cell_37",
-        "type": "Bishop",
-        "owner": "First"
+        "cell": "cell_10",
+        "type": "Gold",
+        "owner": "Second"
       },
       {
-        "cell": "cell_38",
-        "type": "Knight",
+        "cell": "cell_11",
+        "type": "Pawn",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_24",
+        "type": "Silver",
+        "owner": "Second"
+      },
+      {
+        "cell": "cell_40",
+        "type": "Pawn",
         "owner": "First"
       },
       {
         "cell": "cell_44",
+        "type": "Lance",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_45",
+        "type": "Pawn",
+        "owner": "First"
+      },
+      {
+        "cell": "cell_47",
         "type": "Rook",
         "owner": "First"
       }
@@ -27538,29 +27351,44 @@
         "count": 2
       },
       {
+        "side": "First",
+        "type": "Knight",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Silver",
+        "count": 1
+      },
+      {
+        "side": "First",
+        "type": "Bishop",
+        "count": 1
+      },
+      {
         "side": "Second",
         "type": "Pawn",
-        "count": 15
+        "count": 12
       },
       {
         "side": "Second",
         "type": "Lance",
-        "count": 2
+        "count": 3
       },
       {
         "side": "Second",
         "type": "Knight",
-        "count": 3
+        "count": 2
       },
       {
         "side": "Second",
         "type": "Silver",
-        "count": 4
+        "count": 2
       },
       {
         "side": "Second",
         "type": "Gold",
-        "count": 3
+        "count": 1
       },
       {
         "side": "Second",
@@ -27575,125 +27403,297 @@
     ],
     "solution": [
       {
-        "from": "cell_38",
-        "to": "cell_23",
+        "from": "cell_44",
+        "to": "cell_10",
         "promote": true,
         "drop": null
       },
       {
-        "from": "cell_15",
+        "from": "cell_2",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_18",
+        "promote": false,
+        "drop": "Pawn"
+      },
+      {
+        "from": "cell_10",
+        "to": "cell_18",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_23",
+        "promote": false,
+        "drop": "Silver"
+      },
+      {
+        "from": "cell_18",
         "to": "cell_23",
         "promote": false,
         "drop": null
       },
       {
-        "from": "cell_37",
-        "to": "cell_32",
+        "from": null,
+        "to": "cell_38",
         "promote": false,
-        "drop": null
+        "drop": "Knight"
       },
       {
         "from": "cell_23",
-        "to": "cell_15",
+        "to": "cell_18",
         "promote": false,
         "drop": null
       },
       {
         "from": null,
-        "to": "cell_24",
+        "to": "cell_23",
+        "promote": false,
+        "drop": "Pawn"
+      },
+      {
+        "from": "cell_18",
+        "to": "cell_10",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_4",
+        "promote": false,
+        "drop": "Bishop"
+      },
+      {
+        "from": "cell_10",
+        "to": "cell_2",
+        "promote": false,
+        "drop": null
+      },
+      {
+        "from": null,
+        "to": "cell_10",
         "promote": false,
         "drop": "Gold"
-      },
-      {
-        "from": "cell_15",
-        "to": "cell_6",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": null,
-        "to": "cell_15",
-        "promote": false,
-        "drop": "Pawn"
-      },
-      {
-        "from": "cell_6",
-        "to": "cell_7",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": null,
-        "to": "cell_16",
-        "promote": false,
-        "drop": "Pawn"
-      },
-      {
-        "from": "cell_7",
-        "to": "cell_17",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_32",
-        "to": "cell_31",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_17",
-        "to": "cell_26",
-        "promote": false,
-        "drop": null
-      },
-      {
-        "from": "cell_24",
-        "to": "cell_25",
-        "promote": false,
-        "drop": null
       }
     ],
     "defenses": [
-      "011493cd984552d8 cell_14-cell_22",
-      "05a9efcc2e964486 cell_14-cell_22",
-      "09d4363fc4d19052 cell_14-cell_13",
-      "0e01df29e330ee30 cell_14-cell_13",
-      "1a05b11fb18bbfcb cell_13-cell_22",
-      "1eecf65355002a91 cell_13-cell_22",
-      "275a4040f0d0e572 cell_22-cell_12",
-      "318b92b26a918475 cell_15-cell_14",
-      "3217d5520ae3cb8d cell_15-cell_16",
-      "39f48151db9e5d27 cell_22-cell_13",
-      "4a75ec581156e366 cell_23-cell_22",
-      "4bf39c4ca213de6a cell_23-cell_14",
-      "4fe1adaad81e0eed cell_14-cell_23",
-      "5565dcf47c93e984 cell_14-cell_15",
-      "64a322692a5271da cell_14-cell_15",
-      "76f5ecf6b2fae9b0 cell_15-cell_14",
-      "79c2b9016287e2e0 cell_14-cell_13",
-      "7af1515d917f45a1 cell_13-cell_23",
-      "7af75d34d2977e16 cell_23-cell_14",
-      "81af087156e5d1f8 cell_14-cell_13",
-      "842594aa2be61106 cell_14-cell_13",
-      "8d42707233ab3173 cell_15-cell_14",
-      "8fb6a4ab4aa6999b cell_13-cell_12",
-      "941a64137784f31b cell_14-cell_22",
-      "9f0bf74dd4c2966e cell_14-cell_15",
-      "a30f26c3f7ab62d5 cell_14-cell_22",
-      "a459ea2cc93c9984 cell_22-cell_30",
-      "b67ef2e6b5364ceb cell_14-cell_22",
-      "bf8786d14ba1128c cell_15-cell_24",
-      "ccb8dcf927d03404 cell_14-cell_15",
-      "e17fd1ac4209c93c cell_22-cell_12",
-      "e2b58c5b9015927f cell_23-cell_13",
-      "e38b10246b12a20f cell_14-cell_6",
-      "e81448de19e3ab2d cell_14-cell_15",
-      "ec71a21404822968 cell_22-cell_14",
-      "f0d31be262a51424 cell_14-cell_24",
-      "f415e07815f5404b cell_23-cell_13",
-      "f6c7596f95dbe467 cell_14-cell_23",
-      "fa51c6a142d1d746 cell_15-cell_16",
-      "ffa3999f92bae8ce cell_15-cell_16"
+      "0069cb616f907510 cell_10-cell_18",
+      "012b55131b201c80 cell_24-cell_31",
+      "01ec0c998ca42ad8 cell_22-cell_17",
+      "0474cd59be7e99c3 cell_18-cell_23",
+      "05688588eaa31053 cell_22-cell_17",
+      "08ab48ac5a889a4d cell_9-cell_22",
+      "08be1a7ba3a653e6 cell_18-cell_23",
+      "093f4f0dd765d8ec cell_10-cell_18",
+      "0a1850e59fe6bdfc cell_18-cell_10",
+      "0aa218fcdaf863b1 cell_22-cell_17",
+      "0badcb93285ab9ed cell_9-cell_22",
+      "0e5fe0b9f76eebb2 cell_10-cell_18",
+      "0fff7f16aac32ea3 cell_22-cell_18",
+      "1015da9106fb964e cell_18-cell_22",
+      "108e7defcc0e8cd3 cell_22-cell_17",
+      "124875b4adb47612 cell_9-cell_22",
+      "1354c4ce8b0e6470 cell_18-cell_22",
+      "151d045fd9f53ed2 cell_18-cell_23",
+      "15a1070b7b02faef cell_22-cell_17",
+      "15d8dd46bed86424 cell_10-cell_18",
+      "17cc16accf478d5d cell_9-cell_22",
+      "183343d7b6b606f6 cell_10-cell_9",
+      "1f4b66ce4002fad1 cell_18-cell_23",
+      "1ffba1e7da42f08a cell_18-cell_22",
+      "2031603667dc788a cell_18-cell_22",
+      "206404983d398a8b Bishop*cell_22",
+      "2089515cdcd12578 cell_22-cell_17",
+      "209ce4bde09f1441 cell_18-cell_10",
+      "22fe9361cac23097 cell_18-cell_10",
+      "260fd93aef441f20 cell_18-cell_10",
+      "27475f8f1db99875 Rook*cell_43",
+      "290ff34d458a62c3 cell_22-cell_17",
+      "2bc5fc53bc22d75b cell_18-cell_10",
+      "2c7f33728b6cab07 cell_18-cell_22",
+      "2d5798a6b132452f cell_22-cell_17",
+      "2ea450a91f833b2b cell_10-cell_18",
+      "2fe0ef9d572b9a2e cell_18-cell_10",
+      "2ff6dcb31b2c2a6a cell_18-cell_10",
+      "312b076e83b52021 cell_18-cell_10",
+      "347623a995db4805 cell_18-cell_23",
+      "34e8c2fb5ea7bea2 cell_18-cell_9",
+      "35275c388a5405f4 cell_18-cell_11",
+      "36f59d64f5eeec78 cell_18-cell_10",
+      "37249a32a6853f6a cell_18-cell_22",
+      "372b707bf22ee188 cell_22-cell_17",
+      "3836ebc723e148ce cell_22-cell_30",
+      "390894996bea9a22 cell_22-cell_17",
+      "3c1037d5fb8686cd cell_18-cell_10",
+      "3feeb3be25a2c4d1 Rook*cell_22",
+      "4007c7ceb66fae63 cell_10-cell_18",
+      "417ac12e50ef4559 cell_22-cell_18",
+      "41e1bbf8e7eb1889 cell_10-cell_18",
+      "4278157265dd8060 cell_18-cell_22",
+      "435c6e4208b20cab cell_18-cell_23",
+      "440a5a7288dbcc0c cell_9-cell_22",
+      "45f59cefc7f0f48f cell_18-cell_22",
+      "499070d43cbe7813 cell_18-cell_22",
+      "4a764cac0bfb4007 cell_1-cell_9",
+      "4b65efcc78080970 cell_22-cell_17",
+      "4cfbfae73b517c1a cell_18-cell_22",
+      "4fd1cfc9f0863ced cell_10-cell_18",
+      "5072636ebcfbce72 Bishop*cell_31",
+      "53f4aa853b2460bd cell_9-cell_22",
+      "53fae5e8fda7f7c5 cell_18-cell_22",
+      "54e7b702b5274f1b cell_10-cell_18",
+      "555b5e675503501e cell_18-cell_22",
+      "55fc76c611e9e4c8 cell_22-cell_17",
+      "5664710945015334 cell_11-cell_24",
+      "585105e7212cbd64 cell_18-cell_22",
+      "58a099f8dd0ea2e9 Bishop*cell_44",
+      "59bab1623de5800b cell_9-cell_22",
+      "5a4dc7ff95df96f7 cell_18-cell_22",
+      "5ac295573524917d cell_18-cell_22",
+      "5b437a6bf7865dc7 cell_22-cell_17",
+      "5b652621b39d97ab Rook*cell_23",
+      "5ce825f4ed59059b cell_18-cell_10",
+      "5daf19f04fded1fd cell_18-cell_22",
+      "5fd8942520d4fdc5 cell_18-cell_22",
+      "5fe0f170f7938ee4 cell_22-cell_17",
+      "604882fc7ddfa846 cell_10-cell_18",
+      "639eb13840292534 cell_18-cell_22",
+      "6415e7426d3ca7bb cell_24-cell_31",
+      "65848d69762439a8 cell_18-cell_22",
+      "66a0f5876e000edc cell_1-cell_17",
+      "678214385a496e43 cell_22-cell_23",
+      "6a9b85113f652314 cell_18-cell_23",
+      "6aaeb4bea724391c cell_18-cell_22",
+      "6b9d8e02ad824ef1 cell_10-cell_18",
+      "6de1a2d46d7c9a68 Bishop*cell_44",
+      "6eb366dc8cf1ba0a cell_18-cell_10",
+      "7180df7bdbb5bd63 cell_18-cell_22",
+      "7189b04c235b1fd5 cell_9-cell_22",
+      "720e9ea7ce37f968 cell_18-cell_23",
+      "7237800515fadf17 Gold*cell_38",
+      "737f4fab4085adc2 cell_18-cell_9",
+      "755b6f89f19c41bc cell_18-cell_23",
+      "76850482f4335c9a cell_18-cell_22",
+      "775402f4d860a401 cell_23-cell_32",
+      "78f5d4a292379a04 cell_18-cell_22",
+      "7900187275dde949 cell_22-cell_23",
+      "7a58c24e9361000f cell_18-cell_22",
+      "7cc0cd640644219d cell_18-cell_10",
+      "7d6b46c10b7b5400 cell_10-cell_18",
+      "7d7250b1846382ef cell_24-cell_31",
+      "7d7f9be7bb15cc62 Bishop*cell_22",
+      "7e3c721132d28307 cell_18-cell_9",
+      "800114729a7f8ab1 cell_18-cell_22",
+      "802013201ae0e7e1 cell_22-cell_17",
+      "814c245c33cfbdcf cell_1-cell_9",
+      "83480e2c0a96f112 cell_2-cell_10",
+      "83f8a90830c93e9c cell_10-cell_18",
+      "8585b74a6112258b cell_22-cell_17",
+      "860ca78b52ae022b cell_22-cell_18",
+      "87dd703c5548d0a1 cell_18-cell_23",
+      "893cdeb21a1ef5c8 cell_22-cell_23",
+      "8abcf6291019002c cell_22-cell_17",
+      "8cc94dd858518a37 Rook*cell_43",
+      "8d7998464bc9df54 cell_22-cell_17",
+      "8ef1a3b39d27d1e3 cell_18-cell_10",
+      "9060c24aae282d87 cell_18-cell_22",
+      "9069cc0941b2b02b cell_18-cell_23",
+      "90e4160f6785e0d8 cell_9-cell_22",
+      "92e42518c1a91eea cell_10-cell_18",
+      "9300bd179d568fd9 cell_22-cell_17",
+      "93380e362481d835 cell_22-cell_17",
+      "95e55a3975d5c1fb cell_9-cell_22",
+      "95f9185608d738bc cell_18-cell_23",
+      "97715581b2808820 cell_18-cell_23",
+      "9958fa537010bfbc cell_22-cell_17",
+      "99ecea1eafadcf12 cell_9-cell_22",
+      "9b0d1ce11478f1bd cell_18-cell_23",
+      "9ca0d0c633d5f92a cell_18-cell_23",
+      "a1ac5a62d13d26b9 cell_18-cell_22",
+      "a212c2c52aaf46dd cell_22-cell_17",
+      "a2ebf3226375f3e4 cell_22-cell_38",
+      "a560ad33c3e6f227 cell_22-cell_17",
+      "a8086251665e5e4b cell_23-cell_32",
+      "a836950e55a2ce72 cell_10-cell_18",
+      "aa2019fc6769defc cell_22-cell_30",
+      "aacaec686eead1ec cell_18-cell_22",
+      "ab390e131c08445c cell_18-cell_10",
+      "abf93be1bdd4edce cell_10-cell_18",
+      "adc6c0961409b9ae cell_18-cell_22",
+      "af07eb3d2ab1f2ea cell_22-cell_17",
+      "b09c269dfceff5d8 cell_18-cell_10",
+      "b1e873d0b16740bf cell_18-cell_10",
+      "b2081db448c78306 cell_22-cell_17",
+      "b3293aaec1f4f09e cell_10-cell_9",
+      "b60b52f1c9d9d4e8 cell_18-cell_22",
+      "b674263f84064bba cell_22-cell_17",
+      "b912c638b20ad70d cell_18-cell_22",
+      "b9df5534490287a6 cell_10-cell_18",
+      "ba9f50d34752fe8d cell_18-cell_22",
+      "bbb98b0d44998cd0 cell_22-cell_17",
+      "bbf3acfbe24b1bb3 cell_9-cell_22",
+      "bc058ff6b774ee85 cell_11-cell_24",
+      "bc932e3c41695b60 cell_18-cell_23",
+      "be8495517ed83527 cell_1-cell_17",
+      "c02d75ac5f1357d6 cell_18-cell_23",
+      "c100e42fa245343c cell_18-cell_22",
+      "c1d2537103d0ab62 cell_22-cell_17",
+      "c2c11b36d82998f2 cell_22-cell_17",
+      "c2caaed3b0d7c3b6 cell_18-cell_22",
+      "c545566df015e6f4 cell_10-cell_18",
+      "c64b015ef7738450 cell_18-cell_22",
+      "c689eee0fe0986b7 cell_18-cell_22",
+      "c6f4e8f6952c8d16 cell_9-cell_22",
+      "c8cdb985ff5b7941 cell_24-cell_31",
+      "c8e5329c2c411e55 cell_18-cell_9",
+      "c997399ef63e9711 cell_18-cell_10",
+      "cb0001fc7e1aa0fa cell_1-cell_9",
+      "cbf0e95dc1e32910 cell_24-cell_31",
+      "cc123549eee59db1 cell_18-cell_24",
+      "cd4cf3167415d594 cell_22-cell_23",
+      "cd6f16754b4500ca cell_22-cell_17",
+      "ce174095071fff27 cell_18-cell_22",
+      "d21f4e182ca8a741 cell_22-cell_17",
+      "d2e30860f1f59bed cell_22-cell_30",
+      "d649142c88c60e4b cell_10-cell_18",
+      "d7bc9e44c5c7b734 cell_9-cell_22",
+      "d8f36d210df43901 cell_2-cell_3",
+      "d992994d30e3e2d8 cell_22-cell_17",
+      "dbc7cb378a967b86 cell_22-cell_17",
+      "df6c8500ad23528b cell_10-cell_18",
+      "e1794377cad413fe cell_22-cell_17",
+      "e20c593505e9f394 cell_18-cell_22",
+      "e2a3be169ab894cb cell_22-cell_17",
+      "e35e08a67f0fbf0e cell_18-cell_22",
+      "e456ae89ef608663 cell_22-cell_17",
+      "e5289b7c9e4bba7a cell_10-cell_18",
+      "e6e27f41a1152e9a Rook*cell_31",
+      "e7e8fa2ef0e773a8 Bishop*cell_31",
+      "e833d620ce614fdf cell_18-cell_11",
+      "e92357101cbdc804 cell_9-cell_22",
+      "e988afde9fd1b023 cell_9-cell_22",
+      "e9bca62bd47cf814 cell_22-cell_17",
+      "efdcdd75b435bddc cell_9-cell_22",
+      "f0d9121847ee0af2 cell_9-cell_22",
+      "f0eb408702b8b8f8 cell_18-cell_22",
+      "f1852dd637c513a4 cell_10-cell_18",
+      "f1d3cf2809659e8e cell_18-cell_22",
+      "f582f0fab715be4d cell_22-cell_17",
+      "f59d67fa6381bc5a cell_22-cell_17",
+      "f5d6bb07a063f77e cell_22-cell_23",
+      "f608e197185d08bc cell_10-cell_18",
+      "f6d8c1cfd0488b21 cell_10-cell_18",
+      "f707559a737ba23a cell_9-cell_22",
+      "f8c9a8b8e7fc11be cell_9-cell_22",
+      "f98a22e74323752a cell_9-cell_22",
+      "fb3118e780c2a06a cell_22-cell_23",
+      "fe338b3557428e8e cell_18-cell_10",
+      "ff2c1c3780c6b883 cell_18-cell_24"
     ]
   },
   {
